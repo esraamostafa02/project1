@@ -1,0 +1,30 @@
+.landing .site-header{position:absolute;top:0;left:0;right:0;background:transparent}
+
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:8rem clamp(1.2rem,6vw,5.2rem) 10rem;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,var(--teal) 0%,rgba(22,48,58,.92) 38%,rgba(22,48,58,.15) 78%),
+    url("../../assests/hero.svg") center right / cover no-repeat,
+    var(--teal);
+}
+.hero-content{position:relative;z-index:2;max-width:46rem}
+.hero-rule{width:11.5rem;height:1px;background:var(--cream);margin-bottom:3.5rem}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6.5vw,5.4rem);line-height:1.1;margin-bottom:1.6rem}
+.hero h1 em{font-style:italic}
+.hero p{max-width:30ch;font-size:clamp(1rem,1.6vw,1.3rem);opacity:.92;margin-bottom:2.2rem}
+
+.hero-wave{position:absolute;left:0;bottom:-1px;width:min(45vw,640px);height:150px;z-index:1}
+.hero-wave path{fill:var(--cream)}
+
+@media (max-width:760px){
+  .hero{padding-top:7rem;background:
+    linear-gradient(180deg,rgba(22,48,58,.95) 0%,rgba(22,48,58,.8) 100%),
+    url("../../assests/hero.svg") center / cover no-repeat,
+    var(--teal)}
+  .hero-rule{margin-bottom:2rem}
+  .hero-wave{width:70vw;height:100px}
+}
