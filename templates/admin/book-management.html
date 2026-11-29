@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Shelf | Books Management</title>
+
+    <!-- Correct CSS path for your project -->
+    <link rel="stylesheet" href="../../static/css/admin/book-management.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">OS</div>
+            <div>
+                <h2>Open Shelf</h2>
+                <span>Library Management</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="book-management.html" class="nav-link active">
+                <span>▤</span>
+                Books Management
+            </a>
+
+            <a href="borrowers-management.html" class="nav-link">
+                <span>♙</span>
+                Borrowers Management
+            </a>
+
+            <a href="borrowing&returning.html" class="nav-link">
+                <span>⇄</span>
+                Borrowing &amp; Returning
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="admin-mini">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn" type="button">
+                ↪ <span>Log out</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+
+                <div>
+                    <h1>Books Management</h1>
+                    <p>Manage and organize your library collection.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display" id="currentDate"></div>
+
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <span>Admin</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">OPEN SHELF LIBRARY</p>
+                    <h2>Books Collection</h2>
+                    <p>View, add, edit and manage all library books.</p>
+                </div>
+
+                <button class="primary-btn" id="addBookBtn" type="button">
+                    <span>＋</span> Add New Book
+                </button>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Books</span>
+                        <div class="stat-icon">▤</div>
+                    </div>
+                    <h2 id="totalBooks">0</h2>
+                    <p>Different book titles</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Copies</span>
+                        <div class="stat-icon">▥</div>
+                    </div>
+                    <h2 id="totalCopies">0</h2>
+                    <p>All copies in the library</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Available Copies</span>
+                        <div class="stat-icon available-icon">✓</div>
+                    </div>
+                    <h2 id="availableCopies">0</h2>
+                    <p>Copies ready to borrow</p>
+                </div>
+
+            </div>
+
+            <!-- BOOKS TABLE -->
+            <div class="content-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>All Books</h2>
+                        <p>Manage your library books collection.</p>
+                    </div>
+
+                    <span class="books-count" id="booksCount">0 books</span>
+                </div>
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="table-toolbar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="bookSearch"
+                            placeholder="Search by title, author or ID..."
+                        >
+                    </div>
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                    </select>
+
+                    <select id="availabilityFilter">
+                        <option value="all">All Status</option>
+                        <option value="available">Available</option>
+                        <option value="unavailable">Unavailable</option>
+                    </select>
+
+                </div>
+
+                <!-- BOOKS TABLE -->
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book ID</th>
+                                <th>Book Details</th>
+                                <th>Category</th>
+                                <th>Total Copies</th>
+                                <th>Available Copies</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="booksTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="emptyState" hidden>
+                    <div class="empty-icon">📚</div>
+                    <h3>No books found</h3>
+                    <p>Try changing your search or add a new book.</p>
+                </div>
+
+            </div>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Open Shelf Library. All rights reserved.</p>
+            </footer>
+
+        </section>
+
+    </main>
+</div>
+
+
+<!-- ADD / EDIT BOOK MODAL -->
+<div class="modal-overlay" id="bookModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Book</h2>
+                <p>Enter the book information below.</p>
+            </div>
+
+            <button
+                class="close-btn"
+                id="closeModalBtn"
+                type="button"
+                aria-label="Close"
+            >×</button>
+        </div>
+
+        <form id="bookForm">
+
+            <input type="hidden" id="bookId">
+
+            <div class="form-group">
+                <label for="title">Book Title *</label>
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Enter book title"
+                    required
+                    maxlength="100"
+                >
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="author">Author *</label>
+                    <input
+                        type="text"
+                        id="author"
+                        placeholder="Enter author name"
+                        required
+                        maxlength="80"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <input
+                        type="text"
+                        id="category"
+                        placeholder="e.g. Fiction"
+                        required
+                        maxlength="50"
+                        list="categorySuggestions"
+                    >
+
+                    <datalist id="categorySuggestions">
+                        <option value="Fiction">
+                        <option value="Classic">
+                        <option value="Technology">
+                        <option value="Self Development">
+                        <option value="Science">
+                        <option value="History">
+                        <option value="Productivity">
+                    </datalist>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    rows="3"
+                    placeholder="Write a short description..."
+                    maxlength="500"
+                ></textarea>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="totalCopies">Total Copies *</label>
+                    <input
+                        type="number"
+                        id="totalCopies"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="availableCopiesInput">Available Copies *</label>
+                    <input
+                        type="number"
+                        id="availableCopiesInput"
+                        min="0"
+                        step="1"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <p class="form-hint">
+                Available copies cannot exceed total copies.
+            </p>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn" id="saveBookBtn">
+                    Save Book
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- TOAST MESSAGE -->
+<div class="toast" id="toast"></div>
+
+<!-- Correct JavaScript path for your project -->
+<script src="../../static/js/admin/book-management.js"></script>
+
+</body>
+</html>
