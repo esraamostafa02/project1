@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Shelf | Borrowers Management</title>
+
+    <link rel="stylesheet" href="../../static/css/admin/borrowers-management.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">OS</div>
+                <div>
+                    <h2>Open Shelf</h2>
+                    <span>Library Management</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="section-label">MAIN MENU</p>
+
+                <div class="sidebar-links">
+                    <a href="dashboard.html" class="nav-link">
+                        <span>▦</span>
+                        Dashboard
+                    </a>
+
+                    <a href="book-management.html" class="nav-link">
+                        <span>▤</span>
+                        Books Management
+                    </a>
+
+                    <a href="borrowers-management.html" class="nav-link active">
+                        <span>♙</span>
+                        Borrowers Management
+                    </a>
+
+                    <a href="borrowing&returning.html" class="nav-link">
+                        <span>⇄</span>
+                        Borrowing &amp; Returning
+                    </a>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <button class="admin-mini admin-menu-trigger" type="button" aria-expanded="false">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <span>Administrator</span>
+                    </div>
+                </button>
+
+                <div class="account-menu sidebar-account-menu">
+                    <div class="account-menu-heading">
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                    <button type="button" class="account-logout logout-trigger">
+                        <span>↪</span> Logout
+                    </button>
+                </div>
+
+                <button class="logout-btn logout-trigger" type="button">
+                    ↪ <span>Log out</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+
+                    <div>
+                        <h1>Borrowers Management</h1>
+                        <p>Manage and organize your registered borrowers.</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="date-display" id="currentDate"></div>
+
+                    <div class="notification-wrapper">
+
+                        <button class="icon-button notification-button"
+                                id="notificationButton"
+                                type="button"
+                                aria-label="Notifications"
+                                aria-expanded="false">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                                <path d="M10 21h4"/>
+                            </svg>
+
+                            <span class="notification-dot"></span>
+                        </button>
+
+                        <div class="notification-menu" id="notificationMenu">
+                            <div class="dropdown-heading">Notifications</div>
+
+                            <div class="notification-empty">
+                                <span class="notification-empty-icon">✓</span>
+                                <p>No new notifications</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="top-admin-wrapper">
+
+                        <button class="profile admin-menu-trigger"
+                                type="button"
+                                aria-expanded="false">
+
+                            <div class="avatar">A</div>
+                            <span>Admin</span>
+                            <span class="dropdown-arrow">⌄</span>
+                        </button>
+
+                        <div class="account-menu top-account-menu">
+
+                            <div class="account-menu-heading">
+                                <strong>Admin</strong>
+                                <small>Administrator</small>
+                            </div>
+
+                            <button type="button" class="account-logout logout-trigger">
+                                <span>↪</span> Logout
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <section class="page-content">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">OPEN SHELF LIBRARY</span>
+                        <h2>Borrowers Overview</h2>
+                        <p>View and manage all registered borrowers.</p>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Total Borrowers</span>
+
+                            <span class="stat-icon beige-icon">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="9" cy="8" r="3"/>
+                                    <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19z"/>
+                                    <circle cx="17" cy="9" r="2.3"/>
+                                    <path d="M16 14.5a4.5 4.5 0 0 1 4.5 4.5"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <h3 id="totalBorrowers">0</h3>
+                        <p>Registered users</p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Active Borrowers</span>
+
+                            <span class="stat-icon green-icon">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="9" cy="8" r="3"/>
+                                    <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19z"/>
+                                    <path d="m16 13 2 2 4-4"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <h3 id="activeBorrowers">0</h3>
+                        <p>Active accounts</p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Inactive Borrowers</span>
+
+                            <span class="stat-icon red-icon">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="9" cy="8" r="3"/>
+                                    <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19z"/>
+                                    <circle cx="18" cy="16" r="4"/>
+                                    <path d="M16 16h4"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <h3 id="inactiveBorrowers">0</h3>
+                        <p>Inactive accounts</p>
+
+                    </div>
+
+                </div>
+
+                <!-- Borrowers Table -->
+                <section class="content-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Registered Borrowers</h2>
+                            <p>Manage your registered borrowers.</p>
+                        </div>
+
+                        <span class="books-count" id="borrowerCount">
+                            0 Borrowers
+                        </span>
+
+                    </div>
+
+                    <!-- Search and Filter -->
+                    <div class="table-toolbar">
+
+                        <div class="search-box">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="m16 16 5 5"/>
+                            </svg>
+
+                            <input
+                                type="text"
+                                id="borrowerSearch"
+                                placeholder="Search by name or Borrower ID..."
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+                        <select id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+
+                    </div>
+
+                    <!-- Table -->
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Borrower ID</th>
+                                    <th>Borrower Name</th>
+                                    <th>Email Address</th>
+                                    <th>Registration Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="borrowersTableBody">
+                                <!-- JavaScript adds borrower rows here -->
+                            </tbody>
+
+                        </table>
+
+                        <div class="empty-state" id="emptyState" hidden>
+                            <div class="empty-icon">⌕</div>
+                            <h3>No borrowers found</h3>
+                            <p>Try changing your search or status filter.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    <p>© 2026 Open Shelf Library. All rights reserved.</p>
+                </footer>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Borrower Details Modal -->
+    <div class="modal-overlay" id="detailsModal" aria-hidden="true">
+
+        <div class="modal details-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="detailsTitle">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="eyebrow">BORROWER INFORMATION</span>
+                    <h2 id="detailsTitle">Borrower Details</h2>
+                </div>
+
+                <button type="button"
+                        class="modal-close"
+                        data-close-modal="detailsModal"
+                        aria-label="Close">×</button>
+
+            </div>
+
+            <div class="details-content">
+
+                <div class="details-avatar" id="detailsAvatar">B</div>
+
+                <div class="details-name">
+                    <h3 id="detailsName">Borrower Name</h3>
+                    <span id="detailsStatus" class="status-badge">Active</span>
+                </div>
+
+                <div class="details-list">
+
+                    <div class="detail-item">
+                        <span>Borrower ID</span>
+                        <strong id="detailsId">-</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Email Address</span>
+                        <strong id="detailsEmail">-</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Registration Date</span>
+                        <strong id="detailsDate">-</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Account Status</span>
+                        <strong id="detailsStatusText">-</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="secondary-button"
+                        data-close-modal="detailsModal">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="modal-overlay" id="logoutModal" aria-hidden="true">
+
+        <div class="modal logout-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="logoutTitle">
+
+            <div class="logout-icon">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 17l5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                    <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/>
+                </svg>
+
+            </div>
+
+            <h2 id="logoutTitle">Are you sure?</h2>
+
+            <p>Are you sure you want to log out of your account?</p>
+
+            <div class="modal-footer logout-actions">
+
+                <button type="button"
+                        class="secondary-button"
+                        id="cancelLogout">
+                    Cancel
+                </button>
+
+                <button type="button"
+                        class="danger-button"
+                        id="confirmLogout">
+                    Yes, Log out
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../../static/js/admin/borrowers_management.js"></script>
+
+</body>
+</html>
