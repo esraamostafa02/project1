@@ -1,0 +1,322 @@
+
+/* =====================================
+   BORROWING & RETURNING PAGE
+   Uses the exact Dashboard CSS
+===================================== */
+
+/* SEARCH AND FILTER */
+
+.borrowing-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.borrowing-controls input {
+    width: 100%;
+    max-width: 360px;
+}
+
+.borrowing-controls select {
+    min-width: 155px;
+    padding: 10px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    outline: none;
+    background: var(--white);
+    color: var(--primary);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.borrowing-controls select:focus {
+    border-color: var(--gray);
+}
+
+/* RECORDS COUNT */
+
+.records-count {
+    display: inline-block;
+    padding: 7px 11px;
+
+    border-radius: 20px;
+    background: #F0E9E2;
+
+    color: var(--brown);
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* BORROWING TABLE */
+
+.borrowing-table {
+    min-width: 1050px;
+}
+
+.borrowing-table th,
+.borrowing-table td {
+    padding: 14px 12px;
+}
+
+.borrowing-table td {
+    vertical-align: middle;
+}
+
+.borrowing-id {
+    color: var(--gray);
+    font-weight: bold;
+}
+
+.borrower-name {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.book-title {
+    color: var(--brown);
+    font-weight: bold;
+}
+
+/* STATUS BADGES */
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.status.borrowed {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.status.overdue {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.status.returned {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+/* RETURN BUTTON */
+
+.return-book-btn {
+    padding: 8px 12px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: var(--primary);
+    color: var(--white);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.return-book-btn:hover {
+    background: var(--secondary);
+    transform: translateY(-1px);
+}
+
+.return-book-btn:active {
+    transform: translateY(0);
+}
+
+.returned-label {
+    color: var(--success);
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* RETURN CONFIRMATION MODAL */
+
+.return-modal {
+    max-width: 400px;
+    text-align: center;
+}
+
+.return-icon {
+    width: 46px;
+    height: 46px;
+
+    margin: 0 auto;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: var(--success-bg);
+    color: var(--success);
+
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.return-modal h2 {
+    font-size: 19px;
+    margin: 12px 0 8px;
+}
+
+.return-modal p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.return-actions {
+    justify-content: center;
+}
+
+.return-confirm-btn {
+    padding: 9px 17px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: var(--success);
+    color: var(--white);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.return-confirm-btn:hover {
+    background: #38644D;
+}
+
+/* TOAST MESSAGES */
+
+.toast-container {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    z-index: 2000;
+}
+
+.toast {
+    min-width: 250px;
+    max-width: 350px;
+
+    padding: 13px 16px;
+
+    border-radius: 8px;
+
+    background: var(--primary);
+    color: var(--white);
+
+    box-shadow: var(--shadow);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    animation: toastAppear 0.25s ease;
+}
+
+.toast.success {
+    border-left: 4px solid var(--success);
+}
+
+.toast.error {
+    border-left: 4px solid var(--danger);
+}
+
+@keyframes toastAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .borrowing-controls {
+        flex-wrap: wrap;
+    }
+
+    .borrowing-controls input {
+        max-width: none;
+        flex: 1 1 100%;
+    }
+
+    .borrowing-controls select {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .records-count {
+        font-size: 9px;
+    }
+
+    .return-modal {
+        padding: 20px;
+    }
+
+    .return-actions {
+        flex-wrap: wrap;
+    }
+
+    .return-actions button {
+        flex: 1;
+    }
+
+    .toast-container {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+    }
+
+    .toast {
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .borrowing-controls select {
+        font-size: 11px;
+    }
+
+    .borrowing-table th,
+    .borrowing-table td {
+        padding: 12px 10px;
+    }
+
+}

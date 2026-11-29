@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Shelf | Borrowing & Returning</title>
+
+    <!-- Keep the exact Dashboard design -->
+    <link rel="stylesheet" href="../../static/css/admin/dashboard.css">
+    <link rel="stylesheet" href="../../static/css/admin/borrowing&returning.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR: SAME AS DASHBOARD -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">OS</div>
+            <div>
+                <h2>Open Shelf</h2>
+                <span>Library Management</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="book-management.html" class="nav-link">
+                <span>▤</span>
+                Books Management
+            </a>
+
+            <a href="borrowers-management.html" class="nav-link">
+                <span>♙</span>
+                Borrowers Management
+            </a>
+
+            <a href="borrowing&amp;returning.html" class="nav-link active">
+                <span>⇄</span>
+                Borrowing &amp; Returning
+            </a>
+        </div>
+
+        <!-- ADMIN AND LOGOUT AT THE BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn" type="button">
+                ↪ <span>Log out</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR: SAME AS DASHBOARD -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" type="button">
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Borrowing &amp; Returning</h1>
+                    <p>Manage borrowing records and book returns.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display" id="currentDate"></div>
+
+                <!-- NOTIFICATIONS -->
+                <div class="dropdown-wrapper">
+
+                    <button
+                        class="icon-btn"
+                        id="notificationBtn"
+                        type="button"
+                        aria-label="Notifications"
+                        aria-expanded="false"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                            <path d="M10 21h4"></path>
+                        </svg>
+
+                        <span class="notification-dot" id="notificationDot"></span>
+                    </button>
+
+                    <div class="dropdown notification-dropdown" id="notificationDropdown">
+                        <h3>Notifications</h3>
+                        <div id="notificationList">
+                            <div class="notification-item">
+                                <strong>Borrowing Records</strong>
+                                Review active borrowing records and due dates.
+                            </div>
+                            <div class="notification-item">
+                                <strong>Book Returns</strong>
+                                Returned books are reflected in the records list.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ADMIN PROFILE -->
+                <div class="dropdown-wrapper">
+
+                    <button
+                        class="profile-btn"
+                        id="profileBtn"
+                        type="button"
+                        aria-expanded="false"
+                    >
+                        <div class="avatar">A</div>
+                        <span>Admin</span>
+                        <span class="dropdown-arrow">⌄</span>
+                    </button>
+
+                    <div class="dropdown profile-dropdown" id="profileDropdown">
+                        <strong>Admin</strong>
+                        <span>Administrator</span>
+
+                        <hr>
+
+                        <button id="profileLogout" type="button">
+                            ↪ Log out
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">OPEN SHELF LIBRARY</p>
+                    <h2>Borrowing &amp; Returning</h2>
+                    <p>
+                        View borrowing records, track due dates
+                        and manage book returns.
+                    </p>
+                </div>
+
+                <div class="welcome-icon">⇄</div>
+            </section>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Records</span>
+                        <div class="stat-icon">▤</div>
+                    </div>
+                    <h2 id="totalRecords">0</h2>
+                    <p>All borrowing records</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Borrowings</span>
+                        <div class="stat-icon">⇄</div>
+                    </div>
+                    <h2 id="activeRecords">0</h2>
+                    <p>Books currently borrowed</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Overdue Records</span>
+                        <div class="stat-icon warning-icon">!</div>
+                    </div>
+                    <h2 id="overdueRecords">0</h2>
+                    <p>Books past their due date</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Returned Books</span>
+                        <div class="stat-icon">✓</div>
+                    </div>
+                    <h2 id="returnedRecords">0</h2>
+                    <p>Successfully returned books</p>
+                </div>
+
+            </div>
+
+            <!-- BORROWING RECORDS -->
+            <section class="content-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Borrowing Records</h2>
+                        <p>View borrower details and manage book returns.</p>
+                    </div>
+
+                    <span class="records-count" id="recordsCount">0 records</span>
+                </div>
+
+                <!-- SEARCH AND FILTER -->
+                <div class="table-controls borrowing-controls">
+
+                    <input
+                        type="search"
+                        id="recordSearch"
+                        placeholder="Search by borrower, book or ID..."
+                        aria-label="Search borrowing records"
+                    >
+
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="all">All Statuses</option>
+                        <option value="Borrowed">Borrowed</option>
+                        <option value="Overdue">Overdue</option>
+                        <option value="Returned">Returned</option>
+                    </select>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-container">
+                    <table class="borrowing-table">
+                        <thead>
+                            <tr>
+                                <th>Borrowing ID</th>
+                                <th>Borrower</th>
+                                <th>Book Title</th>
+                                <th>Borrowing Date</th>
+                                <th>Due Date</th>
+                                <th>Return Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="borrowingTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="empty-message" id="emptyState" hidden>
+                    No borrowing records found.
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>© 2026 Open Shelf Library. All rights reserved.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- RETURN CONFIRMATION MODAL -->
+<div class="modal-overlay" id="returnModal" aria-hidden="true">
+
+    <div class="modal return-modal" role="dialog" aria-modal="true">
+
+        <div class="return-icon">↩</div>
+
+        <h2>Confirm Book Return</h2>
+
+        <p id="returnMessage">
+            Are you sure you want to mark this book as returned?
+        </p>
+
+        <div class="modal-footer return-actions">
+
+            <button
+                type="button"
+                class="secondary-button"
+                id="cancelReturn"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="return-confirm-btn"
+                id="confirmReturn"
+            >
+                Confirm Return
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- LOGOUT CONFIRMATION MODAL: SAME AS DASHBOARD -->
+<div class="modal-overlay" id="logoutModal" aria-hidden="true">
+
+    <div
+        class="modal logout-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="logoutTitle"
+    >
+
+        <div class="logout-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 17l5-5-5-5"></path>
+                <path d="M15 12H3"></path>
+                <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"></path>
+            </svg>
+        </div>
+
+        <h2 id="logoutTitle">Are you sure?</h2>
+
+        <p>Are you sure you want to log out?</p>
+
+        <div class="modal-footer logout-actions">
+
+            <button
+                type="button"
+                class="secondary-button"
+                id="cancelLogout"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="danger-button"
+                id="confirmLogout"
+            >
+                Confirm
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TOAST MESSAGES -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../../static/js/admin/borrowing&returning.js"></script>
+
+</body>
+</html>
