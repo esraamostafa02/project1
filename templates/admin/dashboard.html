@@ -1,136 +1,180 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Open Shelf | Admin Dashboard</title>
+
     <link rel="stylesheet" href="../../static/css/admin/dashboard.css">
 </head>
+
 <body>
 
 <div class="dashboard-layout">
 
-    <!-- Sidebar -->
-    
-<aside class="sidebar" id="sidebar">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
 
-    <!-- Brand -->
-    <div class="brand">
-        <div class="brand-icon">OS</div>
-        <div>
-            <h2>Open Shelf</h2>
-            <span>Library Management</span>
-        </div>
-    </div>
-
-    <!-- Main Navigation -->
-    <div class="sidebar-section">
-        <p class="section-label">MAIN MENU</p>
-
-        <a href="dashboard.html" class="nav-link active">
-            <span>▦</span>
-            Dashboard
-        </a>
-
-        <a href="book-management.html" class="nav-link">
-    <span>▤</span>
-    Books Management
-</a>
-
-        <a href="borrowers.html" class="nav-link">
-            <span>♙</span>
-            Borrowers Management
-        </a>
-
-        <a href="borrowing-return.html" class="nav-link">
-            <span>⇄</span>
-            Borrowing &amp; Returning
-        </a>
-    </div>
-
-    <!-- Admin Profile -->
-    <div class="sidebar-bottom">
-        <div class="admin-mini">
-            <div class="avatar">A</div>
+        <div class="brand">
+            <div class="brand-icon">OS</div>
             <div>
-                <strong>Admin</strong>
-                <span>Administrator</span>
+                <h2>Open Shelf</h2>
+                <span>Library Management</span>
             </div>
         </div>
 
-        <button class="logout-btn" id="logoutBtn">
-            ↪ <span>Log out</span>
-        </button>
-    </div>
+        <div class="sidebar-section">
+            <p class="section-label">MAIN MENU</p>
 
-</aside>
+            <a href="dashboard.html" class="nav-link active">
+                <span>▦</span>
+                Dashboard
+            </a>
 
+            <a href="book-management.html" class="nav-link">
+                <span>▤</span>
+                Books Management
+            </a>
 
-    <!-- Main Content -->
-    <main class="main-content">
+            <a href="borrowers-management.html" class="nav-link">
+                <span>♙</span>
+                Borrowers Management
+            </a>
 
-        <!-- Topbar -->
-        <header class="topbar">
-            <div class="topbar-left">
-                <button class="menu-toggle" id="menuToggle">☰</button>
+            <a href="borrowing&amp;returning.html" class="nav-link">
+                <span>⇄</span>
+                Borrowing &amp; Returning
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini">
+                <div class="avatar">A</div>
                 <div>
-                    <h1>Dashboard</h1>
-                    <p>Welcome back! Here's what's happening in your library.</p>
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
                 </div>
             </div>
 
-            <div class="topbar-actions">
+            <button class="logout-btn" id="logoutBtn" type="button">
+                ↪ <span>Log out</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" type="button">
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, Admin. Here's your library overview.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
                 <div class="date-display" id="currentDate"></div>
 
+                <!-- NOTIFICATIONS -->
                 <div class="dropdown-wrapper">
-                    <button class="icon-btn" id="notificationBtn" aria-label="Notifications">
-                        ♧
-                        <span class="notification-dot" id="notificationDot"></span>
+
+                    <button
+                        class="icon-btn"
+                        id="notificationBtn"
+                        type="button"
+                        aria-label="Notifications"
+                        aria-expanded="false"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                            <path d="M10 21h4"></path>
+                        </svg>
+
+                        <span
+                            class="notification-dot"
+                            id="notificationDot"
+                        ></span>
                     </button>
 
-                    <div class="dropdown notification-dropdown" id="notificationDropdown">
+                    <div
+                        class="dropdown notification-dropdown"
+                        id="notificationDropdown"
+                    >
                         <h3>Notifications</h3>
                         <div id="notificationList"></div>
                     </div>
+
                 </div>
 
+                <!-- ADMIN PROFILE -->
                 <div class="dropdown-wrapper">
-                    <button class="profile-btn" id="profileBtn">
+
+                    <button
+                        class="profile-btn"
+                        id="profileBtn"
+                        type="button"
+                        aria-expanded="false"
+                    >
                         <div class="avatar">A</div>
                         <span>Admin</span>
-                        <span>⌄</span>
+                        <span class="dropdown-arrow">⌄</span>
                     </button>
 
-                    <div class="dropdown profile-dropdown" id="profileDropdown">
-                        <strong>Administrator</strong>
-                        <span>admin@openshelf.com</span>
+                    <div
+                        class="dropdown profile-dropdown"
+                        id="profileDropdown"
+                    >
+                        <strong>Admin</strong>
+                        <span>Administrator</span>
+
                         <hr>
-                        <button id="profileLogout">Log out</button>
+
+                        <button id="profileLogout" type="button">
+                            ↪ Log out
+                        </button>
                     </div>
+
                 </div>
+
             </div>
+
         </header>
 
-        <!-- Page Content -->
+        <!-- PAGE CONTENT -->
         <section class="page-content">
 
-            <div class="welcome-section">
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
                 <div>
                     <p class="eyebrow">OPEN SHELF LIBRARY</p>
-                    <h2>Library Overview</h2>
-                    <p>Manage your library activities from one place.</p>
+                    <h2>Welcome to Open Shelf!</h2>
+                    <p>
+                        Manage your library, track borrowing activities
+                        and keep everything organized.
+                    </p>
                 </div>
-                <div class="welcome-icon">📚</div>
-            </div>
 
-            <!-- Statistics -->
+                <div class="welcome-icon">📚</div>
+            </section>
+
+            <!-- STATISTICS -->
             <div class="stats-grid">
 
                 <div class="stat-card">
                     <div class="stat-top">
                         <span>Total Books</span>
-                        <div class="stat-icon">▤</div>
+                        <div class="stat-icon">📚</div>
                     </div>
                     <h2 id="totalBooks">0</h2>
                     <p>Books in the library</p>
@@ -138,11 +182,11 @@
 
                 <div class="stat-card">
                     <div class="stat-top">
-                        <span>Registered Members</span>
+                        <span>Total Users</span>
                         <div class="stat-icon">♙</div>
                     </div>
                     <h2 id="totalUsers">0</h2>
-                    <p>Library members</p>
+                    <p>Registered members</p>
                 </div>
 
                 <div class="stat-card">
@@ -160,65 +204,67 @@
                         <div class="stat-icon warning-icon">!</div>
                     </div>
                     <h2 id="overdueBooks">0</h2>
-                    <p>Need your attention</p>
+                    <p>Books past their due date</p>
                 </div>
 
             </div>
 
-            <!-- Quick Actions -->
+            <!-- QUICK ACTIONS -->
             <div class="section-heading">
-                <div>
-                    <h2>Quick Actions</h2>
-                    <p>Frequently used management tools</p>
-                </div>
+                <h2>Quick Actions</h2>
+                <p>Access the main library management pages.</p>
             </div>
 
             <div class="quick-actions">
-                <a href="books.html" class="action-card">
-                    <span class="action-icon">＋</span>
+
+                <a href="book-management.html" class="action-card">
+                    <div class="action-icon">📚</div>
                     <div>
                         <strong>Manage Books</strong>
-                        <p>Add or update books</p>
+                        <p>Add, edit and organize books</p>
                     </div>
                     <span class="action-arrow">→</span>
                 </a>
 
-                <a href="users.html" class="action-card">
-                    <span class="action-icon">♙</span>
+                <a href="borrowers-management.html" class="action-card">
+                    <div class="action-icon">♙</div>
                     <div>
-                        <strong>Manage Members</strong>
-                        <p>View library members</p>
+                        <strong>Manage Borrowers</strong>
+                        <p>View registered members</p>
                     </div>
                     <span class="action-arrow">→</span>
                 </a>
 
-                <a href="borrowings.html" class="action-card">
-                    <span class="action-icon">⇄</span>
+                <a href="borrowing&amp;returning.html" class="action-card">
+                    <div class="action-icon">⇄</div>
                     <div>
-                        <strong>Borrowings</strong>
-                        <p>Track borrowed books</p>
+                        <strong>Borrowing &amp; Returning</strong>
+                        <p>Track borrowing transactions</p>
                     </div>
                     <span class="action-arrow">→</span>
                 </a>
+
             </div>
 
-            <!-- Recent Books -->
-            <div class="content-panel">
+            <!-- RECENT BOOKS -->
+            <section class="content-panel">
+
                 <div class="panel-header">
                     <div>
                         <h2>Recent Books</h2>
-                        <p>Recently added books to the library</p>
+                        <p>Recently added books in your library.</p>
                     </div>
 
-                    <a href="books.html" class="view-all">View all →</a>
+                    <a href="book-management.html" class="view-all">
+                        View All →
+                    </a>
                 </div>
 
                 <div class="table-controls">
                     <input
-                        type="search"
+                        type="text"
                         id="bookSearch"
                         placeholder="Search books..."
-                        aria-label="Search books"
                     >
                 </div>
 
@@ -232,29 +278,36 @@
                                 <th>Status</th>
                             </tr>
                         </thead>
+
                         <tbody id="recentBooksTable"></tbody>
                     </table>
                 </div>
-                <p class="empty-message" id="booksEmpty" hidden>No books found.</p>
-            </div>
 
-            <!-- Recent Activities -->
-            <div class="content-panel">
+                <div class="empty-message" id="booksEmpty" hidden>
+                    No books found.
+                </div>
+
+            </section>
+
+            <!-- RECENT ACTIVITIES -->
+            <section class="content-panel">
+
                 <div class="panel-header">
                     <div>
                         <h2>Recent Borrowing Activities</h2>
-                        <p>Latest borrowing transactions</p>
+                        <p>Latest borrowing and returning transactions.</p>
                     </div>
 
-                    <a href="borrowings.html" class="view-all">View all →</a>
+                    <a href="borrowing&amp;returning.html" class="view-all">
+                        View All →
+                    </a>
                 </div>
 
                 <div class="table-controls">
                     <input
-                        type="search"
+                        type="text"
                         id="activitySearch"
                         placeholder="Search activities..."
-                        aria-label="Search activities"
                     >
                 </div>
 
@@ -269,20 +322,74 @@
                                 <th>Status</th>
                             </tr>
                         </thead>
+
                         <tbody id="recentActivitiesTable"></tbody>
                     </table>
                 </div>
-                <p class="empty-message" id="activitiesEmpty" hidden>No activities found.</p>
-            </div>
+
+                <div class="empty-message" id="activitiesEmpty" hidden>
+                    No recent activities found.
+                </div>
+
+            </section>
 
             <footer class="dashboard-footer">
                 <p>© 2026 Open Shelf Library. All rights reserved.</p>
             </footer>
 
         </section>
+
     </main>
+
+</div>
+
+<!-- LOGOUT CONFIRMATION MODAL -->
+<div class="modal-overlay" id="logoutModal" aria-hidden="true">
+
+    <div
+        class="modal logout-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="logoutTitle"
+    >
+
+        <div class="logout-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 17l5-5-5-5"></path>
+                <path d="M15 12H3"></path>
+                <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"></path>
+            </svg>
+        </div>
+
+        <h2 id="logoutTitle">Are you sure?</h2>
+
+        <p>Are you sure you want to log out?</p>
+
+        <div class="modal-footer logout-actions">
+
+            <button
+                type="button"
+                class="secondary-button"
+                id="cancelLogout"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="danger-button"
+                id="confirmLogout"
+            >
+                Confirm
+            </button>
+
+        </div>
+
+    </div>
+
 </div>
 
 <script src="../../static/js/admin/dashboard.js"></script>
+
 </body>
 </html>

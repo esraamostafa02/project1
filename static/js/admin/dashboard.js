@@ -1,4 +1,3 @@
-
 /* =====================================
    OPEN SHELF - ADMIN DASHBOARD
 ===================================== */
@@ -136,6 +135,7 @@ function isOverdue(borrowing) {
 function getBorrowingStatus(borrowing) {
     if (borrowing.status === "Returned") return "Returned";
     if (isOverdue(borrowing)) return "Overdue";
+
     return "Borrowed";
 }
 
@@ -196,9 +196,11 @@ function renderRecentBooks(searchText = "") {
     const table = getElement("recentBooksTable");
     const emptyMessage = getElement("booksEmpty");
 
-    const filteredBooks = db.books.filter(book => {
-        const search = searchText.toLowerCase();
+    if (!table || !emptyMessage) return;
 
+    const search = searchText.toLowerCase();
+
+    const filteredBooks = db.books.filter(book => {
         return (
             book.title.toLowerCase().includes(search) ||
             book.author.toLowerCase().includes(search) ||
@@ -242,9 +244,11 @@ function renderRecentActivities(searchText = "") {
     const table = getElement("recentActivitiesTable");
     const emptyMessage = getElement("activitiesEmpty");
 
-    const filteredActivities = db.borrowings.filter(item => {
-        const search = searchText.toLowerCase();
+    if (!table || !emptyMessage) return;
 
+    const search = searchText.toLowerCase();
+
+    const filteredActivities = db.borrowings.filter(item => {
         const member = getUserName(item.userId).toLowerCase();
         const book = getBookTitle(item.bookId).toLowerCase();
 
@@ -310,7 +314,11 @@ function renderNotifications() {
     const notificationList = getElement("notificationList");
     const notificationDot = getElement("notificationDot");
 
-    const overdueItems = db.borrowings.filter(item => isOverdue(item));
+    if (!notificationList || !notificationDot) return;
+
+    const overdueItems = db.borrowings.filter(
+        item => isOverdue(item)
+    );
 
     const notifications = [];
 
@@ -366,24 +374,42 @@ function setupDropdowns() {
     const notificationDropdown = getElement("notificationDropdown");
     const profileDropdown = getElement("profileDropdown");
 
+    if (
+        !notificationBtn ||
+        !profileBtn ||
+        !notificationDropdown ||
+        !profileDropdown
+    ) return;
+
     notificationBtn.addEventListener("click", (event) => {
         event.stopPropagation();
 
         profileDropdown.classList.remove("show");
-        notificationDropdown.classList.toggle("show");
+
+        const isOpen = notificationDropdown.classList.toggle("show");
+
+        notificationBtn.setAttribute("aria-expanded", isOpen);
+        profileBtn.setAttribute("aria-expanded", "false");
     });
 
     profileBtn.addEventListener("click", (event) => {
         event.stopPropagation();
 
         notificationDropdown.classList.remove("show");
-        profileDropdown.classList.toggle("show");
+
+        const isOpen = profileDropdown.classList.toggle("show");
+
+        profileBtn.setAttribute("aria-expanded", isOpen);
+        notificationBtn.setAttribute("aria-expanded", "false");
     });
 
     document.addEventListener("click", (event) => {
         if (!event.target.closest(".dropdown-wrapper")) {
             notificationDropdown.classList.remove("show");
             profileDropdown.classList.remove("show");
+
+            notificationBtn.setAttribute("aria-expanded", "false");
+            profileBtn.setAttribute("aria-expanded", "false");
         }
     });
 }
@@ -394,13 +420,20 @@ function setupDropdowns() {
 ===================================== */
 
 function setupSearch() {
-    getElement("bookSearch").addEventListener("input", (event) => {
-        renderRecentBooks(event.target.value);
-    });
+    const bookSearch = getElement("bookSearch");
+    const activitySearch = getElement("activitySearch");
 
-    getElement("activitySearch").addEventListener("input", (event) => {
-        renderRecentActivities(event.target.value);
-    });
+    if (bookSearch) {
+        bookSearch.addEventListener("input", (event) => {
+            renderRecentBooks(event.target.value);
+        });
+    }
+
+    if (activitySearch) {
+        activitySearch.addEventListener("input", (event) => {
+            renderRecentActivities(event.target.value);
+        });
+    }
 }
 
 
@@ -412,7 +445,10 @@ function setupMobileMenu() {
     const menuToggle = getElement("menuToggle");
     const sidebar = getElement("sidebar");
 
-    menuToggle.addEventListener("click", () => {
+    if (!menuToggle || !sidebar) return;
+
+    menuToggle.addEventListener("click", (event) => {
+        event.stopPropagation();
         sidebar.classList.toggle("open");
     });
 
@@ -425,25 +461,91 @@ function setupMobileMenu() {
             sidebar.classList.remove("open");
         }
     });
+
+    // Close sidebar after selecting a page
+    sidebar.querySelectorAll(".nav-link").forEach(link => {
+        link.addEventListener("click", () => {
+            sidebar.classList.remove("open");
+        });
+    });
 }
 
 
 /* =====================================
-   LOGOUT
+   LOGOUT CONFIRMATION MODAL
 ===================================== */
 
-function logout() {
-    const confirmed = window.confirm("Are you sure you want to log out?");
-
-    if (confirmed) {
-        // Connect this action to the real login page later.
-        alert("Logout will be connected to the authentication system.");
-    }
-}
-
 function setupLogout() {
-    getElement("logoutBtn").addEventListener("click", logout);
-    getElement("profileLogout").addEventListener("click", logout);
+    const logoutBtn = getElement("logoutBtn");
+    const profileLogout = getElement("profileLogout");
+
+    const logoutModal = getElement("logoutModal");
+    const cancelLogout = getElement("cancelLogout");
+    const confirmLogout = getElement("confirmLogout");
+
+    if (
+        !logoutModal ||
+        !cancelLogout ||
+        !confirmLogout
+    ) return;
+
+    let previousFocus = null;
+
+    function openLogoutModal() {
+        previousFocus = document.activeElement;
+
+        // Close dropdowns
+        getElement("notificationDropdown")?.classList.remove("show");
+        getElement("profileDropdown")?.classList.remove("show");
+
+        getElement("notificationBtn")?.setAttribute("aria-expanded", "false");
+        getElement("profileBtn")?.setAttribute("aria-expanded", "false");
+
+        logoutModal.hidden = false;
+        cancelLogout.focus();
+    }
+
+    function closeLogoutModal() {
+        logoutModal.hidden = true;
+
+        if (previousFocus) {
+            previousFocus.focus();
+        }
+    }
+
+    function confirmLogoutAction() {
+        window.location.href = "../shared/login.html";
+    }
+
+    // Sidebar Logout
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", openLogoutModal);
+    }
+
+    // Profile Dropdown Logout
+    if (profileLogout) {
+        profileLogout.addEventListener("click", openLogoutModal);
+    }
+
+    // Cancel
+    cancelLogout.addEventListener("click", closeLogoutModal);
+
+    // Confirm
+    confirmLogout.addEventListener("click", confirmLogoutAction);
+
+    // Close when clicking outside the modal content
+    logoutModal.addEventListener("click", (event) => {
+        if (event.target === logoutModal) {
+            closeLogoutModal();
+        }
+    });
+
+    // Close when pressing Escape
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !logoutModal.hidden) {
+            closeLogoutModal();
+        }
+    });
 }
 
 
@@ -462,6 +564,14 @@ function initializeDashboard() {
     setupSearch();
     setupMobileMenu();
     setupLogout();
+
+    // Refresh date and overdue information periodically
+    setInterval(() => {
+        renderCurrentDate();
+        renderStats();
+        renderRecentActivities();
+        renderNotifications();
+    }, 60000);
 }
 
 document.addEventListener("DOMContentLoaded", initializeDashboard);
