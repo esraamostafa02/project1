@@ -5,8 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Open Shelf | Books Management</title>
-
-    <!-- Correct CSS path for your project -->
     <link rel="stylesheet" href="../../static/css/admin/book-management.css">
 </head>
 
@@ -50,17 +48,32 @@
         </div>
 
         <div class="sidebar-bottom">
-            <div class="admin-mini">
+
+            <button class="admin-mini admin-menu-trigger"
+                    type="button"
+                    aria-expanded="false">
                 <div class="avatar">A</div>
                 <div>
                     <strong>Admin</strong>
                     <span>Administrator</span>
                 </div>
+            </button>
+
+            <div class="account-menu sidebar-account-menu">
+                <div class="account-menu-heading">
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+
+                <button type="button" class="account-logout logout-trigger">
+                    <span>↪</span> Logout
+                </button>
             </div>
 
-            <button class="logout-btn" id="logoutBtn" type="button">
+            <button class="logout-btn logout-trigger" type="button">
                 ↪ <span>Log out</span>
             </button>
+
         </div>
 
     </aside>
@@ -72,7 +85,12 @@
         <header class="topbar">
 
             <div class="topbar-left">
-                <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        type="button"
+                        aria-label="Open menu">
+                    ☰
+                </button>
 
                 <div>
                     <h1>Books Management</h1>
@@ -81,12 +99,64 @@
             </div>
 
             <div class="topbar-right">
+
                 <div class="date-display" id="currentDate"></div>
 
-                <div class="profile">
-                    <div class="avatar">A</div>
-                    <span>Admin</span>
+                <!-- NOTIFICATIONS -->
+                <div class="notification-wrapper">
+
+                    <button class="icon-button notification-button"
+                            id="notificationButton"
+                            type="button"
+                            aria-label="Notifications"
+                            aria-expanded="false">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                            <path d="M10 21h4"/>
+                        </svg>
+
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="notification-menu" id="notificationMenu">
+                        <div class="dropdown-heading">Notifications</div>
+
+                        <div class="notification-empty">
+                            <span class="notification-empty-icon">✓</span>
+                            <p>No new notifications</p>
+                        </div>
+                    </div>
+
                 </div>
+
+                <!-- TOP ADMIN MENU -->
+                <div class="top-admin-wrapper">
+
+                    <button class="profile admin-menu-trigger"
+                            type="button"
+                            aria-expanded="false">
+
+                        <div class="avatar">A</div>
+                        <span>Admin</span>
+                        <span class="dropdown-arrow">⌄</span>
+                    </button>
+
+                    <div class="account-menu top-account-menu">
+
+                        <div class="account-menu-heading">
+                            <strong>Admin</strong>
+                            <small>Administrator</small>
+                        </div>
+
+                        <button type="button" class="account-logout logout-trigger">
+                            <span>↪</span> Logout
+                        </button>
+
+                    </div>
+
+                </div>
+
             </div>
 
         </header>
@@ -101,7 +171,9 @@
                     <p>View, add, edit and manage all library books.</p>
                 </div>
 
-                <button class="primary-btn" id="addBookBtn" type="button">
+                <button class="primary-btn"
+                        id="addBookBtn"
+                        type="button">
                     <span>＋</span> Add New Book
                 </button>
             </div>
@@ -123,7 +195,7 @@
                         <span>Total Copies</span>
                         <div class="stat-icon">▥</div>
                     </div>
-                    <h2 id="totalCopies">0</h2>
+                    <h2 id="totalCopiesStat">0</h2>
                     <p>All copies in the library</p>
                 </div>
 
@@ -155,6 +227,7 @@
 
                     <div class="search-box">
                         <span>⌕</span>
+
                         <input
                             type="search"
                             id="bookSearch"
@@ -176,6 +249,7 @@
 
                 <!-- BOOKS TABLE -->
                 <div class="table-container">
+
                     <table>
                         <thead>
                             <tr>
@@ -191,6 +265,7 @@
 
                         <tbody id="booksTableBody"></tbody>
                     </table>
+
                 </div>
 
                 <div class="empty-state" id="emptyState" hidden>
@@ -208,8 +283,8 @@
         </section>
 
     </main>
-</div>
 
+</div>
 
 <!-- ADD / EDIT BOOK MODAL -->
 <div class="modal-overlay" id="bookModal">
@@ -226,8 +301,9 @@
                 class="close-btn"
                 id="closeModalBtn"
                 type="button"
-                aria-label="Close"
-            >×</button>
+                aria-label="Close">
+                ×
+            </button>
         </div>
 
         <form id="bookForm">
@@ -241,8 +317,7 @@
                     id="title"
                     placeholder="Enter book title"
                     required
-                    maxlength="100"
-                >
+                    maxlength="100">
             </div>
 
             <div class="form-row">
@@ -254,8 +329,7 @@
                         id="author"
                         placeholder="Enter author name"
                         required
-                        maxlength="80"
-                    >
+                        maxlength="80">
                 </div>
 
                 <div class="form-group">
@@ -266,8 +340,7 @@
                         placeholder="e.g. Fiction"
                         required
                         maxlength="50"
-                        list="categorySuggestions"
-                    >
+                        list="categorySuggestions">
 
                     <datalist id="categorySuggestions">
                         <option value="Fiction">
@@ -288,8 +361,7 @@
                     id="description"
                     rows="3"
                     placeholder="Write a short description..."
-                    maxlength="500"
-                ></textarea>
+                    maxlength="500"></textarea>
             </div>
 
             <div class="form-row">
@@ -301,8 +373,7 @@
                         id="totalCopies"
                         min="1"
                         step="1"
-                        required
-                    >
+                        required>
                 </div>
 
                 <div class="form-group">
@@ -312,8 +383,7 @@
                         id="availableCopiesInput"
                         min="0"
                         step="1"
-                        required
-                    >
+                        required>
                 </div>
 
             </div>
@@ -323,24 +393,71 @@
             </p>
 
             <div class="form-actions">
-                <button type="button" class="cancel-btn" id="cancelBtn">
+
+                <button type="button"
+                        class="cancel-btn"
+                        id="cancelBtn">
                     Cancel
                 </button>
 
-                <button type="submit" class="primary-btn" id="saveBookBtn">
+                <button type="submit"
+                        class="primary-btn"
+                        id="saveBookBtn">
                     Save Book
                 </button>
+
             </div>
 
         </form>
 
     </div>
+
+</div>
+
+<!-- LOGOUT CONFIRMATION MODAL -->
+<div class="modal-overlay"
+     id="logoutModal"
+     aria-hidden="true">
+
+    <div class="modal logout-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="logoutTitle">
+
+        <div class="logout-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 17l5-5-5-5"/>
+                <path d="M15 12H3"/>
+                <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/>
+            </svg>
+        </div>
+
+        <h2 id="logoutTitle">Are you sure?</h2>
+        <p>Are you sure you want to log out?</p>
+
+        <div class="modal-footer logout-actions">
+
+            <button type="button"
+                    class="secondary-button"
+                    id="cancelLogout">
+                Cancel
+            </button>
+
+            <button type="button"
+                    class="danger-button"
+                    id="confirmLogout">
+                Yes, Log out
+            </button>
+
+        </div>
+
+    </div>
+
 </div>
 
 <!-- TOAST MESSAGE -->
 <div class="toast" id="toast"></div>
 
-<!-- Correct JavaScript path for your project -->
 <script src="../../static/js/admin/book-management.js"></script>
 
 </body>

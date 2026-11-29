@@ -6,17 +6,13 @@
     --warm-gray: #88807E;
     --beige: #D2C0B2;
     --ivory: #ECE4D9;
-
     --white: #FFFFFF;
     --background: #F7F5F2;
     --border: #E6DED5;
-
     --success: #477A60;
     --success-bg: #E5F1E9;
-
     --danger: #B44F4F;
     --danger-bg: #F8E5E3;
-
     --shadow: 0 4px 18px rgba(31, 49, 59, 0.06);
 }
 
@@ -147,10 +143,17 @@ a {
 }
 
 .admin-mini {
+    width: 100%;
     display: flex;
     align-items: center;
     gap: 11px;
     margin-bottom: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--white);
+    text-align: left;
+    cursor: pointer;
 }
 
 .avatar {
@@ -223,12 +226,13 @@ a {
 .topbar-right {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
 }
 
 .date-display {
     color: var(--warm-gray);
     font-size: 12px;
+    white-space: nowrap;
 }
 
 .profile {
@@ -236,6 +240,15 @@ a {
     align-items: center;
     gap: 9px;
     font-size: 12px;
+    border: 0;
+    background: transparent;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.dropdown-arrow {
+    color: var(--warm-gray);
+    font-size: 16px;
 }
 
 .menu-toggle {
@@ -244,6 +257,129 @@ a {
     border: none;
     font-size: 23px;
     color: var(--primary-color);
+}
+
+/* NOTIFICATIONS AND ADMIN DROPDOWNS */
+
+.top-admin-wrapper,
+.notification-wrapper {
+    position: relative;
+}
+
+.icon-button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--primary-color);
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.notification-wrapper svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.notification-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--danger);
+    border-radius: 50%;
+    position: absolute;
+    top: 7px;
+    right: 7px;
+}
+
+.account-menu,
+.notification-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 210px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    box-shadow: 0 8px 24px rgba(31, 49, 59, 0.12);
+    z-index: 60;
+    overflow: hidden;
+}
+
+.account-menu.show,
+.notification-menu.show {
+    display: block;
+}
+
+.sidebar-account-menu {
+    left: 0;
+    right: auto;
+    bottom: calc(100% + 8px);
+    top: auto;
+}
+
+.account-menu-heading,
+.dropdown-heading {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.account-menu-heading strong,
+.account-menu-heading small {
+    display: block;
+}
+
+.account-menu-heading small {
+    color: var(--warm-gray);
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+.account-logout {
+    width: 100%;
+    padding: 12px 15px;
+    border: 0;
+    background: var(--white);
+    text-align: left;
+    color: var(--primary-color);
+    font-size: 12px;
+}
+
+.account-logout:hover {
+    background: var(--background);
+}
+
+.notification-empty {
+    padding: 20px 12px;
+    text-align: center;
+    color: var(--warm-gray);
+    font-size: 11px;
+}
+
+.notification-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.admin-mini:focus-visible,
+.profile:focus-visible,
+.icon-button:focus-visible {
+    outline: 2px solid var(--beige);
+    outline-offset: 3px;
 }
 
 /* PAGE CONTENT */
@@ -562,7 +698,7 @@ tbody tr:hover {
     color: var(--warm-gray);
 }
 
-/* MODAL */
+/* MODALS */
 
 .modal-overlay {
     position: fixed;
@@ -680,6 +816,77 @@ tbody tr:hover {
     font-size: 12px;
 }
 
+/* LOGOUT MODAL */
+
+.logout-modal {
+    max-width: 400px;
+    text-align: center;
+}
+
+.logout-modal h2 {
+    font-size: 19px;
+    margin: 12px 0 8px;
+}
+
+.logout-modal p {
+    color: var(--warm-gray);
+    font-size: 12px;
+}
+
+.logout-icon {
+    width: 46px;
+    height: 46px;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.logout-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+.secondary-button,
+.danger-button {
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.secondary-button {
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--primary-color);
+}
+
+.danger-button {
+    border: 0;
+    background: var(--danger);
+    color: var(--white);
+}
+
+.logout-actions {
+    justify-content: center;
+    margin-top: 20px;
+}
+
 /* TOAST */
 
 .toast {
@@ -731,7 +938,8 @@ tbody tr:hover {
         position: fixed;
         left: 0;
         top: 0;
-        z-index: 50;
+        bottom: 0;
+        z-index: 80;
         transform: translateX(-100%);
     }
 
@@ -793,6 +1001,8 @@ tbody tr:hover {
     }
 
     .topbar-right {
+        width: 100%;
+        justify-content: flex-end;
         gap: 10px;
     }
 

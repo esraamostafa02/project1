@@ -89,13 +89,23 @@ function showToast(message) {
 /* 3. CURRENT DATE */
 
 function renderCurrentDate() {
-    getElement("currentDate").textContent =
-        new Date().toLocaleDateString("en-GB", {
-            weekday: "short",
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        });
+    const dateElement = getElement("currentDate");
+
+    if (!dateElement) return;
+
+    dateElement.textContent = new Date().toLocaleDateString("en-GB", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+function setupCurrentDate() {
+    renderCurrentDate();
+
+    // Update the displayed date automatically.
+    setInterval(renderCurrentDate, 60 * 1000);
 }
 
 
@@ -115,7 +125,7 @@ function renderStatistics() {
     );
 
     getElement("totalBooks").textContent = totalBooks;
-    getElement("totalCopies").textContent = totalCopies;
+    getElement("totalCopiesStat").textContent = totalCopies;
     getElement("availableCopies").textContent = availableCopies;
 }
 
@@ -132,6 +142,7 @@ function renderCategoryFilter() {
 
     categoryFilter.innerHTML = `
         <option value="all">All Categories</option>
+
         ${categories.map(category => `
             <option value="${escapeHTML(category)}">
                 ${escapeHTML(category)}
@@ -158,6 +169,7 @@ function renderBooks() {
     const selectedAvailability = getElement("availabilityFilter").value;
 
     const filteredBooks = books.filter(book => {
+
         const matchesSearch =
             book.title.toLowerCase().includes(searchText) ||
             book.author.toLowerCase().includes(searchText) ||
@@ -178,7 +190,9 @@ function renderBooks() {
                 book.availableCopies === 0
             );
 
-        return matchesSearch && matchesCategory && matchesAvailability;
+        return matchesSearch &&
+               matchesCategory &&
+               matchesAvailability;
     });
 
     tableBody.innerHTML = "";
@@ -196,6 +210,7 @@ function renderBooks() {
     emptyState.hidden = true;
 
     filteredBooks.forEach(book => {
+
         const row = document.createElement("tr");
 
         const status = book.availableCopies > 0
@@ -228,12 +243,12 @@ function renderBooks() {
 
             <td>
                 <div class="action-buttons">
+
                     <button
                         class="action-btn edit-btn"
                         data-action="edit"
                         data-id="${book.id}"
-                        type="button"
-                    >
+                        type="button">
                         Edit
                     </button>
 
@@ -241,10 +256,10 @@ function renderBooks() {
                         class="action-btn delete-btn"
                         data-action="delete"
                         data-id="${book.id}"
-                        type="button"
-                    >
+                        type="button">
                         Delete
                     </button>
+
                 </div>
             </td>
         `;
@@ -267,11 +282,12 @@ function openAddBookModal() {
     getElement("availableCopiesInput").value = 1;
 
     getElement("bookModal").classList.add("show");
+
     getElement("title").focus();
 }
 
 
-/* 8. CLOSE MODAL */
+/* 8. CLOSE BOOK MODAL */
 
 function closeBookModal() {
     getElement("bookModal").classList.remove("show");
@@ -301,6 +317,7 @@ function openEditBookModal(bookId) {
     getElement("saveBookBtn").textContent = "Update Book";
 
     getElement("bookModal").classList.add("show");
+
     getElement("title").focus();
 }
 
@@ -318,6 +335,7 @@ function saveBook(event) {
     const description = getElement("description").value.trim();
 
     const totalCopies = Number(getElement("totalCopies").value);
+
     const availableCopies = Number(
         getElement("availableCopiesInput").value
     );
@@ -339,7 +357,10 @@ function saveBook(event) {
     }
 
     if (bookId) {
-        const book = books.find(item => item.id === Number(bookId));
+
+        const book = books.find(
+            item => item.id === Number(bookId)
+        );
 
         if (!book) {
             showToast("Book not found.");
@@ -356,6 +377,7 @@ function saveBook(event) {
         showToast("Book updated successfully!");
 
     } else {
+
         const newBook = {
             id: nextBookId++,
             title,
@@ -404,6 +426,7 @@ function deleteBook(bookId) {
 
 function setupTableActions() {
     getElement("booksTableBody").addEventListener("click", event => {
+
         const button = event.target.closest("button[data-action]");
 
         if (!button) return;
@@ -425,7 +448,11 @@ function setupTableActions() {
 /* 13. SEARCH AND FILTERS */
 
 function setupFilters() {
-    getElement("bookSearch").addEventListener("input", renderBooks);
+
+    getElement("bookSearch").addEventListener(
+        "input",
+        renderBooks
+    );
 
     getElement("categoryFilter").addEventListener(
         "change",
@@ -439,9 +466,10 @@ function setupFilters() {
 }
 
 
-/* 14. MODAL EVENTS */
+/* 14. BOOK MODAL EVENTS */
 
 function setupModal() {
+
     getElement("addBookBtn").addEventListener(
         "click",
         openAddBookModal
@@ -463,13 +491,8 @@ function setupModal() {
     );
 
     getElement("bookModal").addEventListener("click", event => {
-        if (event.target === getElement("bookModal")) {
-            closeBookModal();
-        }
-    });
 
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") {
+        if (event.target === getElement("bookModal")) {
             closeBookModal();
         }
     });
@@ -479,6 +502,7 @@ function setupModal() {
 /* 15. MOBILE SIDEBAR */
 
 function setupMobileMenu() {
+
     const menuToggle = getElement("menuToggle");
     const sidebar = getElement("sidebar");
 
@@ -487,6 +511,7 @@ function setupMobileMenu() {
     });
 
     document.addEventListener("click", event => {
+
         if (
             window.innerWidth <= 850 &&
             !sidebar.contains(event.target) &&
@@ -498,41 +523,199 @@ function setupMobileMenu() {
 }
 
 
-/* 16. LOGOUT */
+/* 16. ADMIN DROPDOWN MENUS */
 
-function setupLogout() {
-    getElement("logoutBtn").addEventListener("click", () => {
-        const confirmed = window.confirm(
-            "Are you sure you want to log out?"
-        );
+function closeAllDropdowns() {
 
-        if (confirmed) {
-            alert("Logout will be connected to the login system later.");
+    document.querySelectorAll(".account-menu, .notification-menu")
+        .forEach(menu => {
+            menu.classList.remove("show");
+        });
+
+    document.querySelectorAll(".admin-menu-trigger")
+        .forEach(button => {
+            button.setAttribute("aria-expanded", "false");
+        });
+
+    const notificationButton = getElement("notificationButton");
+
+    if (notificationButton) {
+        notificationButton.setAttribute("aria-expanded", "false");
+    }
+}
+
+function setupAdminDropdowns() {
+
+    const adminButtons = document.querySelectorAll(".admin-menu-trigger");
+
+    adminButtons.forEach(button => {
+
+        button.addEventListener("click", event => {
+
+            event.stopPropagation();
+
+            const parent = button.parentElement;
+            const menu = parent.querySelector(".account-menu");
+
+            if (!menu) return;
+
+            const wasOpen = menu.classList.contains("show");
+
+            closeAllDropdowns();
+
+            if (!wasOpen) {
+                menu.classList.add("show");
+                button.setAttribute("aria-expanded", "true");
+            }
+        });
+    });
+
+    document.addEventListener("click", event => {
+
+        if (
+            !event.target.closest(".top-admin-wrapper") &&
+            !event.target.closest(".sidebar-bottom")
+        ) {
+            closeAllDropdowns();
         }
     });
 }
 
 
-/* 17. REFRESH PAGE */
+/* 17. NOTIFICATIONS */
+
+function setupNotifications() {
+
+    const notificationButton = getElement("notificationButton");
+    const notificationMenu = getElement("notificationMenu");
+
+    notificationButton.addEventListener("click", event => {
+
+        event.stopPropagation();
+
+        const wasOpen = notificationMenu.classList.contains("show");
+
+        closeAllDropdowns();
+
+        if (!wasOpen) {
+            notificationMenu.classList.add("show");
+            notificationButton.setAttribute("aria-expanded", "true");
+        }
+    });
+
+    document.addEventListener("click", event => {
+
+        if (!event.target.closest(".notification-wrapper")) {
+            notificationMenu.classList.remove("show");
+            notificationButton.setAttribute("aria-expanded", "false");
+        }
+    });
+}
+
+
+/* 18. LOGOUT CONFIRMATION MODAL */
+
+function openLogoutModal() {
+
+    closeAllDropdowns();
+
+    const logoutModal = getElement("logoutModal");
+
+    logoutModal.classList.add("show");
+    logoutModal.setAttribute("aria-hidden", "false");
+
+    getElement("cancelLogout").focus();
+}
+
+function closeLogoutModal() {
+
+    const logoutModal = getElement("logoutModal");
+
+    logoutModal.classList.remove("show");
+    logoutModal.setAttribute("aria-hidden", "true");
+}
+
+function confirmLogout() {
+
+    // Frontend-only navigation to the login HTML page.
+    window.location.href = "../shared/login.html";
+}
+
+function setupLogout() {
+
+    const logoutButtons = document.querySelectorAll(".logout-trigger");
+
+    logoutButtons.forEach(button => {
+        button.addEventListener("click", openLogoutModal);
+    });
+
+    getElement("cancelLogout").addEventListener(
+        "click",
+        closeLogoutModal
+    );
+
+    getElement("confirmLogout").addEventListener(
+        "click",
+        confirmLogout
+    );
+
+    getElement("logoutModal").addEventListener("click", event => {
+
+        if (event.target === getElement("logoutModal")) {
+            closeLogoutModal();
+        }
+    });
+}
+
+
+/* 19. KEYBOARD EVENTS */
+
+function setupKeyboardEvents() {
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+
+            closeBookModal();
+            closeLogoutModal();
+            closeAllDropdowns();
+        }
+    });
+}
+
+
+/* 20. REFRESH PAGE */
 
 function refreshBooksPage() {
+
     renderStatistics();
     renderCategoryFilter();
     renderBooks();
 }
 
 
-/* 18. INITIALIZE */
+/* 21. INITIALIZE */
 
 function initializeBooksPage() {
-    renderCurrentDate();
+
+    setupCurrentDate();
+
     refreshBooksPage();
 
     setupTableActions();
     setupFilters();
     setupModal();
+
     setupMobileMenu();
+
+    setupAdminDropdowns();
+    setupNotifications();
+
     setupLogout();
+    setupKeyboardEvents();
 }
 
-document.addEventListener("DOMContentLoaded", initializeBooksPage);
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeBooksPage
+);
