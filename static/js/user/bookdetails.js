@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
     // Get HTML Elements
@@ -7,6 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const bookCategory = document.getElementById("bookCategory");
     const bookDescription = document.getElementById("bookDescription");
     const bookAvailability = document.getElementById("bookAvailability");
+    const borrowButton = document.getElementById("borrowBookBtn");
 
     // Books Data
     const books = {
@@ -76,6 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (selectedBook) {
 
+        // Display Book Information
         bookImage.src = selectedBook.image;
         bookImage.alt = selectedBook.title + " cover";
 
@@ -87,21 +90,64 @@ document.addEventListener("DOMContentLoaded", function () {
         bookAvailability.textContent = selectedBook.availability;
 
         if (selectedBook.availability === "Available") {
+
             bookAvailability.className = "available";
+
+            // Show Borrow Button
+            borrowButton.style.display = "inline-block";
+
         } else {
+
             bookAvailability.className = "unavailable";
+
+            // Hide Borrow Button
+            borrowButton.style.display = "none";
+
         }
 
         document.title = selectedBook.title + " | OpenShelf";
 
+        // Borrow Button Click
+        borrowButton.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            if (selectedBook.availability !== "Available") {
+                return;
+            }
+
+            // Save Selected Book Information
+            const borrowBook = {
+                id: bookId,
+                title: selectedBook.title,
+                author: selectedBook.author,
+                category: selectedBook.category,
+                image: selectedBook.image,
+                availability: selectedBook.availability
+            };
+
+            sessionStorage.setItem(
+                "selectedBorrowBook",
+                JSON.stringify(borrowBook)
+            );
+
+            // Navigate to Borrow Page
+            window.location.href =
+                "borrow.html?id=" + encodeURIComponent(bookId);
+
+        });
+
     } else {
 
+        // Book Not Found
         bookTitle.textContent = "Book Not Found";
         bookAuthor.textContent = "";
         bookCategory.textContent = "";
         bookDescription.textContent = "Sorry, this book could not be found.";
+
         bookImage.style.display = "none";
         bookAvailability.style.display = "none";
+        borrowButton.style.display = "none";
 
     }
 

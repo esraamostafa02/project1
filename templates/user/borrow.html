@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrow Book | OpenShelf</title>
+    <link rel="stylesheet" href="../../static/css/user/borrow.css">
+</head>
+<body>
+
+<header class="borrow-header">
+    <a href="bookcatalog.html" class="logo">OpenShelf</a>
+    <a href="bookcatalog.html" class="back-link">Back to Catalog</a>
+</header>
+
+<main class="borrow-container">
+
+    <div class="page-heading">
+        <span class="small-heading">YOUR NEXT READING JOURNEY</span>
+        <h1>Borrow Your Book</h1>
+        <p>Review your selected book before confirming your borrowing request.</p>
+    </div>
+
+    <section class="borrow-card">
+
+        <div class="book-preview">
+            <img id="borrowBookImage" src="" alt="Book Cover">
+
+            <div class="book-info">
+                <span class="section-label">SELECTED BOOK</span>
+                <h2 id="borrowBookTitle">Book Title</h2>
+                <p id="borrowBookAuthor">Author</p>
+                <span id="borrowBookCategory" class="category-tag"></span>
+                <span id="borrowBookStatus" class="status"></span>
+            </div>
+        </div>
+
+        <div class="borrow-divider"></div>
+
+        <div class="borrow-details">
+            <h3>Borrowing Details</h3>
+
+            <div class="date-row">
+                <div>
+                    <span>Borrowing Date</span>
+                    <strong id="borrowDate"></strong>
+                </div>
+
+                <div>
+                    <span>Due Date</span>
+                    <strong id="dueDate"></strong>
+                </div>
+            </div>
+
+            <div class="duration-box">
+                <span>Borrowing Duration</span>
+                <strong>14 Days</strong>
+            </div>
+        </div>
+
+        <div id="borrowMessage" class="borrow-message"></div>
+
+        <div class="borrow-actions">
+            <a href="#" id="backToDetails" class="secondary-btn">
+                Back to Book Details
+            </a>
+
+            <button id="confirmBorrowBtn" class="confirm-btn">
+                Confirm Borrowing
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="../../static/js/user/borrow.js"></script>
+</body>
+</html>
