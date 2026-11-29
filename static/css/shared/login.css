@@ -1,0 +1,243 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Color palette */
+  --navy: #1f313b;
+  --teal: #2b3d47;
+  --brown: #423837;
+  --gray: #88807e;
+  --beige: #d2c0b2;
+  --cream: #ece4d9;
+  --red: #a12b2b;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 16px 30px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--navy);
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 666px;
+  padding: 90px 58px 30px;
+  background: var(--cream);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.logo {
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 125px;
+  padding: 0 4px;
+  fill: var(--cream);
+  stroke: var(--brown);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+h1 {
+  text-align: center;
+  color: var(--navy);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 6vw, 50px);
+  font-weight: 600;
+}
+
+.title-line {
+  height: 1px;
+  margin: 28px 0 36px;
+  background: linear-gradient(to right,
+    var(--beige) 35%, var(--gray) 35%, var(--gray) 65%, var(--beige) 65%);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 78px;
+  padding: 0 22px 0 32px;
+  border: 1.5px solid var(--gray);
+  border-radius: 20px;
+}
+
+.field:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(43, 61, 71, 0.2);
+}
+
+.field.invalid {
+  border-color: var(--red);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: var(--brown);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--navy);
+  font-size: 24px;
+}
+
+.field input::placeholder {
+  color: var(--gray);
+}
+
+#togglePassword {
+  display: flex;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+#togglePassword.visible .slash {
+  display: none;
+}
+
+.error {
+  display: block;
+  min-height: 29px;
+  padding: 5px 12px 0;
+  color: var(--red);
+  font-size: 14px;
+}
+
+.submit {
+  width: 100%;
+  height: 74px;
+  border: none;
+  border-radius: 20px;
+  background: var(--teal);
+  color: var(--cream);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 30px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.submit:hover {
+  background: var(--brown);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#message {
+  min-height: 24px;
+  margin-top: 8px;
+  text-align: center;
+  color: var(--red);
+}
+
+#message.success {
+  color: #2e6b3f;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 50px;
+  color: var(--gray);
+  font-size: 30px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1.5px;
+  background: var(--beige);
+}
+
+@media (max-width: 600px) {
+  .card { padding: 70px 22px 20px; }
+  .field { height: 60px; gap: 14px; padding: 0 14px; }
+  .icon { width: 26px; height: 26px; }
+  .field input { font-size: 17px; }
+  .submit { height: 58px; font-size: 23px; }
+  .divider { margin: 0 20px; }
+}
+
+/* ===== تحسينات الشكل ===== */
+
+/* الخلفية: صورة وفوقها طبقة غامقة */
+body {
+  background:
+    linear-gradient(rgba(31, 49, 59, 0.75), rgba(31, 49, 59, 0.9)),
+    url("../../assets/images/library.jpg") center / cover no-repeat fixed,    var(--navy);
+}
+
+/* حركة دخول الكارت وإطار داخلي */
+.card {
+  border: 1px solid var(--beige);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  animation: show 0.7s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--beige);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+@keyframes show {
+  from { opacity: 0; transform: translateY(25px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* الخانات */
+.field {
+  background: rgba(255, 255, 255, 0.45);
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.field:focus-within {
+  background: #fff;
+}
+
+/* الزرار */
+.submit {
+  background: linear-gradient(135deg, var(--teal), var(--navy));
+  letter-spacing: 1px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.submit:hover {
+  background: linear-gradient(135deg, var(--brown), #2e2726);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(31, 49, 59, 0.35);
+}
+
+.submit:active {
+  transform: translateY(0);
+}
