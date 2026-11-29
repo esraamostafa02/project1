@@ -1,0 +1,134 @@
+:root {
+  --primary-color: #1F313B;
+  --secondary-color: #2B3D47;
+  --dark-brown: #423837;
+  --warm-gray: #88807E;
+  --beige: #D2C0B2;
+  --ivory: #ECE4D9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--dark-brown);
+  background-color: var(--primary-color);
+  background-image:
+    linear-gradient(rgba(31, 49, 59, 0.65), rgba(31, 49, 59, 0.65)),
+    url("../../assets/images/library.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+  padding: 32px;
+  background: var(--ivory);
+  border-radius: 14px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  margin-bottom: 24px;
+  text-align: center;
+  font-family: Georgia, serif;
+  color: var(--primary-color);
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+}
+
+.row .field {
+  flex: 1;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field > label:not(.option),
+.title {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input:not([type="radio"]):not([type="checkbox"]) {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 1rem;
+  color: var(--primary-color);
+  background: var(--ivory);
+  border: 2px solid var(--beige);
+  border-radius: 8px;
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--warm-gray);
+}
+
+input:not([type="radio"]):not([type="checkbox"]):focus {
+  border-color: var(--secondary-color);
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--dark-brown);
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: var(--ivory);
+  background: var(--primary-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--secondary-color);
+}
+
+#message {
+  margin-top: 12px;
+  text-align: center;
+  font-weight: bold;
+  color: var(--secondary-color);
+}
+
+@media (max-width: 500px) {
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .container {
+    padding: 22px;
+  }
+}
