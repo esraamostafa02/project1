@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Catalog | OpenShelf</title>
+
+    <link rel="stylesheet" href="../../static/css/user/bookcatalog.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="home.html" class="logo">OpenShelf</a>
+
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="home.html#about">About</a>
+            <a href="bookcatalog.html" class="active">Books</a>
+        </nav>
+    </header>
+
+    <section class="catalog-hero">
+        <p class="small-heading">EXPLORE OUR COLLECTION</p>
+
+        <h1>Discover Your Next Favorite Book</h1>
+
+        <p>
+            Explore our collection and find the perfect book
+            for your next reading journey.
+        </p>
+    </section>
+
+    <main class="catalog-container">
+
+        <div class="catalog-heading">
+            <div>
+                <h2>Our Book Collection</h2>
+                <p>Browse through our available books.</p>
+            </div>
+
+            <span id="bookCount">6 Books</span>
+        </div>
+
+        <div class="filter-section">
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by title or author..."
+                >
+
+                <button id="searchButton">Search</button>
+            </div>
+
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Science">Science</option>
+                <option value="History">History</option>
+                <option value="Self Development">Self Development</option>
+            </select>
+
+        </div>
+
+        <p id="noResults" style="display: none;">
+            No books found.
+        </p>
+
+        <section class="books-grid" id="booksGrid">
+
+            <article class="book-card" data-category="Fiction">
+                <div class="book-cover">
+                    <img
+                        src="https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg"
+                        alt="The Silent Patient cover"
+                    >
+                </div>
+
+                <div class="book-info">
+                    <h3>The Silent Patient</h3>
+                    <p class="author">By Alex Michaelides</p>
+                    <p class="description">
+                        A psychological thriller about a woman who stops speaking after a shocking event.
+                    </p>
+                    <span class="availability available">Available</span>
+                    <a href="#" class="details-btn">View Details</a>
+                </div>
+            </article>
+
+            <article class="book-card" data-category="Science">
+                <div class="book-cover">
+                    <img
+                        src="https://covers.openlibrary.org/b/isbn/9780553380163-L.jpg"
+                        alt="A Brief History of Time cover"
+                    >
+                </div>
+
+                <div class="book-info">
+                    <h3>A Brief History of Time</h3>
+                    <p class="author">By Stephen Hawking</p>
+                    <p class="description">
+                        An introduction to the universe, space, and the nature of time.
+                    </p>
+                    <span class="availability unavailable">Unavailable</span>
+                    <a href="#" class="details-btn">View Details</a>
+                </div>
+            </article>
+
+            <article class="book-card" data-category="Self Development">
+                <div class="book-cover">
+                    <img
+                        src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg"
+                        alt="Atomic Habits cover"
+                    >
+                </div>
+
+                <div class="book-info">
+                    <h3>Atomic Habits</h3>
+                    <p class="author">By James Clear</p>
+                    <p class="description">
+                        Learn how small daily habits can create remarkable results.
+                    </p>
+                    <span class="availability available">Available</span>
+                    <a href="#" class="details-btn">View Details</a>
+                </div>
+            </article>
+
+            <article class="book-card" data-category="History">
+                <div class="book-cover">
+                    <img
+                        src="https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg"
+                        alt="Sapiens cover"
+                    >
+                </div>
+
+                <div class="book-info">
+                    <h3>Sapiens</h3>
+                    <p class="author">By Yuval Noah Harari</p>
+                    <p class="description">
+                        A journey through the history of humankind.
+                    </p>
+                    <span class="availability available">Available</span>
+                    <a href="#" class="details-btn">View Details</a>
+                </div>
+            </article>
+
+            <article class="book-card" data-category="Fiction">
+                <div class="book-cover">
+                    <img
+                        src="https://covers.openlibrary.org/b/isbn/9780147514011-L.jpg"
+                        alt="Little Women cover"
+                    >
+                </div>
+
+                <div class="book-info">
+                    <h3>Little Women</h3>
+                    <p class="author">By Louisa May Alcott</p>
+                    <p class="description">
+                        The story of four sisters growing up and discovering their paths.
+                    </p>
+                    <span class="availability available">Available</span>
+                    <a href="#" class="details-btn">View Details</a>
+                </div>
+            </article>
+
+            <article class="book-card" data-category="Science">
+                <div class="book-cover">
+                    <img
+                        src="https://covers.openlibrary.org/b/isbn/9780345539434-L.jpg"
+                        alt="Cosmos cover"
+                    >
+                </div>
+
+                <div class="book-info">
+                    <h3>Cosmos</h3>
+                    <p class="author">By Carl Sagan</p>
+                    <p class="description">
+                        Explore the wonders of the universe and scientific discovery.
+                    </p>
+                    <span class="availability unavailable">Unavailable</span>
+                    <a href="#" class="details-btn">View Details</a>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 OpenShelf. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../../static/js/user/bookcatalog.js"></script>
+</body>
+
+</body>
+</html>
+```
