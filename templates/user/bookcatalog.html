@@ -1,10 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Book Catalog | OpenShelf</title>
 
     <link rel="stylesheet" href="../../static/css/user/bookcatalog.css">
@@ -23,9 +21,7 @@
 
     <section class="catalog-hero">
         <p class="small-heading">EXPLORE OUR COLLECTION</p>
-
         <h1>Discover Your Next Favorite Book</h1>
-
         <p>
             Explore our collection and find the perfect book
             for your next reading journey.
@@ -51,7 +47,6 @@
                     id="searchInput"
                     placeholder="Search by title or author..."
                 >
-
                 <button id="searchButton">Search</button>
             </div>
 
@@ -71,6 +66,7 @@
 
         <section class="books-grid" id="booksGrid">
 
+            <!-- Book 1 -->
             <article class="book-card" data-category="Fiction">
                 <div class="book-cover">
                     <img
@@ -86,10 +82,13 @@
                         A psychological thriller about a woman who stops speaking after a shocking event.
                     </p>
                     <span class="availability available">Available</span>
-                    <a href="#" class="details-btn">View Details</a>
+                    <a href="bookdetails.html?id=silent-patient" class="details-btn">
+                        View Details
+                    </a>
                 </div>
             </article>
 
+            <!-- Book 2 -->
             <article class="book-card" data-category="Science">
                 <div class="book-cover">
                     <img
@@ -105,10 +104,13 @@
                         An introduction to the universe, space, and the nature of time.
                     </p>
                     <span class="availability unavailable">Unavailable</span>
-                    <a href="#" class="details-btn">View Details</a>
+                    <a href="bookdetails.html?id=brief-history" class="details-btn">
+                        View Details
+                    </a>
                 </div>
             </article>
 
+            <!-- Book 3 -->
             <article class="book-card" data-category="Self Development">
                 <div class="book-cover">
                     <img
@@ -124,10 +126,13 @@
                         Learn how small daily habits can create remarkable results.
                     </p>
                     <span class="availability available">Available</span>
-                    <a href="#" class="details-btn">View Details</a>
+                    <a href="bookdetails.html?id=atomic-habits" class="details-btn">
+                        View Details
+                    </a>
                 </div>
             </article>
 
+            <!-- Book 4 -->
             <article class="book-card" data-category="History">
                 <div class="book-cover">
                     <img
@@ -143,10 +148,13 @@
                         A journey through the history of humankind.
                     </p>
                     <span class="availability available">Available</span>
-                    <a href="#" class="details-btn">View Details</a>
+                    <a href="bookdetails.html?id=sapiens" class="details-btn">
+                        View Details
+                    </a>
                 </div>
             </article>
 
+            <!-- Book 5 -->
             <article class="book-card" data-category="Fiction">
                 <div class="book-cover">
                     <img
@@ -162,10 +170,13 @@
                         The story of four sisters growing up and discovering their paths.
                     </p>
                     <span class="availability available">Available</span>
-                    <a href="#" class="details-btn">View Details</a>
+                    <a href="bookdetails.html?id=little-women" class="details-btn">
+                        View Details
+                    </a>
                 </div>
             </article>
 
+            <!-- Book 6 -->
             <article class="book-card" data-category="Science">
                 <div class="book-cover">
                     <img
@@ -181,7 +192,9 @@
                         Explore the wonders of the universe and scientific discovery.
                     </p>
                     <span class="availability unavailable">Unavailable</span>
-                    <a href="#" class="details-btn">View Details</a>
+                    <a href="bookdetails.html?id=cosmos" class="details-btn">
+                        View Details
+                    </a>
                 </div>
             </article>
 
@@ -194,7 +207,6 @@
     </footer>
 
     <script src="../../static/js/user/bookcatalog.js"></script>
-</body>
 
 </body>
 </html>

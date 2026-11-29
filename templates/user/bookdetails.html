@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Details | OpenShelf</title>
+
+    <link rel="stylesheet" href="../../static/css/user/bookdetails.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="home.html" class="logo">OpenShelf</a>
+
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="home.html#about">About</a>
+            <a href="bookcatalog.html" class="active">Books</a>
+        </nav>
+    </header>
+
+    <main class="details-container">
+
+        <a href="bookcatalog.html" class="back-link">
+            ← Back to Catalog
+        </a>
+
+        <section class="book-details">
+
+            <div class="details-cover">
+                <img id="bookImage" src="" alt="Book Cover">
+            </div>
+
+            <div class="details-info">
+
+                <p class="small-heading">BOOK DETAILS</p>
+
+                <h1 id="bookTitle">Book Title</h1>
+
+                <p class="details-author" id="bookAuthor"></p>
+
+                <span class="category-label" id="bookCategory"></span>
+
+                <div class="details-divider"></div>
+
+                <h2>About This Book</h2>
+
+                <p class="details-description" id="bookDescription"></p>
+
+                <div class="availability-section">
+                    <span>Availability:</span>
+                    <span id="bookAvailability"></span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 OpenShelf. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../../static/js/user/bookdetails.js"></script>
+
+</body>
+</html>
