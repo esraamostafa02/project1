@@ -1,67 +1,135 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registration</title>
+  <title>Open Shelf | Registration</title>
+
   <link rel="stylesheet" href="../../static/css/shared/register.css">
 </head>
+
 <body>
-  <form id="registerForm" class="container">
-    <h1>Registration</h1>
 
-    <div class="row">
+  <main class="container">
+
+    <!-- Book Logo -->
+    <svg class="logo" viewBox="0 0 120 90" aria-hidden="true">
+      <path d="M60 78 C45 64 25 70 8 70 V22 H16 M60 78 C75 64 95 70 112 70 V22 H104"/>
+      <path d="M60 70 C46 55 30 61 17 60 V12 H27 M60 70 C74 55 90 61 103 60 V12 H93"/>
+      <path d="M60 62 V24 C50 6 36 5 28 5 V51 C40 50 51 53 60 62 C69 53 80 50 92 51 V5 C84 5 70 6 60 24"/>
+    </svg>
+
+    <h1>Create Account</h1>
+
+    <div class="title-line"></div>
+
+    <form id="registerForm" novalidate>
+
+      <!-- Full Name -->
       <div class="field">
-        <label for="firstName">First Name</label>
-        <input type="text" id="firstName" placeholder="First name" required>
+        <label for="fullName">Full Name</label>
+
+        <input
+          type="text"
+          id="fullName"
+          name="Full_Name"
+          placeholder="Enter your full name"
+          autocomplete="name"
+        >
+
+        <small class="error" id="fullNameError"></small>
       </div>
 
+      <!-- Email -->
       <div class="field">
-        <label for="lastName">Last Name</label>
-        <input type="text" id="lastName" placeholder="Last name" required>
+        <label for="email">Email Address</label>
+
+        <input
+          type="email"
+          id="email"
+          name="Email_Addres"
+          placeholder="name@example.com"
+          autocomplete="email"
+        >
+
+        <small class="error" id="emailError"></small>
       </div>
-    </div>
 
-    <div class="field">
-      <label for="email">Email</label>
-      <input type="email" id="email" placeholder="name@example.com" required>
-    </div>
-
-    <div class="field">
-      <label for="phone">Phone Number</label>
-      <input type="tel" id="phone" placeholder="01012345678"
-             pattern="01[0125][0-9]{8}" maxlength="11"
-             title="Enter a valid 11-digit mobile number" required>
-    </div>
-
-    <div class="row">
+      <!-- Password -->
       <div class="field">
         <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Password" minlength="8" required>
+
+        <div class="password-wrapper">
+          <input
+            type="password"
+            id="password"
+            name="Password"
+            placeholder="At least 8 characters"
+            autocomplete="new-password"
+          >
+
+          <button
+            type="button"
+            class="toggle-password"
+            data-target="password"
+            aria-label="Show password"
+          >
+            Show
+          </button>
+        </div>
+
+        <small class="error" id="passwordError"></small>
       </div>
 
+      <!-- Confirm Password -->
       <div class="field">
         <label for="confirmPassword">Confirm Password</label>
-        <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+
+        <div class="password-wrapper">
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm your password"
+            autocomplete="new-password"
+          >
+
+          <button
+            type="button"
+            class="toggle-password"
+            data-target="confirmPassword"
+            aria-label="Show confirm password"
+          >
+            Show
+          </button>
+        </div>
+
+        <small class="error" id="confirmPasswordError"></small>
       </div>
+
+      <!-- Register Button -->
+      <button type="submit" id="registerButton" class="submit">
+        Register
+      </button>
+
+      <!-- Status Message -->
+      <p id="message" role="status" aria-live="polite"></p>
+
+    </form>
+
+    <!-- Login Link -->
+    <div class="login-link">
+      <p>Already have an account?</p>
+      <a href="login.html">Login</a>
     </div>
 
-    <div class="field">
-      <span class="title">Gender</span>
-      <label class="option"><input type="radio" name="gender" value="female" required> Female</label>
-      <label class="option"><input type="radio" name="gender" value="male"> Male</label>
+    <div class="divider">
+      <span>&#10022;</span>
     </div>
 
-    <div class="field">
-      <label class="option">
-        <input type="checkbox" required> I agree to the terms and conditions
-      </label>
-    </div>
-
-    <button type="submit">Register</button>
-    <p id="message" role="status"></p>
-  </form>
+  </main>
 
   <script src="../../static/js/shared/register.js"></script>
+
 </body>
 </html>
