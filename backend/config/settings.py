@@ -40,12 +40,14 @@ INSTALLED_APPS = [
 
     # Third-party apps
     'rest_framework',
+    'rest_framework.authtoken',
 
     # Our apps
     'books',
     'borrowing',
     'reservations',
     'reports',
+    'accounts',
 ]
 
 MIDDLEWARE = [
