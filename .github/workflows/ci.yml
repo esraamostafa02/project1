@@ -16,6 +16,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Frontend checks
+      - name: Check frontend structure
+        run: |
+          test -d templates
+          test -d static
+          test -d static/css
+          test -d static/js
+          echo "Frontend folder structure is correct."
+
+      # Backend checks
       - name: Check backend availability
         if: ${{ hashFiles('backend/manage.py') == '' }}
         run: echo "Backend is not available in this branch yet. Django tests skipped."
