@@ -1,7 +1,7 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Get HTML Elements
+    const API_URL = "http://10.80.77.156:8000/api/books/";
+
     const bookImage = document.getElementById("bookImage");
     const bookTitle = document.getElementById("bookTitle");
     const bookAuthor = document.getElementById("bookAuthor");
@@ -10,120 +10,82 @@ document.addEventListener("DOMContentLoaded", function () {
     const bookAvailability = document.getElementById("bookAvailability");
     const borrowButton = document.getElementById("borrowBookBtn");
 
-    // Books Data
-    const books = {
-
-        "silent-patient": {
-            title: "The Silent Patient",
-            author: "Alex Michaelides",
-            category: "Fiction",
-            description: "A psychological thriller about a woman who stops speaking after a shocking event. The story follows the mystery behind her silence and the truth waiting to be discovered.",
-            image: "https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg",
-            availability: "Available"
-        },
-
-        "brief-history": {
-            title: "A Brief History of Time",
-            author: "Stephen Hawking",
-            category: "Science",
-            description: "An introduction to the universe, space, black holes, and the nature of time. This book explores some of the biggest questions about our universe.",
-            image: "https://covers.openlibrary.org/b/isbn/9780553380163-L.jpg",
-            availability: "Unavailable"
-        },
-
-        "atomic-habits": {
-            title: "Atomic Habits",
-            author: "James Clear",
-            category: "Self Development",
-            description: "Learn how small daily habits can create remarkable results. This book explains how tiny changes can help build better routines over time.",
-            image: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
-            availability: "Available"
-        },
-
-        "sapiens": {
-            title: "Sapiens",
-            author: "Yuval Noah Harari",
-            category: "History",
-            description: "A journey through the history of humankind, exploring how humans developed and shaped the world throughout history.",
-            image: "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
-            availability: "Available"
-        },
-
-        "little-women": {
-            title: "Little Women",
-            author: "Louisa May Alcott",
-            category: "Fiction",
-            description: "The story of four sisters growing up and discovering their paths. A classic novel about family, friendship, dreams, and growing up.",
-            image: "https://covers.openlibrary.org/b/isbn/9780147514011-L.jpg",
-            availability: "Available"
-        },
-
-        "cosmos": {
-            title: "Cosmos",
-            author: "Carl Sagan",
-            category: "Science",
-            description: "Explore the wonders of the universe and scientific discovery. This book introduces fascinating ideas about space, science, and our place in the cosmos.",
-            image: "https://covers.openlibrary.org/b/isbn/9780345539434-L.jpg",
-            availability: "Unavailable"
-        }
-
-    };
-
-    // Get Book ID From URL
     const urlParams = new URLSearchParams(window.location.search);
     const bookId = urlParams.get("id");
 
-    // Get Selected Book
-    const selectedBook = books[bookId];
+    async function loadBookDetails() {
 
-    if (selectedBook) {
-
-        // Display Book Information
-        bookImage.src = selectedBook.image;
-        bookImage.alt = selectedBook.title + " cover";
-
-        bookTitle.textContent = selectedBook.title;
-        bookAuthor.textContent = "By " + selectedBook.author;
-        bookCategory.textContent = selectedBook.category;
-        bookDescription.textContent = selectedBook.description;
-
-        bookAvailability.textContent = selectedBook.availability;
-
-        if (selectedBook.availability === "Available") {
-
-            bookAvailability.className = "available";
-
-            // Show Borrow Button
-            borrowButton.style.display = "inline-block";
-
-        } else {
-
-            bookAvailability.className = "unavailable";
-
-            // Hide Borrow Button
-            borrowButton.style.display = "none";
-
+        if (!bookId) {
+            showBookNotFound();
+            return;
         }
 
-        document.title = selectedBook.title + " | OpenShelf";
+        try {
+            const response = await fetch(API_URL);
 
-        // Borrow Button Click
-        borrowButton.addEventListener("click", function (event) {
+            if (!response.ok) {
+                throw new Error("Failed to fetch books");
+            }
 
-            event.preventDefault();
+            const books = await response.json();
 
-            if (selectedBook.availability !== "Available") {
+            const selectedBook = books.find(
+                book => String(book.id) === String(bookId)
+            );
+
+            if (!selectedBook) {
+                showBookNotFound();
                 return;
             }
 
-            // Save Selected Book Information
+            displayBook(selectedBook);
+
+        } catch (error) {
+            console.error("Error loading book:", error);
+            bookTitle.textContent = "Unable to load book";
+            bookDescription.textContent =
+                "Please check your connection and try again.";
+        }
+    }
+
+    function displayBook(book) {
+
+        bookImage.src = "../../static/assests/images/library.jpeg";
+        bookImage.alt = book.title;
+
+        bookTitle.textContent = book.title;
+        bookAuthor.textContent = "By " + book.author;
+        bookCategory.textContent = book.category;
+        bookDescription.textContent = book.description;
+
+        const available = book.available_copies > 0;
+
+        bookAvailability.textContent = available
+            ? `${book.available_copies} copies available`
+            : "Not Available";
+
+        bookAvailability.className = available
+            ? "available"
+            : "unavailable";
+
+        borrowButton.style.display = available
+            ? "inline-block"
+            : "none";
+
+        document.title = book.title + " | OpenShelf";
+
+        borrowButton.onclick = function (event) {
+
+            event.preventDefault();
+
             const borrowBook = {
-                id: bookId,
-                title: selectedBook.title,
-                author: selectedBook.author,
-                category: selectedBook.category,
-                image: selectedBook.image,
-                availability: selectedBook.availability
+                id: book.id,
+                title: book.title,
+                author: book.author,
+                category: book.category,
+                description: book.description,
+                available_copies: book.available_copies,
+                total_copies: book.total_copies
             };
 
             sessionStorage.setItem(
@@ -131,24 +93,24 @@ document.addEventListener("DOMContentLoaded", function () {
                 JSON.stringify(borrowBook)
             );
 
-            // Navigate to Borrow Page
             window.location.href =
-                "borrow.html?id=" + encodeURIComponent(bookId);
+                "borrow.html?id=" + encodeURIComponent(book.id);
+        };
+    }
 
-        });
+    function showBookNotFound() {
 
-    } else {
-
-        // Book Not Found
         bookTitle.textContent = "Book Not Found";
         bookAuthor.textContent = "";
         bookCategory.textContent = "";
-        bookDescription.textContent = "Sorry, this book could not be found.";
+        bookDescription.textContent =
+            "Sorry, this book could not be found.";
 
         bookImage.style.display = "none";
         bookAvailability.style.display = "none";
         borrowButton.style.display = "none";
-
     }
+
+    loadBookDetails();
 
 });

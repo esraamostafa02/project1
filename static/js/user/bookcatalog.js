@@ -1,64 +1,138 @@
-document.addEventListener("DOMContentLoaded", function () {
+const API_URL = "http://10.80.77.156:8000/api/books/";
 
-    const searchInput = document.getElementById("searchInput");
-    const searchButton = document.getElementById("searchButton");
-    const categoryFilter = document.getElementById("categoryFilter");
+const booksGrid = document.getElementById("booksGrid");
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+const bookCount = document.getElementById("bookCount");
+const noResults = document.getElementById("noResults");
 
-    const bookCards = document.querySelectorAll(".book-card");
-    const noResults = document.getElementById("noResults");
-    const bookCount = document.getElementById("bookCount");
+let allBooks = [];
 
-    function filterBooks() {
+async function loadBooks() {
+    booksGrid.innerHTML = "<p>Loading books...</p>";
 
-        const searchValue = searchInput.value.toLowerCase().trim();
-        const selectedCategory = categoryFilter.value;
+    try {
+        const response = await fetch(API_URL);
 
-        let visibleBooks = 0;
-
-        bookCards.forEach(function (card) {
-
-            const title = card.querySelector("h3").textContent.toLowerCase();
-            const author = card.querySelector(".author").textContent.toLowerCase();
-            const category = card.dataset.category;
-
-            const matchesSearch =
-                title.includes(searchValue) ||
-                author.includes(searchValue);
-
-            const matchesCategory =
-                selectedCategory === "all" ||
-                category === selectedCategory;
-
-            if (matchesSearch && matchesCategory) {
-                card.style.display = "";
-                visibleBooks++;
-            } else {
-                card.style.display = "none";
-            }
-
-        });
-
-        if (noResults) {
-            noResults.style.display = visibleBooks === 0 ? "block" : "none";
+        if (!response.ok) {
+            throw new Error("Failed to load books");
         }
 
-        if (bookCount) {
-            bookCount.textContent =
-                visibleBooks + (visibleBooks === 1 ? " Book" : " Books");
-        }
+        allBooks = await response.json();
 
+        populateCategories();
+        displayBooks(allBooks);
+
+    } catch (error) {
+        console.error("Error loading books:", error);
+        booksGrid.innerHTML =
+            "<p>Unable to load books. Please try again later.</p>";
+        bookCount.textContent = "0 Books";
+    }
+}
+
+function populateCategories() {
+    const categories = [...new Set(
+        allBooks.map(book => book.category).filter(Boolean)
+    )];
+
+    categoryFilter.innerHTML = '<option value="all">All Categories</option>';
+
+    categories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categoryFilter.appendChild(option);
+    });
+}
+
+function displayBooks(books) {
+    booksGrid.innerHTML = "";
+
+    bookCount.textContent = `${books.length} Books`;
+
+    if (books.length === 0) {
+        noResults.style.display = "block";
+        return;
     }
 
-    searchButton.addEventListener("click", filterBooks);
+    noResults.style.display = "none";
 
-    searchInput.addEventListener("input", filterBooks);
+    books.forEach(book => {
+        const isAvailable = book.available_copies > 0;
 
-    searchInput.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") {
-            filterBooks();
-        }
+        const bookCard = document.createElement("article");
+        bookCard.className = "book-card";
+        bookCard.dataset.category = book.category || "";
+
+        bookCard.innerHTML = `
+            <div class="book-cover">
+                <img
+                    src="../../static/assests/images/library.jpeg"
+                    alt="${escapeHTML(book.title)}"
+                >
+            </div>
+
+            <div class="book-info">
+                <h3>${escapeHTML(book.title)}</h3>
+
+                <p class="author">
+                    ${escapeHTML(book.author)}
+                </p>
+
+                <p class="description">
+                    ${escapeHTML(book.description || "")}
+                </p>
+
+                <span class="availability ${isAvailable ? "available" : "unavailable"}">
+                    ${isAvailable
+                        ? `Available (${book.available_copies})`
+                        : "Not Available"}
+                </span>
+
+                <a
+                    href="bookdetails.html?id=${encodeURIComponent(book.id)}"
+                    class="details-btn"
+                >
+                    View Details
+                </a>
+            </div>
+        `;
+
+        booksGrid.appendChild(bookCard);
+    });
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+function filterBooks() {
+    const searchValue = searchInput.value.toLowerCase().trim();
+    const selectedCategory = categoryFilter.value;
+
+    const filteredBooks = allBooks.filter(book => {
+        const matchesSearch =
+            book.title.toLowerCase().includes(searchValue) ||
+            book.author.toLowerCase().includes(searchValue);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            book.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
     });
 
-    categoryFilter.addEventListener("change", filterBooks);
+    displayBooks(filteredBooks);
+}
 
-});
+searchInput.addEventListener("input", filterBooks);
+categoryFilter.addEventListener("change", filterBooks);
+
+loadBooks();
