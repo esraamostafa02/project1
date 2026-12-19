@@ -1,4 +1,3 @@
-
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
@@ -9,7 +8,11 @@ from django.contrib.auth import get_user_model
 from books.models import Book
 from .models import Borrowing
 from .serializers import BorrowingSerializer
-from .services import create_borrowing, return_borrowing
+from .services import (
+    create_borrowing,
+    return_borrowing,
+    cancel_borrowing
+)
 
 
 @api_view(['GET', 'POST'])
@@ -56,6 +59,12 @@ def borrowing_list(request):
 @api_view(['POST'])
 def return_book(request, pk):
 
+    if not request.user.is_authenticated:
+        return Response(
+            {"error": "Authentication required."},
+            status=status.HTTP_401_UNAUTHORIZED
+        )
+
     try:
         borrowing = return_borrowing(pk)
 
@@ -66,7 +75,37 @@ def return_book(request, pk):
 
     except Borrowing.DoesNotExist:
         return Response(
-            {"error": "Borrowing record not found"},
+            {"error": "Borrowing record not found."},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    except ValidationError as error:
+        return Response(
+            {"error": str(error)},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
+@api_view(['POST'])
+def cancel_borrowing_request(request, pk):
+
+    if not request.user.is_authenticated:
+        return Response(
+            {"error": "Authentication required."},
+            status=status.HTTP_401_UNAUTHORIZED
+        )
+
+    try:
+        borrowing = cancel_borrowing(pk, request.user)
+
+        return Response(
+            BorrowingSerializer(borrowing).data,
+            status=status.HTTP_200_OK
+        )
+
+    except Borrowing.DoesNotExist:
+        return Response(
+            {"error": "Borrowing request not found."},
             status=status.HTTP_404_NOT_FOUND
         )
 
