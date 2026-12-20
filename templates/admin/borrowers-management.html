@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +12,7 @@
 <body>
 
     <div class="dashboard-layout">
+
 
         <!-- Sidebar -->
         <aside class="sidebar">
@@ -28,29 +29,75 @@
                 <p class="section-label">MAIN MENU</p>
 
                 <div class="sidebar-links">
+
                     <a href="dashboard.html" class="nav-link">
-                        <span>▦</span>
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="8" height="8" rx="1" />
+                                <rect x="13" y="3" width="8" height="5" rx="1" />
+                                <rect x="13" y="10" width="8" height="11" rx="1" />
+                                <rect x="3" y="13" width="8" height="8" rx="1" />
+                            </svg>
+                        </span>
                         Dashboard
                     </a>
 
                     <a href="book-management.html" class="nav-link">
-                        <span>▤</span>
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z" />
+                                <path d="M4 4.5V22" />
+                                <path d="M8 6h8M8 10h8" />
+                            </svg>
+                        </span>
                         Books Management
                     </a>
 
                     <a href="borrowers-management.html" class="nav-link active">
-                        <span>♙</span>
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="9" cy="8" r="3" />
+                                <path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20z" />
+                                <path d="M16 5.5a3 3 0 0 1 0 5.8" />
+                                <path d="M17 14a4.5 4.5 0 0 1 4 4.5V20" />
+                            </svg>
+                        </span>
                         Borrowers Management
                     </a>
 
-                    <a href="borrowing&returning.html" class="nav-link">
-                        <span>⇄</span>
+                    <a href="borrowing&amp;returning.html" class="nav-link">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7 7h14l-4-4" />
+                                <path d="M21 7l-4 4" />
+                                <path d="M17 17H3l4 4" />
+                                <path d="M3 17l4-4" />
+                            </svg>
+                        </span>
                         Borrowing &amp; Returning
                     </a>
 
                     <a href="reservation-management.html" class="nav-link">
-                     <span>▣</span>Reservations
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="4" y="3" width="16" height="18" rx="2" />
+                                <path d="M8 7h8M8 11h8M8 15h5" />
+                            </svg>
+                        </span>
+                        Reservations
                     </a>
+
+                    <a href="overdue-books.html" class="nav-link">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 7v5l3 2" />
+                                <path d="M12 3v1" />
+                            </svg>
+                        </span>
+                        Overdue Books
+                    </a>
+
                 </div>
             </div>
 
@@ -76,7 +123,12 @@
                 </div>
 
                 <button class="logout-btn logout-trigger" type="button">
-                    ↪ <span>Log out</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M10 17l5-5-5-5" />
+                        <path d="M15 12H3" />
+                        <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7" />
+                    </svg>
+                    <span>Log out</span>
                 </button>
 
             </div>
@@ -104,15 +156,12 @@
 
                     <div class="notification-wrapper">
 
-                        <button class="icon-button notification-button"
-                                id="notificationButton"
-                                type="button"
-                                aria-label="Notifications"
-                                aria-expanded="false">
+                        <button class="icon-button notification-button" id="notificationButton" type="button"
+                            aria-label="Notifications" aria-expanded="false">
 
                             <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-                                <path d="M10 21h4"/>
+                                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                                <path d="M10 21h4" />
                             </svg>
 
                             <span class="notification-dot"></span>
@@ -131,9 +180,7 @@
 
                     <div class="top-admin-wrapper">
 
-                        <button class="profile admin-menu-trigger"
-                                type="button"
-                                aria-expanded="false">
+                        <button class="profile admin-menu-trigger" type="button" aria-expanded="false">
 
                             <div class="avatar">A</div>
                             <span>Admin</span>
@@ -179,10 +226,10 @@
 
                             <span class="stat-icon beige-icon">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="9" cy="8" r="3"/>
-                                    <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19z"/>
-                                    <circle cx="17" cy="9" r="2.3"/>
-                                    <path d="M16 14.5a4.5 4.5 0 0 1 4.5 4.5"/>
+                                    <circle cx="9" cy="8" r="3" />
+                                    <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19z" />
+                                    <circle cx="17" cy="9" r="2.3" />
+                                    <path d="M16 14.5a4.5 4.5 0 0 1 4.5 4.5" />
                                 </svg>
                             </span>
                         </div>
@@ -199,9 +246,9 @@
 
                             <span class="stat-icon green-icon">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="9" cy="8" r="3"/>
-                                    <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19z"/>
-                                    <path d="m16 13 2 2 4-4"/>
+                                    <circle cx="9" cy="8" r="3" />
+                                    <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19z" />
+                                    <path d="m16 13 2 2 4-4" />
                                 </svg>
                             </span>
                         </div>
@@ -218,10 +265,10 @@
 
                             <span class="stat-icon red-icon">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="9" cy="8" r="3"/>
-                                    <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19z"/>
-                                    <circle cx="18" cy="16" r="4"/>
-                                    <path d="M16 16h4"/>
+                                    <circle cx="9" cy="8" r="3" />
+                                    <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19z" />
+                                    <circle cx="18" cy="16" r="4" />
+                                    <path d="M16 16h4" />
                                 </svg>
                             </span>
                         </div>
@@ -255,16 +302,12 @@
                         <div class="search-box">
 
                             <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="11" cy="11" r="7"/>
-                                <path d="m16 16 5 5"/>
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m16 16 5 5" />
                             </svg>
 
-                            <input
-                                type="text"
-                                id="borrowerSearch"
-                                placeholder="Search by name or Borrower ID..."
-                                autocomplete="off"
-                            >
+                            <input type="text" id="borrowerSearch" placeholder="Search by name or Borrower ID..."
+                                autocomplete="off">
 
                         </div>
 
@@ -320,10 +363,7 @@
     <!-- Borrower Details Modal -->
     <div class="modal-overlay" id="detailsModal" aria-hidden="true">
 
-        <div class="modal details-modal"
-             role="dialog"
-             aria-modal="true"
-             aria-labelledby="detailsTitle">
+        <div class="modal details-modal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
 
             <div class="modal-header">
 
@@ -332,10 +372,7 @@
                     <h2 id="detailsTitle">Borrower Details</h2>
                 </div>
 
-                <button type="button"
-                        class="modal-close"
-                        data-close-modal="detailsModal"
-                        aria-label="Close">×</button>
+                <button type="button" class="modal-close" data-close-modal="detailsModal" aria-label="Close">×</button>
 
             </div>
 
@@ -376,9 +413,7 @@
 
             <div class="modal-footer">
 
-                <button type="button"
-                        class="secondary-button"
-                        data-close-modal="detailsModal">
+                <button type="button" class="secondary-button" data-close-modal="detailsModal">
                     Close
                 </button>
 
@@ -391,17 +426,14 @@
     <!-- Logout Confirmation Modal -->
     <div class="modal-overlay" id="logoutModal" aria-hidden="true">
 
-        <div class="modal logout-modal"
-             role="dialog"
-             aria-modal="true"
-             aria-labelledby="logoutTitle">
+        <div class="modal logout-modal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
 
             <div class="logout-icon">
 
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M10 17l5-5-5-5"/>
-                    <path d="M15 12H3"/>
-                    <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/>
+                    <path d="M10 17l5-5-5-5" />
+                    <path d="M15 12H3" />
+                    <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7" />
                 </svg>
 
             </div>
@@ -412,15 +444,11 @@
 
             <div class="modal-footer logout-actions">
 
-                <button type="button"
-                        class="secondary-button"
-                        id="cancelLogout">
+                <button type="button" class="secondary-button" id="cancelLogout">
                     Cancel
                 </button>
 
-                <button type="button"
-                        class="danger-button"
-                        id="confirmLogout">
+                <button type="button" class="danger-button" id="confirmLogout">
                     Yes, Log out
                 </button>
 
@@ -433,4 +461,5 @@
     <script src="../../static/js/admin/borrowers_management.js"></script>
 
 </body>
+
 </html>

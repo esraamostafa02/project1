@@ -1,3 +1,4 @@
+
 /* =========================================
    OPEN SHELF - OVERDUE BOOKS MANAGEMENT
    Shared data with Borrowing & Returning
@@ -13,7 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const BORROWERS_STORAGE_KEY = "openShelfAdminBorrowers";
     const BOOKS_STORAGE_KEY = "openShelfAdminBooks";
 
-    // Upcoming due date notification window
     const UPCOMING_DAYS = 3;
 
     // =====================================
@@ -45,6 +45,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const notificationDropdown = document.getElementById("notificationDropdown");
     const notificationList = document.getElementById("notificationList");
     const notificationDot = document.getElementById("notificationDot");
+
+    // Optional element: the current HTML does not contain notificationCount.
     const notificationCount = document.getElementById("notificationCount");
 
     const profileBtn = document.getElementById("profileBtn");
@@ -124,7 +126,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const [year, month, day] = parts;
-
         const date = new Date(year, month - 1, day);
 
         if (
@@ -207,40 +208,40 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             storageError = false;
 
+            // Load borrowing records.
             const borrowingData = readStorage(BORROWING_STORAGE_KEY);
-
-            if (!borrowingData) {
-                borrowingRecords = [];
-                borrowers = [];
-                books = [];
-
-                return;
-            }
-
-            // Borrowing page stores an object:
-            // { users: [], books: [], borrowings: [] }
 
             if (Array.isArray(borrowingData)) {
                 borrowingRecords = borrowingData;
-            } else if (Array.isArray(borrowingData.borrowings)) {
+
+            } else if (
+                borrowingData &&
+                Array.isArray(borrowingData.borrowings)
+            ) {
                 borrowingRecords = borrowingData.borrowings;
+
+            } else if (borrowingData === null) {
+                borrowingRecords = [];
+
             } else {
                 throw new Error("Invalid borrowing records format.");
             }
 
-            // Prefer the latest shared data from their own storage keys.
-            // Fall back to the users/books saved in borrowing records.
+            // Load borrowers and books independently.
+            // This also works when no borrowing data exists yet.
 
             const savedBorrowers = readStorage(BORROWERS_STORAGE_KEY);
             const savedBooks = readStorage(BOOKS_STORAGE_KEY);
 
             const savedUsersFromBorrowing =
+                borrowingData &&
                 !Array.isArray(borrowingData) &&
                 Array.isArray(borrowingData.users)
                     ? borrowingData.users
                     : [];
 
             const savedBooksFromBorrowing =
+                borrowingData &&
                 !Array.isArray(borrowingData) &&
                 Array.isArray(borrowingData.books)
                     ? borrowingData.books
@@ -667,10 +668,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderNotifications() {
-        notificationCount.textContent = notificationItems.length;
 
-        notificationDot.style.display =
-            notificationItems.length > 0 ? "block" : "none";
+        // Fix: notificationCount is optional because it does not
+        // currently exist in the Overdue Books HTML.
+
+        if (notificationCount) {
+            notificationCount.textContent = notificationItems.length;
+        }
+
+        if (notificationDot) {
+            notificationDot.style.display =
+                notificationItems.length > 0 ? "block" : "none";
+        }
 
         if (notificationItems.length === 0) {
             notificationList.innerHTML = `
