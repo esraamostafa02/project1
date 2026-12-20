@@ -2,12 +2,19 @@
 /* =====================================
    OPEN SHELF - BOOK MANAGEMENT
    Front-end only (demo data)
+   LocalStorage + Reservation Connection
 ===================================== */
 
 
-/* 1. SAMPLE BOOKS DATA */
+/* 1. STORAGE KEYS */
 
-let books = [
+const BOOKS_STORAGE_KEY = "openShelfAdminBooks";
+const RESERVATION_STORAGE_KEY = "openShelfAdminReservations";
+
+
+/* 2. DEFAULT BOOKS DATA */
+
+const defaultBooks = [
     {
         id: 1,
         title: "Atomic Habits",
@@ -55,14 +62,203 @@ let books = [
     }
 ];
 
+let books = [];
+let nextBookId = 1;
 
-/* 2. HELPER FUNCTIONS */
+
+/* 3. BOOKS LOCAL STORAGE */
+
+function loadBooks() {
+
+    try {
+        const savedBooks = localStorage.getItem(BOOKS_STORAGE_KEY);
+
+        if (savedBooks === null) {
+
+            books = JSON.parse(JSON.stringify(defaultBooks));
+
+            saveBooks();
+        } else {
+
+            const parsedBooks = JSON.parse(savedBooks);
+
+            books = Array.isArray(parsedBooks)
+                ? parsedBooks
+                : JSON.parse(JSON.stringify(defaultBooks));
+        }
+
+    } catch (error) {
+
+        console.error("Could not load books:", error);
+
+        books = JSON.parse(JSON.stringify(defaultBooks));
+    }
+
+    nextBookId = Math.max(0, ...books.map(book => Number(book.id) || 0)) + 1;
+}
+
+
+function saveBooks() {
+
+    try {
+
+        localStorage.setItem(
+            BOOKS_STORAGE_KEY,
+            JSON.stringify(books)
+        );
+
+    } catch (error) {
+
+        console.error("Could not save books:", error);
+        showToast("Could not save books. Check browser storage.");
+    }
+}
+
+
+/* 4. RESERVATION CONNECTION */
+
+const defaultReservations = [
+    {
+        id: 1001,
+        borrower: "Sarah Ahmed",
+        book: "Atomic Habits",
+        date: "2026-12-15",
+        status: "Pending"
+    },
+    {
+        id: 1002,
+        borrower: "Omar Mohamed",
+        book: "The Great Gatsby",
+        date: "2026-12-14",
+        status: "Approved"
+    },
+    {
+        id: 1003,
+        borrower: "Mariam Ali",
+        book: "Clean Code",
+        date: "2026-12-10",
+        status: "Completed"
+    },
+    {
+        id: 1004,
+        borrower: "Youssef Hassan",
+        book: "The Alchemist",
+        date: "2026-12-12",
+        status: "Cancelled"
+    },
+    {
+        id: 1005,
+        borrower: "Nour Khaled",
+        book: "Deep Work",
+        date: "2026-12-18",
+        status: "Pending"
+    }
+];
+
+let reservations = [];
+
+
+function loadReservations() {
+
+    try {
+
+        const savedReservations = localStorage.getItem(
+            RESERVATION_STORAGE_KEY
+        );
+
+        if (savedReservations === null) {
+            reservations = [...defaultReservations];
+            return;
+        }
+
+        const parsedReservations = JSON.parse(savedReservations);
+
+        reservations = Array.isArray(parsedReservations)
+            ? parsedReservations
+            : [];
+
+    } catch (error) {
+
+        console.error("Could not load reservations:", error);
+        reservations = [];
+    }
+}
+
+
+function getActiveReservationsForBook(book) {
+
+    return reservations.filter(reservation => {
+
+        const status = String(reservation.status || "")
+            .trim()
+            .toLowerCase();
+
+        const isActive =
+            status === "pending" ||
+            status === "approved";
+
+        if (!isActive) return false;
+
+        if (
+            reservation.bookId !== undefined &&
+            reservation.bookId !== null
+        ) {
+            return Number(reservation.bookId) === Number(book.id);
+        }
+
+        const reservationBook = String(
+            reservation.book || reservation.bookTitle || ""
+        ).trim().toLowerCase();
+
+        return reservationBook === book.title.trim().toLowerCase();
+    });
+}
+
+
+function getActiveReservationCount(book) {
+    return getActiveReservationsForBook(book).length;
+}
+
+
+function setupReservationUpdates() {
+
+    window.addEventListener("storage", event => {
+
+        if (event.key === RESERVATION_STORAGE_KEY) {
+            loadReservations();
+            renderBooks();
+        }
+
+    });
+
+    window.addEventListener("focus", () => {
+        loadReservations();
+        renderBooks();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+
+        if (!document.hidden) {
+            loadReservations();
+            renderBooks();
+        }
+
+    });
+
+    setInterval(() => {
+        loadReservations();
+        renderBooks();
+    }, 60000);
+}
+
+
+/* 5. HELPER FUNCTIONS */
 
 const getElement = (id) => document.getElementById(id);
 
-let nextBookId = Math.max(0, ...books.map(book => book.id)) + 1;
 
 function escapeHTML(value) {
+
     return String(value ?? "").replace(/[&<>"']/g, character => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -70,9 +266,12 @@ function escapeHTML(value) {
         '"': "&quot;",
         "'": "&#039;"
     })[character]);
+
 }
 
+
 function showToast(message) {
+
     const toast = getElement("toast");
 
     toast.textContent = message;
@@ -83,12 +282,14 @@ function showToast(message) {
     showToast.timer = setTimeout(() => {
         toast.classList.remove("show");
     }, 2500);
+
 }
 
 
-/* 3. CURRENT DATE */
+/* 6. CURRENT DATE */
 
 function renderCurrentDate() {
+
     const dateElement = getElement("currentDate");
 
     if (!dateElement) return;
@@ -99,40 +300,46 @@ function renderCurrentDate() {
         month: "short",
         year: "numeric"
     });
+
 }
+
 
 function setupCurrentDate() {
+
     renderCurrentDate();
 
-    // Update the displayed date automatically.
     setInterval(renderCurrentDate, 60 * 1000);
+
 }
 
 
-/* 4. STATISTICS */
+/* 7. STATISTICS */
 
 function renderStatistics() {
+
     const totalBooks = books.length;
 
     const totalCopies = books.reduce(
-        (total, book) => total + book.totalCopies,
+        (total, book) => total + Number(book.totalCopies),
         0
     );
 
     const availableCopies = books.reduce(
-        (total, book) => total + book.availableCopies,
+        (total, book) => total + Number(book.availableCopies),
         0
     );
 
     getElement("totalBooks").textContent = totalBooks;
     getElement("totalCopiesStat").textContent = totalCopies;
     getElement("availableCopies").textContent = availableCopies;
+
 }
 
 
-/* 5. CATEGORY FILTER */
+/* 8. CATEGORY FILTER */
 
 function renderCategoryFilter() {
+
     const categoryFilter = getElement("categoryFilter");
     const selectedCategory = categoryFilter.value;
 
@@ -153,12 +360,14 @@ function renderCategoryFilter() {
     if (categories.includes(selectedCategory)) {
         categoryFilter.value = selectedCategory;
     }
+
 }
 
 
-/* 6. DISPLAY BOOKS */
+/* 9. DISPLAY BOOKS */
 
 function renderBooks() {
+
     const tableBody = getElement("booksTableBody");
     const emptyState = getElement("emptyState");
 
@@ -193,6 +402,7 @@ function renderBooks() {
         return matchesSearch &&
                matchesCategory &&
                matchesAvailability;
+
     });
 
     tableBody.innerHTML = "";
@@ -221,12 +431,21 @@ function renderBooks() {
             ? "available"
             : "unavailable";
 
+        const reservationCount = getActiveReservationCount(book);
+
         row.innerHTML = `
             <td class="book-id">#${book.id}</td>
 
             <td class="book-details">
                 <strong>${escapeHTML(book.title)}</strong>
                 <span>By ${escapeHTML(book.author)}</span>
+
+                <span class="book-reservation-count">
+                    ${reservationCount}
+                    ${reservationCount === 1
+                        ? "active reservation"
+                        : "active reservations"}
+                </span>
             </td>
 
             <td>${escapeHTML(book.category)}</td>
@@ -265,13 +484,16 @@ function renderBooks() {
         `;
 
         tableBody.appendChild(row);
+
     });
+
 }
 
 
-/* 7. OPEN ADD BOOK MODAL */
+/* 10. OPEN ADD BOOK MODAL */
 
 function openAddBookModal() {
+
     getElement("bookForm").reset();
 
     getElement("bookId").value = "";
@@ -284,20 +506,24 @@ function openAddBookModal() {
     getElement("bookModal").classList.add("show");
 
     getElement("title").focus();
+
 }
 
 
-/* 8. CLOSE BOOK MODAL */
+/* 11. CLOSE BOOK MODAL */
 
 function closeBookModal() {
+
     getElement("bookModal").classList.remove("show");
     getElement("bookForm").reset();
+
 }
 
 
-/* 9. EDIT BOOK */
+/* 12. EDIT BOOK */
 
 function openEditBookModal(bookId) {
+
     const book = books.find(item => item.id === bookId);
 
     if (!book) {
@@ -319,12 +545,14 @@ function openEditBookModal(bookId) {
     getElement("bookModal").classList.add("show");
 
     getElement("title").focus();
+
 }
 
 
-/* 10. ADD OR UPDATE BOOK */
+/* 13. ADD OR UPDATE BOOK */
 
 function saveBook(event) {
+
     event.preventDefault();
 
     const bookId = getElement("bookId").value;
@@ -391,16 +619,22 @@ function saveBook(event) {
         books.push(newBook);
 
         showToast("New book added successfully!");
+
     }
+
+    // Save changes permanently in localStorage.
+    saveBooks();
 
     closeBookModal();
     refreshBooksPage();
+
 }
 
 
-/* 11. DELETE BOOK */
+/* 14. DELETE BOOK */
 
 function deleteBook(bookId) {
+
     const book = books.find(item => item.id === bookId);
 
     if (!book) {
@@ -416,15 +650,20 @@ function deleteBook(bookId) {
 
     books = books.filter(item => item.id !== bookId);
 
+    // Save deletion in localStorage.
+    saveBooks();
+
     showToast("Book deleted successfully!");
 
     refreshBooksPage();
+
 }
 
 
-/* 12. TABLE ACTIONS */
+/* 15. TABLE ACTIONS */
 
 function setupTableActions() {
+
     getElement("booksTableBody").addEventListener("click", event => {
 
         const button = event.target.closest("button[data-action]");
@@ -441,11 +680,13 @@ function setupTableActions() {
         if (action === "delete") {
             deleteBook(bookId);
         }
+
     });
+
 }
 
 
-/* 13. SEARCH AND FILTERS */
+/* 16. SEARCH AND FILTERS */
 
 function setupFilters() {
 
@@ -463,10 +704,11 @@ function setupFilters() {
         "change",
         renderBooks
     );
+
 }
 
 
-/* 14. BOOK MODAL EVENTS */
+/* 17. BOOK MODAL EVENTS */
 
 function setupModal() {
 
@@ -495,11 +737,13 @@ function setupModal() {
         if (event.target === getElement("bookModal")) {
             closeBookModal();
         }
+
     });
+
 }
 
 
-/* 15. MOBILE SIDEBAR */
+/* 18. MOBILE SIDEBAR */
 
 function setupMobileMenu() {
 
@@ -519,11 +763,13 @@ function setupMobileMenu() {
         ) {
             sidebar.classList.remove("open");
         }
+
     });
+
 }
 
 
-/* 16. ADMIN DROPDOWN MENUS */
+/* 19. ADMIN DROPDOWN MENUS */
 
 function closeAllDropdowns() {
 
@@ -542,7 +788,9 @@ function closeAllDropdowns() {
     if (notificationButton) {
         notificationButton.setAttribute("aria-expanded", "false");
     }
+
 }
+
 
 function setupAdminDropdowns() {
 
@@ -567,7 +815,9 @@ function setupAdminDropdowns() {
                 menu.classList.add("show");
                 button.setAttribute("aria-expanded", "true");
             }
+
         });
+
     });
 
     document.addEventListener("click", event => {
@@ -578,11 +828,13 @@ function setupAdminDropdowns() {
         ) {
             closeAllDropdowns();
         }
+
     });
+
 }
 
 
-/* 17. NOTIFICATIONS */
+/* 20. NOTIFICATIONS */
 
 function setupNotifications() {
 
@@ -601,6 +853,7 @@ function setupNotifications() {
             notificationMenu.classList.add("show");
             notificationButton.setAttribute("aria-expanded", "true");
         }
+
     });
 
     document.addEventListener("click", event => {
@@ -609,11 +862,13 @@ function setupNotifications() {
             notificationMenu.classList.remove("show");
             notificationButton.setAttribute("aria-expanded", "false");
         }
+
     });
+
 }
 
 
-/* 18. LOGOUT CONFIRMATION MODAL */
+/* 21. LOGOUT CONFIRMATION MODAL */
 
 function openLogoutModal() {
 
@@ -625,7 +880,9 @@ function openLogoutModal() {
     logoutModal.setAttribute("aria-hidden", "false");
 
     getElement("cancelLogout").focus();
+
 }
+
 
 function closeLogoutModal() {
 
@@ -633,13 +890,16 @@ function closeLogoutModal() {
 
     logoutModal.classList.remove("show");
     logoutModal.setAttribute("aria-hidden", "true");
+
 }
+
 
 function confirmLogout() {
 
-    // Frontend-only navigation to the login HTML page.
     window.location.href = "../shared/login.html";
+
 }
+
 
 function setupLogout() {
 
@@ -664,11 +924,13 @@ function setupLogout() {
         if (event.target === getElement("logoutModal")) {
             closeLogoutModal();
         }
+
     });
+
 }
 
 
-/* 19. KEYBOARD EVENTS */
+/* 22. KEYBOARD EVENTS */
 
 function setupKeyboardEvents() {
 
@@ -679,24 +941,34 @@ function setupKeyboardEvents() {
             closeBookModal();
             closeLogoutModal();
             closeAllDropdowns();
+
         }
+
     });
+
 }
 
 
-/* 20. REFRESH PAGE */
+/* 23. REFRESH PAGE */
 
 function refreshBooksPage() {
 
     renderStatistics();
     renderCategoryFilter();
     renderBooks();
+
 }
 
 
-/* 21. INITIALIZE */
+/* 24. INITIALIZE */
 
 function initializeBooksPage() {
+
+    // Load saved books first.
+    loadBooks();
+
+    // Load reservations.
+    loadReservations();
 
     setupCurrentDate();
 
@@ -713,7 +985,11 @@ function initializeBooksPage() {
 
     setupLogout();
     setupKeyboardEvents();
+
+    setupReservationUpdates();
+
 }
+
 
 document.addEventListener(
     "DOMContentLoaded",
