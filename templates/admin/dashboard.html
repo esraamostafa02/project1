@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Open Shelf | Admin Dashboard</title>
-
     <link rel="stylesheet" href="../../static/css/admin/dashboard.css">
 </head>
 
@@ -45,6 +45,11 @@
                 <span>⇄</span>
                 Borrowing &amp; Returning
             </a>
+
+            <a href="reservation-management.html" class="nav-link">
+                <span>▣</span>
+                Reservations
+            </a>
         </div>
 
         <div class="sidebar-bottom">
@@ -72,7 +77,8 @@
         <header class="topbar">
 
             <div class="topbar-left">
-                <button class="menu-toggle" id="menuToggle" type="button">
+                <button class="menu-toggle" id="menuToggle" type="button"
+                        aria-label="Open menu">
                     ☰
                 </button>
 
@@ -101,16 +107,11 @@
                             <path d="M10 21h4"></path>
                         </svg>
 
-                        <span
-                            class="notification-dot"
-                            id="notificationDot"
-                        ></span>
+                        <span class="notification-dot" id="notificationDot"></span>
                     </button>
 
-                    <div
-                        class="dropdown notification-dropdown"
-                        id="notificationDropdown"
-                    >
+                    <div class="dropdown notification-dropdown"
+                         id="notificationDropdown">
                         <h3>Notifications</h3>
                         <div id="notificationList"></div>
                     </div>
@@ -131,10 +132,7 @@
                         <span class="dropdown-arrow">⌄</span>
                     </button>
 
-                    <div
-                        class="dropdown profile-dropdown"
-                        id="profileDropdown"
-                    >
+                    <div class="dropdown profile-dropdown" id="profileDropdown">
                         <strong>Admin</strong>
                         <span>Administrator</span>
 
@@ -207,6 +205,15 @@
                     <p>Books past their due date</p>
                 </div>
 
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending Reservations</span>
+                        <div class="stat-icon reservation-icon">▣</div>
+                    </div>
+                    <h2 id="pendingReservations">0</h2>
+                    <p>Requests waiting for approval</p>
+                </div>
+
             </div>
 
             <!-- QUICK ACTIONS -->
@@ -244,6 +251,15 @@
                     <span class="action-arrow">→</span>
                 </a>
 
+                <a href="reservation-management.html" class="action-card">
+                    <div class="action-icon">▣</div>
+                    <div>
+                        <strong>Manage Reservations</strong>
+                        <p>View and manage reservation requests</p>
+                    </div>
+                    <span class="action-arrow">→</span>
+                </a>
+
             </div>
 
             <!-- RECENT BOOKS -->
@@ -265,6 +281,7 @@
                         type="text"
                         id="bookSearch"
                         placeholder="Search books..."
+                        aria-label="Search books"
                     >
                 </div>
 
@@ -308,6 +325,7 @@
                         type="text"
                         id="activitySearch"
                         placeholder="Search activities..."
+                        aria-label="Search borrowing activities"
                     >
                 </div>
 
@@ -344,7 +362,9 @@
 </div>
 
 <!-- LOGOUT CONFIRMATION MODAL -->
-<div class="modal-overlay" id="logoutModal" aria-hidden="true">
+<div class="modal-overlay"
+     id="logoutModal"
+     aria-hidden="true">
 
     <div
         class="modal logout-modal"
@@ -362,7 +382,6 @@
         </div>
 
         <h2 id="logoutTitle">Are you sure?</h2>
-
         <p>Are you sure you want to log out?</p>
 
         <div class="modal-footer logout-actions">

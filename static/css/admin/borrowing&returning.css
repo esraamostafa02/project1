@@ -1,10 +1,8 @@
 
 /* =====================================
-   BORROWING & RETURNING PAGE
-   Uses the exact Dashboard CSS
+   OPEN SHELF - BORROWING & RETURNING
+   Dashboard shared layout is preserved
 ===================================== */
-
-/* SEARCH AND FILTER */
 
 .borrowing-controls {
     display: flex;
@@ -21,14 +19,11 @@
 .borrowing-controls select {
     min-width: 155px;
     padding: 10px 13px;
-
     border: 1px solid var(--border);
     border-radius: 7px;
-
     outline: none;
     background: var(--white);
     color: var(--primary);
-
     font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
     cursor: pointer;
@@ -38,25 +33,21 @@
     border-color: var(--gray);
 }
 
-/* RECORDS COUNT */
-
 .records-count {
     display: inline-block;
     padding: 7px 11px;
-
     border-radius: 20px;
     background: #F0E9E2;
-
     color: var(--brown);
     font-size: 10px;
     font-weight: bold;
     white-space: nowrap;
 }
 
-/* BORROWING TABLE */
-
 .borrowing-table {
     min-width: 1050px;
+    width: 100%;
+    border-collapse: collapse;
 }
 
 .borrowing-table th,
@@ -83,59 +74,46 @@
     font-weight: bold;
 }
 
-/* STATUS BADGES */
-
-.status {
+.borrowing-table .status {
     display: inline-block;
     padding: 5px 9px;
-
     border-radius: 20px;
-
     font-size: 10px;
     font-weight: bold;
+    white-space: nowrap;
 }
 
-.status.borrowed {
+.borrowing-table .status.borrowed {
     background: var(--warning-bg);
     color: var(--warning);
 }
 
-.status.overdue {
+.borrowing-table .status.overdue {
     background: var(--danger-bg);
     color: var(--danger);
 }
 
-.status.returned {
+.borrowing-table .status.returned {
     background: var(--success-bg);
     color: var(--success);
 }
 
-/* RETURN BUTTON */
-
 .return-book-btn {
     padding: 8px 12px;
-
     border: none;
     border-radius: 7px;
-
     background: var(--primary);
     color: var(--white);
-
     font-family: Arial, Helvetica, sans-serif;
     font-size: 10px;
     font-weight: bold;
-
-    transition: 0.2s;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
     white-space: nowrap;
 }
 
 .return-book-btn:hover {
     background: var(--secondary);
-    transform: translateY(-1px);
-}
-
-.return-book-btn:active {
-    transform: translateY(0);
 }
 
 .returned-label {
@@ -143,8 +121,6 @@
     font-size: 10px;
     font-weight: bold;
 }
-
-/* RETURN CONFIRMATION MODAL */
 
 .return-modal {
     max-width: 400px;
@@ -154,17 +130,12 @@
 .return-icon {
     width: 46px;
     height: 46px;
-
     margin: 0 auto;
-
     display: grid;
     place-items: center;
-
     border-radius: 50%;
-
     background: var(--success-bg);
     color: var(--success);
-
     font-size: 23px;
     font-weight: bold;
 }
@@ -186,55 +157,41 @@
 
 .return-confirm-btn {
     padding: 9px 17px;
-
     border: none;
     border-radius: 7px;
-
     background: var(--success);
     color: var(--white);
-
     font-family: Arial, Helvetica, sans-serif;
     font-size: 11px;
     cursor: pointer;
-
-    transition: 0.2s;
+    transition: background-color 0.2s ease;
 }
 
 .return-confirm-btn:hover {
     background: #38644D;
 }
 
-/* TOAST MESSAGES */
-
 .toast-container {
     position: fixed;
     right: 22px;
     bottom: 22px;
-
     display: flex;
     flex-direction: column;
     gap: 10px;
-
     z-index: 2000;
 }
 
 .toast {
     min-width: 250px;
     max-width: 350px;
-
     padding: 13px 16px;
-
     border-radius: 8px;
-
     background: var(--primary);
     color: var(--white);
-
     box-shadow: var(--shadow);
-
     font-size: 12px;
     line-height: 1.5;
-
-    animation: toastAppear 0.25s ease;
+    animation: borrowingToastAppear 0.25s ease;
 }
 
 .toast.success {
@@ -245,22 +202,18 @@
     border-left: 4px solid var(--danger);
 }
 
-@keyframes toastAppear {
+@keyframes borrowingToastAppear {
     from {
         opacity: 0;
         transform: translateY(8px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* RESPONSIVE */
-
 @media (max-width: 850px) {
-
     .borrowing-controls {
         flex-wrap: wrap;
     }
@@ -273,11 +226,9 @@
     .borrowing-controls select {
         width: 100%;
     }
-
 }
 
 @media (max-width: 600px) {
-
     .records-count {
         font-size: 9px;
     }
@@ -305,11 +256,9 @@
         max-width: none;
         width: 100%;
     }
-
 }
 
 @media (max-width: 480px) {
-
     .borrowing-controls select {
         font-size: 11px;
     }
@@ -318,5 +267,4 @@
     .borrowing-table td {
         padding: 12px 10px;
     }
-
 }

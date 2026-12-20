@@ -1,501 +1,363 @@
-/* ==============================
-   Open Shelf - Borrowers Management
-   ============================== */
 
-// Demo borrowers data
-// These are temporary frontend records for testing.
-// They are not connected to the real database.
+document.addEventListener("DOMContentLoaded", function () {
+    const BORROWERS_KEY = "openShelfAdminBorrowers";
+    const BORROWINGS_KEY = "openShelfBorrowingRecords";
+    const RESERVATIONS_KEY = "openShelfAdminReservations";
 
-const borrowers = [
-    {
-        id: "BR001",
-        name: "Sarah Ahmed",
-        email: "sarah.ahmed@example.com",
-        registrationDate: "2026-01-15",
-        status: "active"
-    },
-    {
-        id: "BR002",
-        name: "Mohamed Ali",
-        email: "mohamed.ali@example.com",
-        registrationDate: "2026-02-03",
-        status: "active"
-    },
-    {
-        id: "BR003",
-        name: "Nour Hassan",
-        email: "nour.hassan@example.com",
-        registrationDate: "2026-02-18",
-        status: "active"
-    },
-    {
-        id: "BR004",
-        name: "Omar Khaled",
-        email: "omar.khaled@example.com",
-        registrationDate: "2026-03-10",
-        status: "inactive"
-    },
-    {
-        id: "BR005",
-        name: "Mariam Samir",
-        email: "mariam.samir@example.com",
-        registrationDate: "2026-04-05",
-        status: "active"
-    },
-    {
-        id: "BR006",
-        name: "Youssef Ibrahim",
-        email: "youssef.ibrahim@example.com",
-        registrationDate: "2026-05-12",
-        status: "active"
-    },
-    {
-        id: "BR007",
-        name: "Salma Mostafa",
-        email: "salma.mostafa@example.com",
-        registrationDate: "2026-06-20",
-        status: "inactive"
-    },
-    {
-        id: "BR008",
-        name: "Adam Mahmoud",
-        email: "adam.mahmoud@example.com",
-        registrationDate: "2026-07-08",
-        status: "active"
-    }
-];
+    const defaultBorrowers = [
+        { id: "BR001", userId: 1, name: "Sarah Ahmed", email: "sarah.ahmed@example.com", registrationDate: "2026-01-15", status: "active" },
+        { id: "BR002", userId: 2, name: "Mohamed Ali", email: "mohamed.ali@example.com", registrationDate: "2026-02-10", status: "active" },
+        { id: "BR003", userId: 3, name: "Nour Hassan", email: "nour.hassan@example.com", registrationDate: "2026-03-05", status: "inactive" },
+        { id: "BR004", userId: 4, name: "Omar Khaled", email: "omar.khaled@example.com", registrationDate: "2026-04-12", status: "active" },
+        { id: "BR005", userId: 5, name: "Mariam Samir", email: "mariam.samir@example.com", registrationDate: "2026-05-20", status: "active" },
+        { id: "BR006", userId: 6, name: "Youssef Ibrahim", email: "youssef.ibrahim@example.com", registrationDate: "2026-06-08", status: "inactive" },
+        { id: "BR007", userId: 7, name: "Salma Mostafa", email: "salma.mostafa@example.com", registrationDate: "2026-07-14", status: "active" },
+        { id: "BR008", userId: 8, name: "Adam Mahmoud", email: "adam.mahmoud@example.com", registrationDate: "2026-08-22", status: "active" }
+    ];
 
+    const elements = {
+        totalBorrowers: document.getElementById("totalBorrowers"),
+        activeBorrowers: document.getElementById("activeBorrowers"),
+        inactiveBorrowers: document.getElementById("inactiveBorrowers"),
+        borrowerCount: document.getElementById("borrowerCount"),
+        tableBody: document.getElementById("borrowersTableBody"),
+        search: document.getElementById("borrowerSearch"),
+        filter: document.getElementById("statusFilter"),
+        emptyState: document.getElementById("emptyState"),
 
-/* ==============================
-   Get HTML Elements
-   ============================== */
+        detailsModal: document.getElementById("detailsModal"),
+        detailsAvatar: document.getElementById("detailsAvatar"),
+        detailsName: document.getElementById("detailsName"),
+        detailsId: document.getElementById("detailsId"),
+        detailsEmail: document.getElementById("detailsEmail"),
+        detailsDate: document.getElementById("detailsDate"),
+        detailsStatus: document.getElementById("detailsStatus"),
+        detailsStatusText: document.getElementById("detailsStatusText"),
 
-const totalBorrowersElement =
-    document.getElementById("totalBorrowers");
+        currentDate: document.getElementById("currentDate"),
+        notificationButton: document.getElementById("notificationButton"),
+        notificationMenu: document.getElementById("notificationMenu"),
+        menuToggle: document.getElementById("menuToggle"),
+        logoutModal: document.getElementById("logoutModal"),
+        cancelLogout: document.getElementById("cancelLogout"),
+        confirmLogout: document.getElementById("confirmLogout")
+    };
 
-const activeBorrowersElement =
-    document.getElementById("activeBorrowers");
-
-const inactiveBorrowersElement =
-    document.getElementById("inactiveBorrowers");
-
-const borrowerCountElement =
-    document.getElementById("borrowerCount");
-
-const tableBody =
-    document.getElementById("borrowersTableBody");
-
-const searchInput =
-    document.getElementById("borrowerSearch");
-
-const statusFilter =
-    document.getElementById("statusFilter");
-
-const emptyState =
-    document.getElementById("emptyState");
-
-
-/* ==============================
-   Format Registration Date
-   ============================== */
-
-function formatDate(dateString) {
-    const date = new Date(dateString + "T00:00:00");
-
-    return date.toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-    });
-}
-
-
-/* ==============================
-   Display Current Date
-   ============================== */
-
-function displayCurrentDate() {
-    const dateElement = document.getElementById("currentDate");
-
-    if (!dateElement) return;
-
-    const today = new Date();
-
-    dateElement.textContent = today.toLocaleDateString("en-GB", {
-        weekday: "short",
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-    });
-}
-
-
-/* ==============================
-   Update Statistics
-   ============================== */
-
-function updateStatistics() {
-    const total = borrowers.length;
-
-    const active = borrowers.filter(
-        borrower => borrower.status === "active"
-    ).length;
-
-    const inactive = borrowers.filter(
-        borrower => borrower.status === "inactive"
-    ).length;
-
-    totalBorrowersElement.textContent = total;
-    activeBorrowersElement.textContent = active;
-    inactiveBorrowersElement.textContent = inactive;
-}
-
-
-/* ==============================
-   Display Borrowers Table
-   ============================== */
-
-function displayBorrowers(list) {
-    tableBody.innerHTML = "";
-
-    borrowerCountElement.textContent =
-        `${list.length} ${list.length === 1 ? "Borrower" : "Borrowers"}`;
-
-    if (list.length === 0) {
-        emptyState.hidden = false;
-        return;
+    function readStorage(key, fallback) {
+        try {
+            const saved = localStorage.getItem(key);
+            return saved ? JSON.parse(saved) : fallback;
+        } catch (error) {
+            console.error(`Could not read ${key}:`, error);
+            return fallback;
+        }
     }
 
-    emptyState.hidden = true;
+    function saveBorrowers() {
+        localStorage.setItem(BORROWERS_KEY, JSON.stringify(borrowers));
+    }
 
-    list.forEach(borrower => {
-        const row = document.createElement("tr");
+    let borrowers = readStorage(BORROWERS_KEY, null);
 
-        const statusText =
-            borrower.status === "active" ? "Active" : "Inactive";
+    if (!Array.isArray(borrowers)) {
+        borrowers = defaultBorrowers.map(borrower => ({ ...borrower }));
+        saveBorrowers();
+    }
 
-        row.innerHTML = `
-            <td class="borrower-id">#${borrower.id}</td>
+    // Keep a numeric User_ID for compatibility with borrowing records.
+    borrowers = borrowers.map((borrower, index) => ({
+        ...borrower,
+        userId: Number(borrower.userId ?? index + 1),
+        id: borrower.id || `BR${String(index + 1).padStart(3, "0")}`,
+        status: borrower.status || "active"
+    }));
 
-            <td class="borrower-name">
-                ${escapeHTML(borrower.name)}
-            </td>
+    saveBorrowers();
 
-            <td class="borrower-email">
-                ${escapeHTML(borrower.email)}
-            </td>
-
-            <td>${formatDate(borrower.registrationDate)}</td>
-
-            <td>
-                <span class="status-badge ${borrower.status}">
-                    ${statusText}
-                </span>
-            </td>
-
-            <td>
-                <button
-                    type="button"
-                    class="view-button"
-                    data-borrower-id="${borrower.id}">
-                    View Details
-                </button>
-            </td>
-        `;
-
-        tableBody.appendChild(row);
-    });
-}
-
-
-/* ==============================
-   Escape HTML Text
-   ============================== */
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, character => {
-        const characters = {
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
             "&": "&amp;",
             "<": "&lt;",
             ">": "&gt;",
             '"': "&quot;",
             "'": "&#039;"
-        };
+        })[character]);
+    }
 
-        return characters[character];
-    });
-}
+    function formatDate(dateString) {
+        if (!dateString) return "-";
 
+        const date = new Date(`${dateString}T00:00:00`);
 
-/* ==============================
-   Search and Filter
-   Search by name or Borrower ID only
-   ============================== */
+        if (Number.isNaN(date.getTime())) return dateString;
 
-function filterBorrowers() {
-    const searchValue = searchInput.value
-        .trim()
-        .toLowerCase();
-
-    const selectedStatus = statusFilter.value;
-
-    const filteredBorrowers = borrowers.filter(borrower => {
-
-        const matchesSearch =
-            borrower.name.toLowerCase().includes(searchValue) ||
-            borrower.id.toLowerCase().includes(searchValue);
-
-        const matchesStatus =
-            selectedStatus === "all" ||
-            borrower.status === selectedStatus;
-
-        return matchesSearch && matchesStatus;
-    });
-
-    displayBorrowers(filteredBorrowers);
-}
-
-searchInput.addEventListener("input", filterBorrowers);
-
-statusFilter.addEventListener("change", filterBorrowers);
-
-
-/* ==============================
-   Borrower Details Modal
-   ============================== */
-
-const detailsModal = document.getElementById("detailsModal");
-
-function openBorrowerDetails(borrowerId) {
-    const borrower = borrowers.find(
-        item => item.id === borrowerId
-    );
-
-    if (!borrower) return;
-
-    document.getElementById("detailsAvatar").textContent =
-        borrower.name.charAt(0).toUpperCase();
-
-    document.getElementById("detailsName").textContent =
-        borrower.name;
-
-    document.getElementById("detailsId").textContent =
-        borrower.id;
-
-    document.getElementById("detailsEmail").textContent =
-        borrower.email;
-
-    document.getElementById("detailsDate").textContent =
-        formatDate(borrower.registrationDate);
-
-    const statusText =
-        borrower.status === "active" ? "Active" : "Inactive";
-
-    const statusElement =
-        document.getElementById("detailsStatus");
-
-    statusElement.textContent = statusText;
-    statusElement.className = `status-badge ${borrower.status}`;
-
-    document.getElementById("detailsStatusText").textContent =
-        statusText;
-
-    showModal(detailsModal);
-}
-
-// Event delegation for View Details buttons
-tableBody.addEventListener("click", function(event) {
-    const button = event.target.closest(".view-button");
-
-    if (!button) return;
-
-    openBorrowerDetails(button.dataset.borrowerId);
-});
-
-
-/* ==============================
-   Modal Controls
-   ============================== */
-
-function showModal(modal) {
-    if (!modal) return;
-
-    modal.classList.add("show");
-    modal.setAttribute("aria-hidden", "false");
-}
-
-function closeModal(modal) {
-    if (!modal) return;
-
-    modal.classList.remove("show");
-    modal.setAttribute("aria-hidden", "true");
-}
-
-// Close buttons
-document.querySelectorAll("[data-close-modal]").forEach(button => {
-    button.addEventListener("click", function() {
-        const modalId = this.dataset.closeModal;
-        closeModal(document.getElementById(modalId));
-    });
-});
-
-// Close modal when clicking outside its content
-document.querySelectorAll(".modal-overlay").forEach(modal => {
-    modal.addEventListener("click", function(event) {
-        if (event.target === modal) {
-            closeModal(modal);
-        }
-    });
-});
-
-// Close open modal with Escape key
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        document.querySelectorAll(".modal-overlay.show").forEach(modal => {
-            closeModal(modal);
+        return date.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric"
         });
     }
-});
 
+    function getBorrowings() {
+        const data = readStorage(BORROWINGS_KEY, {});
+        return Array.isArray(data.borrowings) ? data.borrowings : [];
+    }
 
-/* ==============================
-   Admin Dropdown Menus
-   Top Admin and Sidebar Admin
-   ============================== */
+    function getReservations() {
+        const data = readStorage(RESERVATIONS_KEY, []);
+        return Array.isArray(data) ? data : [];
+    }
 
-const adminButtons =
-    document.querySelectorAll(".admin-menu-trigger");
+    function renderStatistics() {
+        const total = borrowers.length;
+        const active = borrowers.filter(b => b.status === "active").length;
+        const inactive = total - active;
 
-function closeAdminMenus() {
-    document.querySelectorAll(".account-menu").forEach(menu => {
-        menu.classList.remove("show");
+        elements.totalBorrowers.textContent = total;
+        elements.activeBorrowers.textContent = active;
+        elements.inactiveBorrowers.textContent = inactive;
+    }
+
+    function renderBorrowers() {
+        const searchTerm = elements.search.value.trim().toLowerCase();
+        const selectedStatus = elements.filter.value;
+
+        const filteredBorrowers = borrowers.filter(borrower => {
+            const matchesSearch =
+                borrower.name.toLowerCase().includes(searchTerm) ||
+                borrower.id.toLowerCase().includes(searchTerm);
+
+            const matchesStatus =
+                selectedStatus === "all" ||
+                borrower.status === selectedStatus;
+
+            return matchesSearch && matchesStatus;
+        });
+
+        elements.tableBody.innerHTML = "";
+
+        filteredBorrowers.forEach(borrower => {
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${escapeHTML(borrower.id)}</td>
+                <td>${escapeHTML(borrower.name)}</td>
+                <td>${escapeHTML(borrower.email)}</td>
+                <td>${escapeHTML(formatDate(borrower.registrationDate))}</td>
+                <td>
+                    <span class="status-badge ${borrower.status}">
+                        ${escapeHTML(borrower.status)}
+                    </span>
+                </td>
+                <td>
+                    <button
+                        type="button"
+                        class="view-btn"
+                        data-view-borrower="${escapeHTML(borrower.id)}">
+                        View Details
+                    </button>
+                </td>
+            `;
+
+            elements.tableBody.appendChild(row);
+        });
+
+        elements.emptyState.hidden = filteredBorrowers.length !== 0;
+        elements.borrowerCount.textContent =
+            `${filteredBorrowers.length} Borrowers`;
+    }
+
+    function renderAll() {
+        renderStatistics();
+        renderBorrowers();
+    }
+
+    function openDetails(borrowerId) {
+        const borrower = borrowers.find(b => b.id === borrowerId);
+        if (!borrower) return;
+
+        elements.detailsAvatar.textContent =
+            borrower.name.charAt(0).toUpperCase();
+
+        elements.detailsName.textContent = borrower.name;
+        elements.detailsId.textContent = borrower.id;
+        elements.detailsEmail.textContent = borrower.email;
+        elements.detailsDate.textContent =
+            formatDate(borrower.registrationDate);
+
+        const status = borrower.status;
+
+        elements.detailsStatus.textContent =
+            status.charAt(0).toUpperCase() + status.slice(1);
+
+        elements.detailsStatus.className = `status-badge ${status}`;
+        elements.detailsStatusText.textContent =
+            status.charAt(0).toUpperCase() + status.slice(1);
+
+        elements.detailsModal.classList.add("show");
+        elements.detailsModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal(modal) {
+        if (!modal) return;
+
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden", "true");
+    }
+
+    elements.tableBody.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-view-borrower]");
+        if (!button) return;
+
+        openDetails(button.dataset.viewBorrower);
     });
 
-    adminButtons.forEach(button => {
-        button.setAttribute("aria-expanded", "false");
+    elements.search.addEventListener("input", renderBorrowers);
+    elements.filter.addEventListener("change", renderBorrowers);
+
+    document.querySelectorAll("[data-close-modal]").forEach(button => {
+        button.addEventListener("click", function () {
+            const modal = document.getElementById(
+                button.dataset.closeModal
+            );
+            closeModal(modal);
+        });
     });
-}
 
-adminButtons.forEach(button => {
-    button.addEventListener("click", function(event) {
-        event.stopPropagation();
+    document.querySelectorAll(".modal-overlay").forEach(modal => {
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) closeModal(modal);
+        });
+    });
 
-        const wrapper = this.closest(".top-admin-wrapper") ||
-                        this.closest(".sidebar-bottom");
+    // Current date
+    if (elements.currentDate) {
+        elements.currentDate.textContent =
+            new Date().toLocaleDateString("en-US", {
+                weekday: "short",
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            });
+    }
 
-        if (!wrapper) return;
+    // Admin dropdowns
+    document.querySelectorAll(".admin-menu-trigger").forEach(trigger => {
+        trigger.addEventListener("click", function (event) {
+            event.stopPropagation();
 
-        const menu = wrapper.querySelector(".account-menu");
+            const wrapper = trigger.closest(
+                ".top-admin-wrapper, .sidebar-bottom"
+            );
 
-        if (!menu) return;
+            if (!wrapper) return;
 
-        const willOpen = !menu.classList.contains("show");
+            const menu = wrapper.querySelector(".account-menu");
+            if (!menu) return;
 
-        closeAdminMenus();
+            const willOpen = !menu.classList.contains("show");
 
-        if (willOpen) {
-            menu.classList.add("show");
-            this.setAttribute("aria-expanded", "true");
+            document.querySelectorAll(".account-menu.show").forEach(openMenu => {
+                openMenu.classList.remove("show");
+            });
+
+            menu.classList.toggle("show", willOpen);
+            trigger.setAttribute("aria-expanded", String(willOpen));
+        });
+    });
+
+    // Notifications dropdown
+    if (elements.notificationButton && elements.notificationMenu) {
+        elements.notificationButton.addEventListener("click", function (event) {
+            event.stopPropagation();
+
+            const willOpen =
+                !elements.notificationMenu.classList.contains("show");
+
+            elements.notificationMenu.classList.toggle("show", willOpen);
+            elements.notificationButton.setAttribute(
+                "aria-expanded",
+                String(willOpen)
+            );
+        });
+    }
+
+    // Mobile sidebar
+    if (elements.menuToggle) {
+        elements.menuToggle.addEventListener("click", function () {
+            document.querySelector(".sidebar")?.classList.toggle("open");
+        });
+    }
+
+    // Logout confirmation
+    document.querySelectorAll(".logout-trigger").forEach(button => {
+        button.addEventListener("click", function () {
+            document.querySelectorAll(".account-menu.show").forEach(menu => {
+                menu.classList.remove("show");
+            });
+
+            if (elements.logoutModal) {
+                elements.logoutModal.classList.add("show");
+                elements.logoutModal.setAttribute("aria-hidden", "false");
+            }
+        });
+    });
+
+    if (elements.cancelLogout) {
+        elements.cancelLogout.addEventListener("click", function () {
+            closeModal(elements.logoutModal);
+        });
+    }
+
+    if (elements.confirmLogout) {
+        elements.confirmLogout.addEventListener("click", function () {
+            window.location.href = "../shared/login.html";
+        });
+    }
+
+    if (elements.logoutModal) {
+        elements.logoutModal.addEventListener("click", function (event) {
+            if (event.target === elements.logoutModal) {
+                closeModal(elements.logoutModal);
+            }
+        });
+    }
+
+    // Close open dropdowns when clicking outside
+    document.addEventListener("click", function () {
+        document.querySelectorAll(".account-menu.show").forEach(menu => {
+            menu.classList.remove("show");
+        });
+
+        document.querySelectorAll(".admin-menu-trigger").forEach(trigger => {
+            trigger.setAttribute("aria-expanded", "false");
+        });
+
+        if (elements.notificationMenu) {
+            elements.notificationMenu.classList.remove("show");
+        }
+
+        if (elements.notificationButton) {
+            elements.notificationButton.setAttribute("aria-expanded", "false");
         }
     });
-});
 
-
-/* ==============================
-   Notifications Dropdown
-   ============================== */
-
-const notificationButton =
-    document.getElementById("notificationButton");
-
-const notificationMenu =
-    document.getElementById("notificationMenu");
-
-notificationButton.addEventListener("click", function(event) {
-    event.stopPropagation();
-
-    const willOpen =
-        !notificationMenu.classList.contains("show");
-
-    closeAdminMenus();
-
-    notificationMenu.classList.toggle("show", willOpen);
-
-    notificationButton.setAttribute(
-        "aria-expanded",
-        String(willOpen)
-    );
-});
-
-
-/* ==============================
-   Close Dropdowns on Outside Click
-   ============================== */
-
-document.addEventListener("click", function(event) {
-    if (!event.target.closest(".top-admin-wrapper") &&
-        !event.target.closest(".sidebar-bottom")) {
-        closeAdminMenus();
-    }
-
-    if (!event.target.closest(".notification-wrapper")) {
-        notificationMenu.classList.remove("show");
-        notificationButton.setAttribute("aria-expanded", "false");
-    }
-});
-
-
-/* ==============================
-   Logout Confirmation
-   ============================== */
-
-const logoutModal = document.getElementById("logoutModal");
-
-const cancelLogoutButton =
-    document.getElementById("cancelLogout");
-
-const confirmLogoutButton =
-    document.getElementById("confirmLogout");
-
-const logoutButtons =
-    document.querySelectorAll(".logout-trigger");
-
-// Open confirmation modal
-logoutButtons.forEach(button => {
-    button.addEventListener("click", function() {
-        closeAdminMenus();
-
-        notificationMenu.classList.remove("show");
-
-        showModal(logoutModal);
+    // Refresh data when another admin page changes localStorage
+    window.addEventListener("storage", function (event) {
+        if (
+            event.key === BORROWERS_KEY ||
+            event.key === BORROWINGS_KEY ||
+            event.key === RESERVATIONS_KEY
+        ) {
+            borrowers = readStorage(BORROWERS_KEY, defaultBorrowers);
+            renderAll();
+        }
     });
+
+    window.addEventListener("focus", function () {
+        borrowers = readStorage(BORROWERS_KEY, defaultBorrowers);
+        renderAll();
+    });
+
+    renderAll();
 });
-
-// Cancel logout
-cancelLogoutButton.addEventListener("click", function() {
-    closeModal(logoutModal);
-});
-
-// Confirm logout
-confirmLogoutButton.addEventListener("click", function() {
-    /*
-       Frontend demo navigation only.
-       Replace this with your real authentication logout
-       endpoint when the backend is connected.
-    */
-
-    window.location.href = "../shared/login.html";
-});
-
-
-/* ==============================
-   Initial Page Setup
-   ============================== */
-
-function initializeBorrowersPage() {
-    displayCurrentDate();
-    updateStatistics();
-    displayBorrowers(borrowers);
-}
-
-initializeBorrowersPage();

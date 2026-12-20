@@ -1,8 +1,9 @@
+
 /* =====================================
    OPEN SHELF - ADMIN DASHBOARD
 ===================================== */
 
-/* Temporary Demo Data */
+/* TEMPORARY DEMO DATA */
 
 const db = {
     books: [
@@ -84,12 +85,149 @@ const db = {
             dueDate: "2026-12-07",
             status: "Borrowed"
         }
-    ],
-
-    reservations: [
-        { id: 1, userId: 5, bookId: 5, status: "Pending" }
     ]
 };
+
+
+/* =====================================
+   BOOK STORAGE CONNECTION
+===================================== */
+
+const BOOK_STORAGE_KEY = "openShelfAdminBooks";
+
+const defaultDashboardBooks = db.books.map(book => ({
+    id: book.id,
+    title: book.title,
+    author: book.author,
+    category: book.category,
+    description: "",
+    totalCopies: 1,
+    availableCopies: book.status === "Available" ? 1 : 0
+}));
+
+function loadDashboardBooks() {
+    try {
+        const savedBooks = localStorage.getItem(BOOK_STORAGE_KEY);
+
+        if (savedBooks !== null) {
+            const parsedBooks = JSON.parse(savedBooks);
+
+            if (Array.isArray(parsedBooks)) {
+                return parsedBooks.map(book => ({
+                    id: Number(book.id),
+                    title: book.title || "Untitled Book",
+                    author: book.author || "Unknown Author",
+                    category: book.category || "Uncategorized",
+                    description: book.description || "",
+                    totalCopies: Number(book.totalCopies) || 0,
+                    availableCopies: Number(book.availableCopies) || 0,
+                    status: Number(book.availableCopies) > 0
+                        ? "Available"
+                        : "Borrowed"
+                }));
+            }
+        }
+    } catch (error) {
+        console.error("Could not load dashboard books:", error);
+    }
+
+    return defaultDashboardBooks.map(book => ({ ...book }));
+}
+
+let dashboardBooks = loadDashboardBooks();
+
+function refreshDashboardBooks() {
+    dashboardBooks = loadDashboardBooks();
+}
+
+
+/* =====================================
+   RESERVATION STORAGE CONNECTION
+===================================== */
+
+const RESERVATION_STORAGE_KEY = "openShelfAdminReservations";
+
+const defaultReservations = [
+    {
+        id: 1001,
+        borrower: "Sarah Ahmed",
+        book: "Atomic Habits",
+        date: "2026-12-15",
+        status: "Pending"
+    },
+    {
+        id: 1002,
+        borrower: "Omar Mohamed",
+        book: "The Great Gatsby",
+        date: "2026-12-14",
+        status: "Approved"
+    },
+    {
+        id: 1003,
+        borrower: "Mariam Ali",
+        book: "Clean Code",
+        date: "2026-12-10",
+        status: "Completed"
+    },
+    {
+        id: 1004,
+        borrower: "Youssef Hassan",
+        book: "The Alchemist",
+        date: "2026-12-12",
+        status: "Cancelled"
+    },
+    {
+        id: 1005,
+        borrower: "Nour Khaled",
+        book: "Deep Work",
+        date: "2026-12-18",
+        status: "Pending"
+    }
+];
+
+const VALID_RESERVATION_STATUSES = [
+    "Pending",
+    "Approved",
+    "Completed",
+    "Cancelled"
+];
+
+function loadDashboardReservations() {
+    try {
+        const saved = localStorage.getItem(RESERVATION_STORAGE_KEY);
+
+        if (saved !== null) {
+            const parsed = JSON.parse(saved);
+
+            if (Array.isArray(parsed)) {
+                return parsed.map(item => ({
+                    ...item,
+                    status: VALID_RESERVATION_STATUSES.includes(item.status)
+                        ? item.status
+                        : "Pending"
+                }));
+            }
+        }
+    } catch (error) {
+        console.error("Could not load dashboard reservations:", error);
+    }
+
+    return defaultReservations.map(item => ({ ...item }));
+}
+
+let dashboardReservations = loadDashboardReservations();
+
+function refreshDashboardReservations() {
+    dashboardReservations = loadDashboardReservations();
+}
+
+function getReservationName(reservation) {
+    return reservation.borrower || "Unknown Member";
+}
+
+function getReservationBook(reservation) {
+    return reservation.book || "Unknown Book";
+}
 
 
 /* =====================================
@@ -112,7 +250,10 @@ const formatDate = (date) => {
 };
 
 function getBookTitle(bookId) {
-    const book = db.books.find(item => item.id === bookId);
+    const book = dashboardBooks.find(
+        item => Number(item.id) === Number(bookId)
+    );
+
     return book ? book.title : "Unknown Book";
 }
 
@@ -140,7 +281,7 @@ function getBorrowingStatus(borrowing) {
 }
 
 function getStatusClass(status) {
-    return status.toLowerCase();
+    return String(status || "").toLowerCase();
 }
 
 
@@ -170,7 +311,9 @@ function renderCurrentDate() {
 ===================================== */
 
 function renderStats() {
-    const totalBooks = db.books.length;
+    refreshDashboardBooks();
+
+    const totalBooks = dashboardBooks.length;
     const totalUsers = db.users.length;
 
     const activeBorrowings = db.borrowings.filter(
@@ -181,10 +324,32 @@ function renderStats() {
         item => isOverdue(item)
     ).length;
 
-    getElement("totalBooks").textContent = totalBooks;
-    getElement("totalUsers").textContent = totalUsers;
-    getElement("activeBorrowings").textContent = activeBorrowings;
-    getElement("overdueBooks").textContent = overdueBooks;
+    refreshDashboardReservations();
+
+    const pendingReservations = dashboardReservations.filter(
+        item => item.status === "Pending"
+    ).length;
+
+    if (getElement("totalBooks")) {
+        getElement("totalBooks").textContent = totalBooks;
+    }
+
+    if (getElement("totalUsers")) {
+        getElement("totalUsers").textContent = totalUsers;
+    }
+
+    if (getElement("activeBorrowings")) {
+        getElement("activeBorrowings").textContent = activeBorrowings;
+    }
+
+    if (getElement("overdueBooks")) {
+        getElement("overdueBooks").textContent = overdueBooks;
+    }
+
+    if (getElement("pendingReservations")) {
+        getElement("pendingReservations").textContent =
+            pendingReservations;
+    }
 }
 
 
@@ -198,9 +363,11 @@ function renderRecentBooks(searchText = "") {
 
     if (!table || !emptyMessage) return;
 
+    refreshDashboardBooks();
+
     const search = searchText.toLowerCase();
 
-    const filteredBooks = db.books.filter(book => {
+    const filteredBooks = dashboardBooks.filter(book => {
         return (
             book.title.toLowerCase().includes(search) ||
             book.author.toLowerCase().includes(search) ||
@@ -220,16 +387,29 @@ function renderRecentBooks(searchText = "") {
     filteredBooks.slice(0, 5).forEach(book => {
         const row = document.createElement("tr");
 
-        row.innerHTML = `
-            <td>${book.title}</td>
-            <td>${book.author}</td>
-            <td>${book.category}</td>
-            <td>
-                <span class="status ${getStatusClass(book.status)}">
-                    ${book.status}
-                </span>
-            </td>
-        `;
+        const titleCell = document.createElement("td");
+        titleCell.textContent = book.title;
+
+        const authorCell = document.createElement("td");
+        authorCell.textContent = book.author;
+
+        const categoryCell = document.createElement("td");
+        categoryCell.textContent = book.category;
+
+        const statusCell = document.createElement("td");
+        const statusBadge = document.createElement("span");
+
+        statusBadge.className = `status ${getStatusClass(book.status)}`;
+        statusBadge.textContent = book.status;
+
+        statusCell.appendChild(statusBadge);
+
+        row.append(
+            titleCell,
+            authorCell,
+            categoryCell,
+            statusCell
+        );
 
         table.appendChild(row);
     });
@@ -251,11 +431,12 @@ function renderRecentActivities(searchText = "") {
     const filteredActivities = db.borrowings.filter(item => {
         const member = getUserName(item.userId).toLowerCase();
         const book = getBookTitle(item.bookId).toLowerCase();
+        const status = getBorrowingStatus(item).toLowerCase();
 
         return (
             member.includes(search) ||
             book.includes(search) ||
-            item.status.toLowerCase().includes(search)
+            status.includes(search)
         );
     });
 
@@ -316,6 +497,8 @@ function renderNotifications() {
 
     if (!notificationList || !notificationDot) return;
 
+    refreshDashboardReservations();
+
     const overdueItems = db.borrowings.filter(
         item => isOverdue(item)
     );
@@ -329,12 +512,13 @@ function renderNotifications() {
         });
     });
 
-    db.reservations
+    dashboardReservations
         .filter(item => item.status === "Pending")
         .forEach(item => {
             notifications.push({
                 title: "New Reservation",
-                message: `${getUserName(item.userId)} has a pending reservation.`
+                message: `${getReservationName(item)} has a pending reservation for ${getReservationBook(item)}.`,
+                link: "reservation-management.html"
             });
         });
 
@@ -354,6 +538,15 @@ function renderNotifications() {
             message.textContent = notification.message;
 
             item.append(title, message);
+
+            if (notification.link) {
+                const link = document.createElement("a");
+                link.href = notification.link;
+                link.className = "notification-link";
+                link.textContent = "View reservation";
+                item.appendChild(link);
+            }
+
             notificationList.appendChild(item);
         });
     }
@@ -388,7 +581,7 @@ function setupDropdowns() {
 
         const isOpen = notificationDropdown.classList.toggle("show");
 
-        notificationBtn.setAttribute("aria-expanded", isOpen);
+        notificationBtn.setAttribute("aria-expanded", String(isOpen));
         profileBtn.setAttribute("aria-expanded", "false");
     });
 
@@ -399,7 +592,7 @@ function setupDropdowns() {
 
         const isOpen = profileDropdown.classList.toggle("show");
 
-        profileBtn.setAttribute("aria-expanded", isOpen);
+        profileBtn.setAttribute("aria-expanded", String(isOpen));
         notificationBtn.setAttribute("aria-expanded", "false");
     });
 
@@ -462,7 +655,6 @@ function setupMobileMenu() {
         }
     });
 
-    // Close sidebar after selecting a page
     sidebar.querySelectorAll(".nav-link").forEach(link => {
         link.addEventListener("click", () => {
             sidebar.classList.remove("open");
@@ -494,19 +686,21 @@ function setupLogout() {
     function openLogoutModal() {
         previousFocus = document.activeElement;
 
-        // Close dropdowns
         getElement("notificationDropdown")?.classList.remove("show");
         getElement("profileDropdown")?.classList.remove("show");
 
         getElement("notificationBtn")?.setAttribute("aria-expanded", "false");
         getElement("profileBtn")?.setAttribute("aria-expanded", "false");
 
-        logoutModal.hidden = false;
+        logoutModal.classList.add("show");
+        logoutModal.setAttribute("aria-hidden", "false");
+
         cancelLogout.focus();
     }
 
     function closeLogoutModal() {
-        logoutModal.hidden = true;
+        logoutModal.classList.remove("show");
+        logoutModal.setAttribute("aria-hidden", "true");
 
         if (previousFocus) {
             previousFocus.focus();
@@ -517,33 +711,75 @@ function setupLogout() {
         window.location.href = "../shared/login.html";
     }
 
-    // Sidebar Logout
     if (logoutBtn) {
         logoutBtn.addEventListener("click", openLogoutModal);
     }
 
-    // Profile Dropdown Logout
     if (profileLogout) {
         profileLogout.addEventListener("click", openLogoutModal);
     }
 
-    // Cancel
     cancelLogout.addEventListener("click", closeLogoutModal);
 
-    // Confirm
     confirmLogout.addEventListener("click", confirmLogoutAction);
 
-    // Close when clicking outside the modal content
     logoutModal.addEventListener("click", (event) => {
         if (event.target === logoutModal) {
             closeLogoutModal();
         }
     });
 
-    // Close when pressing Escape
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !logoutModal.hidden) {
+        if (
+            event.key === "Escape" &&
+            logoutModal.classList.contains("show")
+        ) {
             closeLogoutModal();
+        }
+    });
+}
+
+
+/* =====================================
+   LIVE DATA UPDATES
+===================================== */
+
+function setupReservationUpdates() {
+
+    function refreshDashboardData() {
+        refreshDashboardBooks();
+        refreshDashboardReservations();
+
+        renderStats();
+
+        renderRecentBooks(
+            getElement("bookSearch")?.value || ""
+        );
+
+        renderRecentActivities(
+            getElement("activitySearch")?.value || ""
+        );
+
+        renderNotifications();
+    }
+
+    // Update when returning to the dashboard tab.
+    window.addEventListener("focus", refreshDashboardData);
+
+    // Listen for updates from other admin pages.
+    window.addEventListener("storage", (event) => {
+        if (
+            event.key === BOOK_STORAGE_KEY ||
+            event.key === RESERVATION_STORAGE_KEY
+        ) {
+            refreshDashboardData();
+        }
+    });
+
+    // Refresh when the dashboard becomes visible again.
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            refreshDashboardData();
         }
     });
 }
@@ -564,12 +800,18 @@ function initializeDashboard() {
     setupSearch();
     setupMobileMenu();
     setupLogout();
+    setupReservationUpdates();
 
-    // Refresh date and overdue information periodically
+    // Refresh date and dashboard information periodically.
     setInterval(() => {
         renderCurrentDate();
         renderStats();
-        renderRecentActivities();
+        renderRecentBooks(
+            getElement("bookSearch")?.value || ""
+        );
+        renderRecentActivities(
+            getElement("activitySearch")?.value || ""
+        );
         renderNotifications();
     }, 60000);
 }
