@@ -212,11 +212,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let selectedBorrowingId = null;
 
-    // Save initial borrowing records if they don't exist.
-    if (!localStorage.getItem(STORAGE_KEY)) {
-        saveBorrowingRecords();
-    }
-
     // =========================================
     // 9. SAVE BORROWING RECORDS
     // =========================================
@@ -233,6 +228,11 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         return saved;
+    }
+
+    // Save initial records only when no saved records exist.
+    if (!localStorage.getItem(STORAGE_KEY)) {
+        saveBorrowingRecords();
     }
 
     // =========================================
@@ -267,9 +267,17 @@ document.addEventListener("DOMContentLoaded", function () {
     // =========================================
 
     function refreshSharedData() {
+
+        // Reload borrowers.
         data.users = loadSharedBorrowers();
+
+        // Reload books.
         data.books = loadSharedBooks();
 
+        // IMPORTANT: Reload borrowing records too.
+        data.borrowings = loadBorrowingRecords();
+
+        // Refresh the page.
         renderRecords();
     }
 
@@ -590,6 +598,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Update Books Management available copies.
         if (!saveSharedBookCopies()) {
+
             // Roll back the borrowing change if shared book save fails.
             record.Return_Date = previousReturnDate;
             record.Status = previousStatus;
@@ -805,16 +814,27 @@ document.addEventListener("DOMContentLoaded", function () {
     // =========================================
 
     window.addEventListener("storage", function (event) {
-        if (
-            event.key === BORROWERS_KEY ||
-            event.key === BOOKS_KEY
-        ) {
+
+        // Listen for changes in borrowing, borrowers and books.
+        const relevantKeys = [
+            STORAGE_KEY,
+            BORROWERS_KEY,
+            BOOKS_KEY
+        ];
+
+        // event.key === null means localStorage was cleared.
+        if (relevantKeys.includes(event.key) || event.key === null) {
             refreshSharedData();
         }
     });
 
+    // Refresh when returning to this browser tab.
     window.addEventListener("focus", refreshSharedData);
 
+    // Refresh when the page is shown again.
+    window.addEventListener("pageshow", refreshSharedData);
+
+    // Refresh when the document becomes visible.
     document.addEventListener("visibilitychange", function () {
         if (!document.hidden) {
             refreshSharedData();
@@ -828,7 +848,7 @@ document.addEventListener("DOMContentLoaded", function () {
     renderRecords();
 
     console.log(
-        "Borrowing & Returning loaded with shared books and borrowers."
+        "Borrowing & Returning loaded with shared books, borrowers and borrowing records."
     );
 
 });
