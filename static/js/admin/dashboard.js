@@ -90,6 +90,58 @@ const db = {
 
 
 /* =====================================
+   BOOK STORAGE CONNECTION
+===================================== */
+
+const BOOK_STORAGE_KEY = "openShelfAdminBooks";
+
+const defaultDashboardBooks = db.books.map(book => ({
+    id: book.id,
+    title: book.title,
+    author: book.author,
+    category: book.category,
+    description: "",
+    totalCopies: 1,
+    availableCopies: book.status === "Available" ? 1 : 0
+}));
+
+function loadDashboardBooks() {
+    try {
+        const savedBooks = localStorage.getItem(BOOK_STORAGE_KEY);
+
+        if (savedBooks !== null) {
+            const parsedBooks = JSON.parse(savedBooks);
+
+            if (Array.isArray(parsedBooks)) {
+                return parsedBooks.map(book => ({
+                    id: Number(book.id),
+                    title: book.title || "Untitled Book",
+                    author: book.author || "Unknown Author",
+                    category: book.category || "Uncategorized",
+                    description: book.description || "",
+                    totalCopies: Number(book.totalCopies) || 0,
+                    availableCopies: Number(book.availableCopies) || 0,
+                    status: Number(book.availableCopies) > 0
+                        ? "Available"
+                        : "Borrowed"
+                }));
+            }
+        }
+    } catch (error) {
+        console.error("Could not load dashboard books:", error);
+    }
+
+    return defaultDashboardBooks.map(book => ({ ...book }));
+}
+
+let dashboardBooks = loadDashboardBooks();
+
+function refreshDashboardBooks() {
+    dashboardBooks = loadDashboardBooks();
+}
+
+
+/* =====================================
    RESERVATION STORAGE CONNECTION
 ===================================== */
 
@@ -198,7 +250,10 @@ const formatDate = (date) => {
 };
 
 function getBookTitle(bookId) {
-    const book = db.books.find(item => item.id === bookId);
+    const book = dashboardBooks.find(
+        item => Number(item.id) === Number(bookId)
+    );
+
     return book ? book.title : "Unknown Book";
 }
 
@@ -256,7 +311,9 @@ function renderCurrentDate() {
 ===================================== */
 
 function renderStats() {
-    const totalBooks = db.books.length;
+    refreshDashboardBooks();
+
+    const totalBooks = dashboardBooks.length;
     const totalUsers = db.users.length;
 
     const activeBorrowings = db.borrowings.filter(
@@ -306,9 +363,11 @@ function renderRecentBooks(searchText = "") {
 
     if (!table || !emptyMessage) return;
 
+    refreshDashboardBooks();
+
     const search = searchText.toLowerCase();
 
-    const filteredBooks = db.books.filter(book => {
+    const filteredBooks = dashboardBooks.filter(book => {
         return (
             book.title.toLowerCase().includes(search) ||
             book.author.toLowerCase().includes(search) ||
@@ -682,30 +741,45 @@ function setupLogout() {
 
 
 /* =====================================
-   RESERVATION DATA LIVE UPDATE
+   LIVE DATA UPDATES
 ===================================== */
 
 function setupReservationUpdates() {
-    // Update when returning to the dashboard tab.
-    window.addEventListener("focus", () => {
-        renderStats();
-        renderNotifications();
-    });
 
-    // Update when the reservation page changes localStorage
-    // in another browser tab.
+    function refreshDashboardData() {
+        refreshDashboardBooks();
+        refreshDashboardReservations();
+
+        renderStats();
+
+        renderRecentBooks(
+            getElement("bookSearch")?.value || ""
+        );
+
+        renderRecentActivities(
+            getElement("activitySearch")?.value || ""
+        );
+
+        renderNotifications();
+    }
+
+    // Update when returning to the dashboard tab.
+    window.addEventListener("focus", refreshDashboardData);
+
+    // Listen for updates from other admin pages.
     window.addEventListener("storage", (event) => {
-        if (event.key === RESERVATION_STORAGE_KEY) {
-            renderStats();
-            renderNotifications();
+        if (
+            event.key === BOOK_STORAGE_KEY ||
+            event.key === RESERVATION_STORAGE_KEY
+        ) {
+            refreshDashboardData();
         }
     });
 
     // Refresh when the dashboard becomes visible again.
     document.addEventListener("visibilitychange", () => {
         if (!document.hidden) {
-            renderStats();
-            renderNotifications();
+            refreshDashboardData();
         }
     });
 }
@@ -728,11 +802,16 @@ function initializeDashboard() {
     setupLogout();
     setupReservationUpdates();
 
-    // Refresh date and overdue information periodically.
+    // Refresh date and dashboard information periodically.
     setInterval(() => {
         renderCurrentDate();
         renderStats();
-        renderRecentActivities();
+        renderRecentBooks(
+            getElement("bookSearch")?.value || ""
+        );
+        renderRecentActivities(
+            getElement("activitySearch")?.value || ""
+        );
         renderNotifications();
     }, 60000);
 }

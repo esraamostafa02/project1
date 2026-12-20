@@ -2,85 +2,72 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // =========================================
-    // 1. DEMO DATA
+    // 1. STORAGE KEYS
     // =========================================
 
     const STORAGE_KEY = "openShelfBorrowingRecords";
-
-    const initialData = {
-        users: [
-            { User_ID: 1, Full_Name: "Ahmed Mohamed" },
-            { User_ID: 2, Full_Name: "Sara Ali" },
-            { User_ID: 3, Full_Name: "Omar Hassan" },
-            { User_ID: 4, Full_Name: "Mariam Ahmed" },
-            { User_ID: 5, Full_Name: "Youssef Khaled" }
-        ],
-
-        books: [
-            { Book_ID: 1, Title: "Atomic Habits", Available_Copies: 4 },
-            { Book_ID: 2, Title: "The Alchemist", Available_Copies: 2 },
-            { Book_ID: 3, Title: "Rich Dad Poor Dad", Available_Copies: 3 },
-            { Book_ID: 4, Title: "Clean Code", Available_Copies: 1 },
-            { Book_ID: 5, Title: "The Psychology of Money", Available_Copies: 5 }
-        ],
-
-        borrowings: [
-            {
-                Borrowing_ID: 1001,
-                User_ID: 1,
-                Book_ID: 1,
-                Borrowing_Date: "2026-11-20",
-                Due_Date: "2026-12-04",
-                Return_Date: null,
-                Status: "Borrowed"
-            },
-            {
-                Borrowing_ID: 1002,
-                User_ID: 2,
-                Book_ID: 2,
-                Borrowing_Date: "2026-11-10",
-                Due_Date: "2026-11-24",
-                Return_Date: null,
-                Status: "Borrowed"
-            },
-            {
-                Borrowing_ID: 1003,
-                User_ID: 3,
-                Book_ID: 3,
-                Borrowing_Date: "2026-11-05",
-                Due_Date: "2026-11-19",
-                Return_Date: null,
-                Status: "Borrowed"
-            },
-            {
-                Borrowing_ID: 1004,
-                User_ID: 4,
-                Book_ID: 4,
-                Borrowing_Date: "2026-11-15",
-                Due_Date: "2026-11-29",
-                Return_Date: null,
-                Status: "Borrowed"
-            },
-            {
-                Borrowing_ID: 1005,
-                User_ID: 5,
-                Book_ID: 5,
-                Borrowing_Date: "2026-11-01",
-                Due_Date: "2026-11-15",
-                Return_Date: "2026-11-14",
-                Status: "Returned"
-            }
-        ]
-    };
-
+    const BORROWERS_KEY = "openShelfAdminBorrowers";
+    const BOOKS_KEY = "openShelfAdminBooks";
 
     // =========================================
-    // 2. ELEMENTS
+    // 2. DEFAULT DATA
     // =========================================
 
-    const getElement = (id) => document.getElementById(id);
+    const initialBorrowings = [
+        {
+            Borrowing_ID: 1001,
+            User_ID: 1,
+            Book_ID: 1,
+            Borrowing_Date: "2026-11-20",
+            Due_Date: "2026-12-04",
+            Return_Date: null,
+            Status: "Borrowed"
+        },
+        {
+            Borrowing_ID: 1002,
+            User_ID: 2,
+            Book_ID: 2,
+            Borrowing_Date: "2026-11-10",
+            Due_Date: "2026-11-24",
+            Return_Date: null,
+            Status: "Borrowed"
+        },
+        {
+            Borrowing_ID: 1003,
+            User_ID: 3,
+            Book_ID: 3,
+            Borrowing_Date: "2026-11-05",
+            Due_Date: "2026-11-19",
+            Return_Date: null,
+            Status: "Borrowed"
+        },
+        {
+            Borrowing_ID: 1004,
+            User_ID: 4,
+            Book_ID: 4,
+            Borrowing_Date: "2026-11-15",
+            Due_Date: "2026-11-29",
+            Return_Date: null,
+            Status: "Borrowed"
+        },
+        {
+            Borrowing_ID: 1005,
+            User_ID: 5,
+            Book_ID: 5,
+            Borrowing_Date: "2026-11-01",
+            Due_Date: "2026-11-15",
+            Return_Date: "2026-11-14",
+            Status: "Returned"
+        }
+    ];
 
-    const sidebar = getElement("sidebar");
+    // =========================================
+    // 3. ELEMENTS
+    // =========================================
+
+    const getElement = id => document.getElementById(id);
+
+    const sidebar = document.querySelector(".sidebar");
     const menuToggle = getElement("menuToggle");
 
     const currentDate = getElement("currentDate");
@@ -116,9 +103,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const toastContainer = getElement("toastContainer");
 
-
     // =========================================
-    // 3. CHECK REQUIRED ELEMENTS
+    // 4. REQUIRED ELEMENTS
     // =========================================
 
     const requiredElements = [
@@ -139,85 +125,159 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (requiredElements.some(element => !element)) {
         console.error(
-            "Borrowing & Returning: Some HTML elements are missing. Check element IDs."
+            "Borrowing & Returning: Some HTML elements are missing."
         );
         return;
     }
 
-
     // =========================================
-    // 4. LOAD DATA
+    // 5. STORAGE HELPERS
     // =========================================
 
-    function loadData() {
-
+    function readStorage(key, fallback) {
         try {
-
-            const savedData = localStorage.getItem(STORAGE_KEY);
-
-            if (savedData) {
-
-                const parsedData = JSON.parse(savedData);
-
-                if (
-                    parsedData &&
-                    Array.isArray(parsedData.users) &&
-                    Array.isArray(parsedData.books) &&
-                    Array.isArray(parsedData.borrowings)
-                ) {
-                    return parsedData;
-                }
-            }
-
+            const saved = localStorage.getItem(key);
+            return saved ? JSON.parse(saved) : fallback;
         } catch (error) {
-
-            console.error("Loading data error:", error);
-
+            console.error(`Error reading ${key}:`, error);
+            return fallback;
         }
-
-        return JSON.parse(JSON.stringify(initialData));
     }
 
-    let data = loadData();
-
-    let selectedBorrowingId = null;
-
-
-    // =========================================
-    // 5. SAVE DATA
-    // =========================================
-
-    function saveData() {
-
+    function writeStorage(key, value) {
         try {
-
-            localStorage.setItem(
-                STORAGE_KEY,
-                JSON.stringify(data)
-            );
-
+            localStorage.setItem(key, JSON.stringify(value));
             return true;
-
         } catch (error) {
-
-            console.error("Saving data error:", error);
-
-            showToast(
-                "Unable to save changes in this browser.",
-                "error"
-            );
-
+            console.error(`Error saving ${key}:`, error);
             return false;
         }
     }
 
+    // =========================================
+    // 6. LOAD SHARED BORROWERS
+    // =========================================
+
+    function loadSharedBorrowers() {
+        const borrowers = readStorage(BORROWERS_KEY, []);
+
+        if (!Array.isArray(borrowers)) return [];
+
+        return borrowers.map((borrower, index) => ({
+            User_ID: Number(borrower.userId ?? index + 1),
+            Full_Name: borrower.name || "Unknown Borrower",
+            Email: borrower.email || ""
+        }));
+    }
 
     // =========================================
-    // 6. DATE FUNCTIONS
+    // 7. LOAD SHARED BOOKS
+    // =========================================
+
+    function loadSharedBooks() {
+        const books = readStorage(BOOKS_KEY, []);
+
+        if (!Array.isArray(books)) return [];
+
+        return books.map((book, index) => ({
+            Book_ID: Number(book.id ?? index + 1),
+            Title: book.title || "Unknown Book",
+            Available_Copies: Number(book.availableCopies ?? 0),
+            Total_Copies: Number(book.totalCopies ?? 0)
+        }));
+    }
+
+    // =========================================
+    // 8. LOAD BORROWING RECORDS
+    // =========================================
+
+    function loadBorrowingRecords() {
+        const savedData = readStorage(STORAGE_KEY, null);
+
+        if (
+            savedData &&
+            Array.isArray(savedData.borrowings)
+        ) {
+            return savedData.borrowings;
+        }
+
+        return initialBorrowings.map(record => ({ ...record }));
+    }
+
+    let data = {
+        users: loadSharedBorrowers(),
+        books: loadSharedBooks(),
+        borrowings: loadBorrowingRecords()
+    };
+
+    let selectedBorrowingId = null;
+
+    // Save initial borrowing records if they don't exist.
+    if (!localStorage.getItem(STORAGE_KEY)) {
+        saveBorrowingRecords();
+    }
+
+    // =========================================
+    // 9. SAVE BORROWING RECORDS
+    // =========================================
+
+    function saveBorrowingRecords() {
+        const saved = writeStorage(STORAGE_KEY, {
+            users: data.users,
+            books: data.books,
+            borrowings: data.borrowings
+        });
+
+        if (!saved) {
+            showToast("Unable to save borrowing records.", "error");
+        }
+
+        return saved;
+    }
+
+    // =========================================
+    // 10. SAVE BOOK COPIES TO BOOK MANAGEMENT
+    // =========================================
+
+    function saveSharedBookCopies() {
+        const sharedBooks = readStorage(BOOKS_KEY, []);
+
+        if (!Array.isArray(sharedBooks)) return false;
+
+        const updatedBooks = sharedBooks.map(book => {
+            const borrowingBook = data.books.find(item =>
+                Number(item.Book_ID) === Number(book.id)
+            );
+
+            if (!borrowingBook) return book;
+
+            return {
+                ...book,
+                availableCopies: Number(
+                    borrowingBook.Available_Copies
+                )
+            };
+        });
+
+        return writeStorage(BOOKS_KEY, updatedBooks);
+    }
+
+    // =========================================
+    // 11. REFRESH SHARED DATA
+    // =========================================
+
+    function refreshSharedData() {
+        data.users = loadSharedBorrowers();
+        data.books = loadSharedBooks();
+
+        renderRecords();
+    }
+
+    // =========================================
+    // 12. DATE FUNCTIONS
     // =========================================
 
     function getToday() {
-
         const date = new Date();
 
         const year = date.getFullYear();
@@ -227,9 +287,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return `${year}-${month}-${day}`;
     }
 
-
     function formatDate(dateString) {
-
         if (!dateString) return "—";
 
         const date = new Date(dateString + "T00:00:00");
@@ -243,9 +301,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-
     function getRecordStatus(record) {
-
         if (record.Return_Date || record.Status === "Returned") {
             return "Returned";
         }
@@ -257,73 +313,51 @@ document.addEventListener("DOMContentLoaded", function () {
         return "Borrowed";
     }
 
-
     // =========================================
-    // 7. GET USER AND BOOK
+    // 13. GET USER AND BOOK
     // =========================================
 
     function getBorrower(userId) {
-
-        return data.users.find(user => {
-            return user.User_ID === userId;
-        });
+        return data.users.find(user =>
+            Number(user.User_ID) === Number(userId)
+        );
     }
-
 
     function getBook(bookId) {
-
-        return data.books.find(book => {
-            return book.Book_ID === bookId;
-        });
+        return data.books.find(book =>
+            Number(book.Book_ID) === Number(bookId)
+        );
     }
 
-
     // =========================================
-    // 8. STATISTICS
+    // 14. STATISTICS
     // =========================================
 
     function updateStatistics() {
-
         let active = 0;
         let overdue = 0;
         let returned = 0;
 
         data.borrowings.forEach(record => {
-
             const status = getRecordStatus(record);
 
             if (status === "Borrowed") active++;
             if (status === "Overdue") overdue++;
             if (status === "Returned") returned++;
-
         });
 
-        if (totalRecords) {
-            totalRecords.textContent = data.borrowings.length;
-        }
-
-        if (activeRecords) {
-            activeRecords.textContent = active;
-        }
-
-        if (overdueRecords) {
-            overdueRecords.textContent = overdue;
-        }
-
-        if (returnedRecords) {
-            returnedRecords.textContent = returned;
-        }
+        totalRecords.textContent = data.borrowings.length;
+        activeRecords.textContent = active;
+        overdueRecords.textContent = overdue;
+        returnedRecords.textContent = returned;
     }
 
-
     // =========================================
-    // 9. CREATE TABLE CELL
+    // 15. CREATE TABLE CELL
     // =========================================
 
     function createCell(text, className = "") {
-
         const cell = document.createElement("td");
-
         cell.textContent = text;
 
         if (className) {
@@ -333,19 +367,15 @@ document.addEventListener("DOMContentLoaded", function () {
         return cell;
     }
 
-
     // =========================================
-    // 10. RENDER TABLE
+    // 16. RENDER TABLE
     // =========================================
 
     function renderRecords() {
-
         const searchValue = searchInput.value.trim().toLowerCase();
-
         const selectedStatus = statusFilter.value;
 
         const filteredRecords = data.borrowings.filter(record => {
-
             const borrower = getBorrower(record.User_ID);
             const book = getBook(record.Book_ID);
 
@@ -369,15 +399,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 selectedStatus === status;
 
             return matchesSearch && matchesStatus;
-
         });
-
 
         tableBody.innerHTML = "";
 
-
         filteredRecords.forEach(record => {
-
             const borrower = getBorrower(record.User_ID);
             const book = getBook(record.Book_ID);
 
@@ -390,73 +416,51 @@ document.addEventListener("DOMContentLoaded", function () {
                 : "Unknown Book";
 
             const status = getRecordStatus(record);
-
             const row = document.createElement("tr");
 
-
-            // Borrowing ID
             row.appendChild(
                 createCell(`#${record.Borrowing_ID}`, "borrowing-id")
             );
 
-
-            // Borrower
             row.appendChild(
                 createCell(borrowerName, "borrower-name")
             );
 
-
-            // Book
             row.appendChild(
                 createCell(bookTitle, "book-title")
             );
 
-
-            // Borrowing Date
             row.appendChild(
                 createCell(formatDate(record.Borrowing_Date))
             );
 
-
-            // Due Date
             row.appendChild(
                 createCell(formatDate(record.Due_Date))
             );
 
-
-            // Return Date
             row.appendChild(
                 createCell(formatDate(record.Return_Date))
             );
 
-
-            // Status
             const statusCell = document.createElement("td");
-
             const statusBadge = document.createElement("span");
 
             statusBadge.className = `status ${status.toLowerCase()}`;
             statusBadge.textContent = status;
 
             statusCell.appendChild(statusBadge);
-
             row.appendChild(statusCell);
 
-
-            // Action
             const actionCell = document.createElement("td");
 
             if (status === "Returned") {
-
                 const completed = document.createElement("span");
 
                 completed.className = "returned-label";
                 completed.textContent = "Completed";
 
                 actionCell.appendChild(completed);
-
             } else {
-
                 const button = document.createElement("button");
 
                 button.type = "button";
@@ -464,84 +468,53 @@ document.addEventListener("DOMContentLoaded", function () {
                 button.textContent = "Return Book";
 
                 button.addEventListener("click", function () {
-
                     openReturnModal(record.Borrowing_ID);
-
                 });
 
                 actionCell.appendChild(button);
             }
 
             row.appendChild(actionCell);
-
             tableBody.appendChild(row);
-
         });
 
-
-        if (emptyState) {
-            emptyState.hidden = filteredRecords.length !== 0;
-        }
+        emptyState.hidden = filteredRecords.length !== 0;
 
         if (recordsCount) {
-
             recordsCount.textContent =
                 `${filteredRecords.length} ${
                     filteredRecords.length === 1 ? "record" : "records"
                 }`;
-
         }
 
         updateStatistics();
     }
 
-
     // =========================================
-    // 11. SEARCH
-    // =========================================
-
-    searchInput.addEventListener("input", function () {
-
-        renderRecords();
-
-    });
-
-
-    // =========================================
-    // 12. STATUS FILTER
+    // 17. SEARCH AND FILTER
     // =========================================
 
-    statusFilter.addEventListener("change", function () {
-
-        renderRecords();
-
-    });
-
+    searchInput.addEventListener("input", renderRecords);
+    statusFilter.addEventListener("change", renderRecords);
 
     // =========================================
-    // 13. RETURN MODAL
+    // 18. RETURN MODAL
     // =========================================
 
     function openReturnModal(borrowingId) {
-
-        const record = data.borrowings.find(item => {
-            return item.Borrowing_ID === borrowingId;
-        });
+        const record = data.borrowings.find(item =>
+            Number(item.Borrowing_ID) === Number(borrowingId)
+        );
 
         if (!record) return;
 
         if (getRecordStatus(record) === "Returned") {
-
             showToast("This book has already been returned.", "error");
-
             return;
         }
 
         const book = getBook(record.Book_ID);
-
-        const bookTitle = book
-            ? book.Title
-            : "this book";
+        const bookTitle = book ? book.Title : "this book";
 
         selectedBorrowingId = borrowingId;
 
@@ -549,66 +522,49 @@ document.addEventListener("DOMContentLoaded", function () {
             `Are you sure you want to return "${bookTitle}"?`;
 
         returnModal.classList.add("show");
-
         returnModal.setAttribute("aria-hidden", "false");
     }
 
-
     function closeReturnModal() {
-
         returnModal.classList.remove("show");
-
         returnModal.setAttribute("aria-hidden", "true");
 
         selectedBorrowingId = null;
     }
 
-
-    cancelReturn.addEventListener("click", function () {
-
-        closeReturnModal();
-
-    });
-
+    cancelReturn.addEventListener("click", closeReturnModal);
 
     // =========================================
-    // 14. CONFIRM RETURN
+    // 19. CONFIRM RETURN
     // =========================================
 
     confirmReturn.addEventListener("click", function () {
-
         if (selectedBorrowingId === null) return;
 
-        const record = data.borrowings.find(item => {
-            return item.Borrowing_ID === selectedBorrowingId;
-        });
+        const record = data.borrowings.find(item =>
+            Number(item.Borrowing_ID) === Number(selectedBorrowingId)
+        );
 
         if (!record) {
-
             showToast("Borrowing record not found.", "error");
-
             closeReturnModal();
-
             return;
         }
 
         if (getRecordStatus(record) === "Returned") {
-
             showToast("This book has already been returned.", "error");
-
             closeReturnModal();
-
             return;
         }
 
         const book = getBook(record.Book_ID);
 
         if (!book) {
-
-            showToast("Book information not found.", "error");
-
+            showToast(
+                "Book information not found. Check the Book ID.",
+                "error"
+            );
             closeReturnModal();
-
             return;
         }
 
@@ -617,64 +573,67 @@ document.addEventListener("DOMContentLoaded", function () {
         const previousCopies = book.Available_Copies;
 
         record.Return_Date = getToday();
-
         record.Status = "Returned";
 
         book.Available_Copies =
             Number(book.Available_Copies) + 1;
 
-        if (!saveData()) {
-
+        // Save borrowing records first.
+        if (!saveBorrowingRecords()) {
             record.Return_Date = previousReturnDate;
             record.Status = previousStatus;
             book.Available_Copies = previousCopies;
 
             closeReturnModal();
+            return;
+        }
+
+        // Update Books Management available copies.
+        if (!saveSharedBookCopies()) {
+            // Roll back the borrowing change if shared book save fails.
+            record.Return_Date = previousReturnDate;
+            record.Status = previousStatus;
+            book.Available_Copies = previousCopies;
+
+            saveBorrowingRecords();
+
+            closeReturnModal();
+
+            showToast(
+                "Could not update the book's available copies.",
+                "error"
+            );
 
             return;
         }
 
         closeReturnModal();
-
         renderRecords();
 
         showToast("Book returned successfully!", "success");
-
     });
 
-
     // =========================================
-    // 15. SIDEBAR MOBILE MENU
+    // 20. MOBILE SIDEBAR
     // =========================================
 
     menuToggle.addEventListener("click", function (event) {
-
         event.stopPropagation();
-
         sidebar.classList.toggle("open");
-
     });
-
 
     document.querySelectorAll(".sidebar .nav-link").forEach(link => {
-
         link.addEventListener("click", function () {
-
             sidebar.classList.remove("open");
-
         });
-
     });
 
-
     // =========================================
-    // 16. NOTIFICATION DROPDOWN
+    // 21. NOTIFICATION DROPDOWN
     // =========================================
 
     if (notificationBtn && notificationDropdown) {
-
         notificationBtn.addEventListener("click", function (event) {
-
             event.stopPropagation();
 
             const isOpen =
@@ -692,24 +651,18 @@ document.addEventListener("DOMContentLoaded", function () {
             if (isOpen && notificationDot) {
                 notificationDot.style.display = "none";
             }
-
         });
-
     }
 
-
     // =========================================
-    // 17. PROFILE DROPDOWN
+    // 22. PROFILE DROPDOWN
     // =========================================
 
     if (profileBtn && profileDropdown) {
-
         profileBtn.addEventListener("click", function (event) {
-
             event.stopPropagation();
 
-            const isOpen =
-                profileDropdown.classList.toggle("show");
+            const isOpen = profileDropdown.classList.toggle("show");
 
             notificationDropdown?.classList.remove("show");
 
@@ -719,179 +672,123 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             notificationBtn?.setAttribute("aria-expanded", "false");
-
         });
-
     }
 
-
     // =========================================
-    // 18. CLOSE DROPDOWNS OUTSIDE
+    // 23. CLOSE DROPDOWNS
     // =========================================
 
     document.addEventListener("click", function (event) {
-
-        if (!event.target.closest(".dropdown-wrapper")) {
-
+        if (
+            !event.target.closest("#notificationBtn") &&
+            !event.target.closest("#notificationDropdown")
+        ) {
             notificationDropdown?.classList.remove("show");
-
-            profileDropdown?.classList.remove("show");
-
             notificationBtn?.setAttribute("aria-expanded", "false");
-
-            profileBtn?.setAttribute("aria-expanded", "false");
-
         }
 
+        if (
+            !event.target.closest("#profileBtn") &&
+            !event.target.closest("#profileDropdown")
+        ) {
+            profileDropdown?.classList.remove("show");
+            profileBtn?.setAttribute("aria-expanded", "false");
+        }
     });
 
-
     // =========================================
-    // 19. LOGOUT MODAL
+    // 24. LOGOUT MODAL
     // =========================================
 
     function openLogoutModal() {
-
         profileDropdown?.classList.remove("show");
-
         notificationDropdown?.classList.remove("show");
 
         logoutModal.classList.add("show");
-
         logoutModal.setAttribute("aria-hidden", "false");
-
     }
-
 
     function closeLogoutModal() {
-
         logoutModal.classList.remove("show");
-
         logoutModal.setAttribute("aria-hidden", "true");
-
     }
 
-
-    // Sidebar Logout
     logoutBtn.addEventListener("click", function (event) {
-
         event.preventDefault();
-
         openLogoutModal();
-
     });
 
-
-    // Profile Logout
     profileLogout.addEventListener("click", function (event) {
-
         event.preventDefault();
-
         openLogoutModal();
-
     });
 
+    cancelLogout.addEventListener("click", closeLogoutModal);
 
-    // Cancel Logout
-    cancelLogout.addEventListener("click", function () {
-
-        closeLogoutModal();
-
-    });
-
-
-    // Confirm Logout
     confirmLogout.addEventListener("click", function () {
-
         window.location.href = "../shared/login.html";
-
     });
-
 
     // =========================================
-    // 20. CLICK OUTSIDE MODALS
+    // 25. CLICK OUTSIDE MODALS
     // =========================================
 
     returnModal.addEventListener("click", function (event) {
-
         if (event.target === returnModal) {
-
             closeReturnModal();
-
         }
-
     });
-
 
     logoutModal.addEventListener("click", function (event) {
-
         if (event.target === logoutModal) {
-
             closeLogoutModal();
-
         }
-
     });
 
-
     // =========================================
-    // 21. ESCAPE KEY
+    // 26. ESCAPE KEY
     // =========================================
 
     document.addEventListener("keydown", function (event) {
-
         if (event.key === "Escape") {
-
             closeReturnModal();
-
             closeLogoutModal();
 
             notificationDropdown?.classList.remove("show");
-
             profileDropdown?.classList.remove("show");
 
             notificationBtn?.setAttribute("aria-expanded", "false");
-
             profileBtn?.setAttribute("aria-expanded", "false");
 
             sidebar.classList.remove("open");
-
         }
-
     });
 
-
     // =========================================
-    // 22. TOAST MESSAGES
+    // 27. TOAST MESSAGES
     // =========================================
 
     function showToast(message, type = "success") {
-
         if (!toastContainer) return;
 
         const toast = document.createElement("div");
 
         toast.className = `toast ${type}`;
-
         toast.textContent = message;
 
         toastContainer.appendChild(toast);
 
         setTimeout(function () {
-
             toast.remove();
-
         }, 3500);
-
     }
 
-
     // =========================================
-    // 23. CURRENT DATE
+    // 28. CURRENT DATE
     // =========================================
 
     if (currentDate) {
-
         currentDate.textContent = new Date().toLocaleDateString(
             "en-GB",
             {
@@ -901,16 +798,37 @@ document.addEventListener("DOMContentLoaded", function () {
                 year: "numeric"
             }
         );
-
     }
 
+    // =========================================
+    // 29. LISTEN FOR SHARED DATA CHANGES
+    // =========================================
+
+    window.addEventListener("storage", function (event) {
+        if (
+            event.key === BORROWERS_KEY ||
+            event.key === BOOKS_KEY
+        ) {
+            refreshSharedData();
+        }
+    });
+
+    window.addEventListener("focus", refreshSharedData);
+
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+            refreshSharedData();
+        }
+    });
 
     // =========================================
-    // 24. INITIAL RENDER
+    // 30. INITIAL RENDER
     // =========================================
 
     renderRecords();
 
-    console.log("Borrowing & Returning JavaScript loaded successfully.");
+    console.log(
+        "Borrowing & Returning loaded with shared books and borrowers."
+    );
 
 });
