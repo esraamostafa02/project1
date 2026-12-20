@@ -11,5 +11,6 @@ urlpatterns = [
     ),
 
     path('<int:pk>/return/', views.return_book, name='return-book'),
+    path('<int:pk>/approve/', views.approve_borrowing_request, name='approve-borrowing'),
     path('<int:pk>/cancel/', views.cancel_borrowing_request, name='cancel-borrowing'),
 ]

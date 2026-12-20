@@ -1,5 +1,7 @@
 
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import AllowAny
+from accounts.roles import is_admin
 from rest_framework.response import Response
 from rest_framework import status
 
@@ -8,7 +10,10 @@ from .serializers import BookSerializer
 
 
 @api_view(['GET', 'POST'])
+@permission_classes([AllowAny])
 def book_list(request):
+    if request.method == 'POST' and not is_admin(request.user):
+        return Response({"error": "Admin access only."}, status=status.HTTP_403_FORBIDDEN)
 
     if request.method == 'GET':
         books = Book.objects.all()
@@ -26,7 +31,10 @@ def book_list(request):
 
 
 @api_view(['GET', 'PUT', 'DELETE'])
+@permission_classes([AllowAny])
 def book_detail(request, pk):
+    if request.method != 'GET' and not is_admin(request.user):
+        return Response({"error": "Admin access only."}, status=status.HTTP_403_FORBIDDEN)
 
     try:
         book = Book.objects.get(pk=pk)

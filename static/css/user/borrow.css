@@ -1,0 +1,278 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ECE4D9;
+    color: #1F313B;
+    min-height: 100vh;
+}
+
+.borrow-header {
+    background: #1F313B;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #ECE4D9;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.back-link {
+    color: #D2C0B2;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: white;
+}
+
+.borrow-container {
+    max-width: 900px;
+    margin: 55px auto;
+    padding: 0 20px;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.small-heading {
+    color: #88807E;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.page-heading h1 {
+    font-size: 36px;
+    margin: 12px 0;
+    color: #1F313B;
+}
+
+.page-heading p {
+    color: #88807E;
+    font-size: 15px;
+}
+
+.borrow-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 35px;
+    box-shadow: 0 8px 30px rgba(31, 49, 59, 0.08);
+}
+
+.book-preview {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.book-preview img {
+    width: 145px;
+    height: 205px;
+    object-fit: cover;
+    border-radius: 7px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.book-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.section-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #88807E;
+    font-weight: bold;
+}
+
+.book-info h2 {
+    font-size: 26px;
+    color: #1F313B;
+}
+
+.book-info p {
+    color: #88807E;
+    font-size: 15px;
+}
+
+.category-tag {
+    background: #ECE4D9;
+    color: #423837;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.status {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status.available {
+    color: #36845D;
+}
+
+.status.unavailable {
+    color: #B64C4C;
+}
+
+.borrow-divider {
+    height: 1px;
+    background: #ECE4D9;
+    margin: 30px 0;
+}
+
+.borrow-details h3 {
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+.date-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.date-row div,
+.duration-box {
+    background: #F7F3EF;
+    padding: 17px;
+    border-radius: 8px;
+}
+
+.date-row span,
+.duration-box span {
+    display: block;
+    color: #88807E;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.date-row strong,
+.duration-box strong {
+    font-size: 15px;
+    color: #1F313B;
+}
+
+.duration-box {
+    margin-top: 15px;
+}
+
+.borrow-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.secondary-btn,
+.confirm-btn {
+    padding: 14px 23px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.secondary-btn {
+    border: 1px solid #1F313B;
+    color: #1F313B;
+    background: transparent;
+}
+
+.secondary-btn:hover {
+    background: #ECE4D9;
+}
+
+.confirm-btn {
+    border: none;
+    background: #1F313B;
+    color: white;
+}
+
+.confirm-btn:hover {
+    background: #2B3D47;
+}
+
+.confirm-btn:disabled {
+    background: #88807E;
+    cursor: not-allowed;
+}
+
+.borrow-message {
+    display: none;
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 7px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.borrow-message.success {
+    display: block;
+    background: #E5F2E9;
+    color: #287044;
+}
+
+.borrow-message.error {
+    display: block;
+    background: #F9E6E4;
+    color: #A13E37;
+}
+
+@media (max-width: 600px) {
+    .borrow-container {
+        margin: 35px auto;
+    }
+
+    .borrow-card {
+        padding: 22px;
+    }
+
+    .book-preview {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .book-info {
+        align-items: center;
+    }
+
+    .date-row {
+        grid-template-columns: 1fr;
+    }
+
+    .borrow-actions {
+        flex-direction: column;
+    }
+
+    .secondary-btn,
+    .confirm-btn {
+        width: 100%;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+}

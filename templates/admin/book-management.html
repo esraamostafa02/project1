@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Shelf | Books Management</title>
+    <link rel="stylesheet" href="/static/css/admin/book-management.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">OS</div>
+                <div>
+                    <h2>Open Shelf</h2>
+                    <span>Library Management</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="section-label">MAIN MENU</p>
+
+                <a href="dashboard.html" class="nav-link">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="8" height="8" rx="1" />
+                            <rect x="13" y="3" width="8" height="5" rx="1" />
+                            <rect x="13" y="10" width="8" height="11" rx="1" />
+                            <rect x="3" y="13" width="8" height="8" rx="1" />
+                        </svg>
+                    </span>
+                    Dashboard
+                </a>
+
+                <a href="book-management.html" class="nav-link active">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z" />
+                            <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" />
+                            <path d="M8 7h8M8 10h8" />
+                        </svg>
+                    </span>
+                    Books Management
+                </a>
+
+                <a href="borrowers-management.html" class="nav-link">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="8" r="4" />
+                            <path d="M2.5 21a6.5 6.5 0 0 1 13 0" />
+                            <path d="M16 4.5a4 4 0 0 1 0 7.5" />
+                            <path d="M18 15a6 6 0 0 1 3.5 6" />
+                        </svg>
+                    </span>
+                    Borrowers Management
+                </a>
+
+                <a href="borrowing&amp;returning.html" class="nav-link">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 7h14l-4-4" />
+                            <path d="M21 7l-4 4" />
+                            <path d="M17 17H3l4 4" />
+                            <path d="M3 17l4-4" />
+                        </svg>
+                    </span>
+                    Borrowing &amp; Returning
+                </a>
+
+                <a href="reservation-management.html" class="nav-link">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 3h14a2 2 0 0 1 2 2v16H3V5a2 2 0 0 1 2-2z" />
+                            <path d="M8 7h8M8 11h8M8 15h5" />
+                        </svg>
+                    </span>
+                    Reservations
+                </a>
+
+                <a href="overdue-books.html" class="nav-link">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                            <path d="M9 2h6" />
+                        </svg>
+                    </span>
+                    Overdue Books
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <button class="admin-mini admin-menu-trigger" type="button" aria-expanded="false">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <span>Administrator</span>
+                    </div>
+                </button>
+
+                <div class="account-menu sidebar-account-menu">
+                    <div class="account-menu-heading">
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                    <button type="button" class="account-logout logout-trigger">
+                        <span>↪</span> Logout
+                    </button>
+                </div>
+
+                <button class="logout-btn logout-trigger" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M10 17l5-5-5-5" />
+                        <path d="M15 12H3" />
+                        <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7" />
+                    </svg>
+                    <span>Log out</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1>Books Management</h1>
+                        <p>Manage and organize your library collection.</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="date-display" id="currentDate"></div>
+
+                    <!-- NOTIFICATIONS -->
+                    <div class="notification-wrapper">
+
+                        <button class="icon-button notification-button" id="notificationButton" type="button"
+                            aria-label="Notifications" aria-expanded="false">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                                <path d="M10 21h4" />
+                            </svg>
+
+                            <span class="notification-dot"></span>
+                        </button>
+
+                        <div class="notification-menu" id="notificationMenu">
+                            <div class="dropdown-heading">Notifications</div>
+
+                            <div class="notification-empty">
+                                <span class="notification-empty-icon">✓</span>
+                                <p>No new notifications</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- TOP ADMIN MENU -->
+                    <div class="top-admin-wrapper">
+
+                        <button class="profile admin-menu-trigger" type="button" aria-expanded="false">
+
+                            <div class="avatar">A</div>
+                            <span>Admin</span>
+                            <span class="dropdown-arrow">⌄</span>
+                        </button>
+
+                        <div class="account-menu top-account-menu">
+
+                            <div class="account-menu-heading">
+                                <strong>Admin</strong>
+                                <small>Administrator</small>
+                            </div>
+
+                            <button type="button" class="account-logout logout-trigger">
+                                <span>↪</span> Logout
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <section class="page-content">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">OPEN SHELF LIBRARY</p>
+                        <h2>Books Collection</h2>
+                        <p>View, add, edit and manage all library books.</p>
+                    </div>
+
+                    <button class="primary-btn" id="addBookBtn" type="button">
+                        <span>＋</span> Add New Book
+                    </button>
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Books</span>
+                            <div class="stat-icon">▤</div>
+                        </div>
+                        <h2 id="totalBooks">0</h2>
+                        <p>Different book titles</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Copies</span>
+                            <div class="stat-icon">▥</div>
+                        </div>
+                        <h2 id="totalCopiesStat">0</h2>
+                        <p>All copies in the library</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Available Copies</span>
+                            <div class="stat-icon available-icon">✓</div>
+                        </div>
+                        <h2 id="availableCopies">0</h2>
+                        <p>Copies ready to borrow</p>
+                    </div>
+
+                </div>
+
+                <!-- BOOKS TABLE -->
+                <div class="content-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>All Books</h2>
+                            <p>Manage your library books collection.</p>
+                        </div>
+
+                        <span class="books-count" id="booksCount">0 books</span>
+                    </div>
+
+                    <!-- SEARCH AND FILTERS -->
+                    <div class="table-toolbar">
+
+                        <div class="search-box">
+                            <span>⌕</span>
+
+                            <input type="search" id="bookSearch" placeholder="Search by title, author or ID...">
+                        </div>
+
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                        </select>
+
+                        <select id="availabilityFilter">
+                            <option value="all">All Status</option>
+                            <option value="available">Available</option>
+                            <option value="unavailable">Unavailable</option>
+                        </select>
+
+                    </div>
+
+                    <!-- BOOKS TABLE -->
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Book ID</th>
+                                    <th>Book Details</th>
+                                    <th>Category</th>
+                                    <th>Total Copies</th>
+                                    <th>Available Copies</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="booksTableBody"></tbody>
+                        </table>
+
+                    </div>
+
+                    <div class="empty-state" id="emptyState" hidden>
+                        <div class="empty-icon">📚</div>
+                        <h3>No books found</h3>
+                        <p>Try changing your search or add a new book.</p>
+                    </div>
+
+                </div>
+
+                <footer class="dashboard-footer">
+                    <p>© 2026 Open Shelf Library. All rights reserved.</p>
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- ADD / EDIT BOOK MODAL -->
+    <div class="modal-overlay" id="bookModal">
+
+        <div class="modal">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalTitle">Add New Book</h2>
+                    <p>Enter the book information below.</p>
+                </div>
+
+                <button class="close-btn" id="closeModalBtn" type="button" aria-label="Close">
+                    ×
+                </button>
+            </div>
+
+            <form id="bookForm">
+
+                <input type="hidden" id="bookId">
+
+                <div class="form-group">
+                    <label for="title">Book Title *</label>
+                    <input type="text" id="title" placeholder="Enter book title" required maxlength="100">
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="author">Author *</label>
+                        <input type="text" id="author" placeholder="Enter author name" required maxlength="80">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <input type="text" id="category" placeholder="e.g. Fiction" required maxlength="50"
+                            list="categorySuggestions">
+
+                        <datalist id="categorySuggestions">
+                            <option value="Fiction">
+                            <option value="Classic">
+                            <option value="Technology">
+                            <option value="Self Development">
+                            <option value="Science">
+                            <option value="History">
+                            <option value="Productivity">
+                        </datalist>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="3" placeholder="Write a short description..."
+                        maxlength="500"></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="totalCopies">Total Copies *</label>
+                        <input type="number" id="totalCopies" min="1" step="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="availableCopiesInput">Available Copies *</label>
+                        <input type="number" id="availableCopiesInput" min="0" step="1" required>
+                    </div>
+
+                </div>
+
+                <p class="form-hint">
+                    Available copies cannot exceed total copies.
+                </p>
+
+                <div class="form-actions">
+
+                    <button type="button" class="cancel-btn" id="cancelBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn" id="saveBookBtn">
+                        Save Book
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- LOGOUT CONFIRMATION MODAL -->
+    <div class="modal-overlay" id="logoutModal" aria-hidden="true">
+
+        <div class="modal logout-modal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+
+            <div class="logout-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 17l5-5-5-5" />
+                    <path d="M15 12H3" />
+                    <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7" />
+                </svg>
+            </div>
+
+            <h2 id="logoutTitle">Are you sure?</h2>
+            <p>Are you sure you want to log out?</p>
+
+            <div class="modal-footer logout-actions">
+
+                <button type="button" class="secondary-button" id="cancelLogout">
+                    Cancel
+                </button>
+
+                <button type="button" class="danger-button" id="confirmLogout">
+                    Yes, Log out
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TOAST MESSAGE -->
+    <div class="toast" id="toast"></div>
+
+
+
+<script src="/static/js/shared/api.js"></script>
+<script src="/static/js/admin/library.js?v=3"></script>
+</body>
+
+</html>
