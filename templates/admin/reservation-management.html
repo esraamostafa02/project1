@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Shelf | Reservation Management</title>
+    <link rel="stylesheet" href="../../static/css/admin/reservation-management.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">OS</div>
+            <div>
+                <h2>Open Shelf</h2>
+                <span>Library Management</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="book-management.html" class="nav-link">
+                <span>▤</span> Books Management
+            </a>
+
+            <a href="borrowers-management.html" class="nav-link">
+                <span>♙</span> Borrowers Management
+            </a>
+
+            <a href="borrowing&returning.html" class="nav-link">
+                <span>⇄</span> Borrowing &amp; Returning
+            </a>
+
+            <a href="reservation-management.html" class="nav-link active">
+                <span>▣</span> Reservations
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <button class="admin-mini admin-menu-trigger"
+                    type="button"
+                    aria-expanded="false">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+            </button>
+
+            <div class="account-menu sidebar-account-menu">
+                <div class="account-menu-heading">
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+
+                <button type="button" class="account-logout logout-trigger">
+                    <span>↪</span> Logout
+                </button>
+            </div>
+
+            <button class="logout-btn logout-trigger" type="button">
+                ↪ <span>Log out</span>
+            </button>
+
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        type="button"
+                        aria-label="Open menu">
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Reservation Management</h1>
+                    <p>View and manage library reservation requests.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display" id="currentDate"></div>
+
+                <!-- NOTIFICATIONS -->
+                <div class="notification-wrapper">
+
+                    <button class="icon-button notification-button"
+                            id="notificationButton"
+                            type="button"
+                            aria-label="Notifications"
+                            aria-expanded="false">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                            <path d="M10 21h4"/>
+                        </svg>
+
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="notification-menu" id="notificationMenu">
+                        <div class="dropdown-heading">Notifications</div>
+
+                        <div class="notification-empty">
+                            <span class="notification-empty-icon">✓</span>
+                            <p>No new notifications</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ADMIN MENU -->
+                <div class="top-admin-wrapper">
+
+                    <button class="profile admin-menu-trigger"
+                            type="button"
+                            aria-expanded="false">
+
+                        <div class="avatar">A</div>
+                        <span>Admin</span>
+                        <span class="dropdown-arrow">⌄</span>
+                    </button>
+
+                    <div class="account-menu top-account-menu">
+
+                        <div class="account-menu-heading">
+                            <strong>Admin</strong>
+                            <small>Administrator</small>
+                        </div>
+
+                        <button type="button" class="account-logout logout-trigger">
+                            <span>↪</span> Logout
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">OPEN SHELF LIBRARY</p>
+                    <h2>Reservations</h2>
+                    <p>Review reservation requests and manage their statuses.</p>
+                </div>
+            </div>
+
+            <!-- RESERVATIONS TABLE -->
+            <div class="content-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>All Reservations</h2>
+                        <p>View, search and manage user reservation requests.</p>
+                    </div>
+
+                    <span class="reservations-count" id="reservationsCount">
+                        0 reservations
+                    </span>
+                </div>
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="table-toolbar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="reservationSearch"
+                            placeholder="Search by ID, borrower or book..."
+                            aria-label="Search reservations">
+                    </div>
+
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="all">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+
+                    <input
+                        type="date"
+                        id="dateFilter"
+                        aria-label="Filter by reservation date">
+
+                    <button class="clear-filters-btn"
+                            id="clearFiltersBtn"
+                            type="button">
+                        Clear Filters
+                    </button>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Reservation ID</th>
+                                <th>Borrower</th>
+                                <th>Book Title</th>
+                                <th>Reservation Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reservationsTableBody">
+                            <!-- Reservation rows are rendered by JavaScript -->
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <!-- EMPTY STATE -->
+                <div class="empty-state" id="emptyState" hidden>
+                    <div class="empty-icon">▣</div>
+                    <h3>No reservations found</h3>
+                    <p>Try changing your search or filter options.</p>
+                </div>
+
+                <!-- LOADING STATE -->
+                <div class="loading-state" id="loadingState" hidden>
+                    <div class="loader"></div>
+                    <p>Loading reservations...</p>
+                </div>
+
+                <!-- ERROR STATE -->
+                <div class="error-state" id="errorState" hidden>
+                    <p>Something went wrong while loading reservations.</p>
+                    <button type="button" id="retryBtn">Try Again</button>
+                </div>
+
+            </div>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Open Shelf Library. All rights reserved.</p>
+            </footer>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- RESERVATION DETAILS MODAL -->
+<div class="modal-overlay" id="detailsModal" aria-hidden="true">
+
+    <div class="modal details-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="detailsModalTitle">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="detailsModalTitle">Reservation Details</h2>
+                <p>View the complete reservation information.</p>
+            </div>
+
+            <button class="close-btn"
+                    id="closeDetailsBtn"
+                    type="button"
+                    aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <div class="details-content" id="reservationDetails">
+            <!-- Details are rendered by JavaScript -->
+        </div>
+
+        <div class="form-actions">
+            <button type="button"
+                    class="cancel-btn"
+                    id="closeDetailsFooterBtn">
+                Close
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ACTION CONFIRMATION MODAL -->
+<div class="modal-overlay" id="actionModal" aria-hidden="true">
+
+    <div class="modal confirmation-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="actionModalTitle">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="actionModalTitle">Confirm Action</h2>
+                <p id="actionModalMessage">
+                    Are you sure you want to continue?
+                </p>
+            </div>
+
+            <button class="close-btn"
+                    id="closeActionBtn"
+                    type="button"
+                    aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <div class="form-actions">
+            <button type="button"
+                    class="cancel-btn"
+                    id="cancelActionBtn">
+                Cancel
+            </button>
+
+            <button type="button"
+                    class="primary-btn"
+                    id="confirmActionBtn">
+                Confirm
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- LOGOUT CONFIRMATION MODAL -->
+<div class="modal-overlay"
+     id="logoutModal"
+     aria-hidden="true">
+
+    <div class="modal logout-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="logoutTitle">
+
+        <div class="logout-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 17l5-5-5-5"/>
+                <path d="M15 12H3"/>
+                <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/>
+            </svg>
+        </div>
+
+        <h2 id="logoutTitle">Are you sure?</h2>
+        <p>Are you sure you want to log out?</p>
+
+        <div class="modal-footer logout-actions">
+
+            <button type="button"
+                    class="secondary-button"
+                    id="cancelLogout">
+                Cancel
+            </button>
+
+            <button type="button"
+                    class="danger-button"
+                    id="confirmLogout">
+                Yes, Log out
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<!-- TOAST MESSAGE -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../static/js/admin/reservation.js"></script>
+
+</body>
+</html>
