@@ -4,6 +4,11 @@ from django.conf import settings
 
 
 class Reservation(models.Model):
+
+    class Status(models.TextChoices):
+        PENDING = "Pending", "Pending"
+        APPROVED = "Approved", "Approved"
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE
@@ -18,7 +23,8 @@ class Reservation(models.Model):
 
     status = models.CharField(
         max_length=20,
-        default="Pending"
+        choices=Status.choices,
+        default=Status.PENDING
     )
 
     def __str__(self):

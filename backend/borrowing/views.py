@@ -1,13 +1,19 @@
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from rest_framework import status
 
 from django.core.exceptions import ValidationError
 from django.contrib.auth import get_user_model
+from django.utils import timezone
+from django.db.models import Q
 
+from accounts.permissions import IsAdminRole
 from books.models import Book
 from .models import Borrowing
-from .serializers import BorrowingSerializer
+from .serializers import (
+    BorrowingSerializer,
+    OverdueBorrowingSerializer
+)
 from .services import (
     create_borrowing,
     return_borrowing,
@@ -114,3 +120,40 @@ def cancel_borrowing_request(request, pk):
             {"error": str(error)},
             status=status.HTTP_400_BAD_REQUEST
         )
+
+
+@api_view(['GET'])
+@permission_classes([IsAdminRole])
+def overdue_borrowing_list(request):
+
+    today = timezone.localdate()
+
+    borrowings = Borrowing.objects.select_related(
+        'user', 'book'
+    ).filter(
+        status="Borrowed",
+        due_date__lt=today,
+        return_date__isnull=True
+    )
+
+    query = request.query_params.get('q', '').strip()
+
+    if query:
+        search_filter = (
+            Q(user__first_name__icontains=query) |
+            Q(user__last_name__icontains=query) |
+            Q(user__email__icontains=query) |
+            Q(book__title__icontains=query)
+        )
+
+        if query.isdigit():
+            search_filter |= Q(id=int(query))
+
+        borrowings = borrowings.filter(search_filter)
+
+    serializer = OverdueBorrowingSerializer(
+        borrowings.order_by('due_date'),
+        many=True
+    )
+
+    return Response(serializer.data)
