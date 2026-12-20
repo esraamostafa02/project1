@@ -8,10 +8,14 @@ const noResults = document.getElementById("noResults");
 
 let allBooks = [];
 
+
+
 async function loadBooks() {
+
     booksGrid.innerHTML = "<p>Loading books...</p>";
 
     try {
+
         const response = await fetch(API_URL);
 
         if (!response.ok) {
@@ -20,16 +24,20 @@ async function loadBooks() {
 
         allBooks = await response.json();
 
-        populateCategories();
-        displayBooks(allBooks);
+        console.log("Loaded books from Backend");
 
     } catch (error) {
-        console.error("Error loading books:", error);
-        booksGrid.innerHTML =
-            "<p>Unable to load books. Please try again later.</p>";
-        bookCount.textContent = "0 Books";
+
+        console.warn("Backend is unavailable. Using demo books.");
+
+        allBooks = demoBooks;
+
     }
+
+    populateCategories();
+    displayBooks(allBooks);
 }
+
 
 function populateCategories() {
     const categories = [...new Set(

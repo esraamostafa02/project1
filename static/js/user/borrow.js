@@ -83,59 +83,46 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Send borrowing request to Django
-    confirmButton.addEventListener("click", async function () {
+    
+    // Save borrowing request locally
+    confirmButton.addEventListener("click", function () {
 
         confirmButton.disabled = true;
         confirmButton.textContent = "Processing...";
 
         message.textContent = "";
 
-        const borrowingData = {
-            user: USER_ID,
-            book: Number(bookId),
-            borrowing_date: toISODate(today),
-            due_date: toISODate(due)
+        const borrowingRequest = {
+            requestId: Date.now(),
+            bookId: selectedBook.id,
+            title: selectedBook.title,
+            author: selectedBook.author,
+            category: selectedBook.category,
+            image: "../../static/assests/images/library.jpeg",
+            borrowingDate: toISODate(today),
+            dueDate: toISODate(due),
+            status: "Pending"
         };
 
-        try {
-            const response = await fetch(API_URL, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(borrowingData)
-            });
+        const borrowingRequests = JSON.parse(
+            localStorage.getItem("borrowingRequests") || "[]"
+        );
 
-            const result = await response.json();
+        borrowingRequests.push(borrowingRequest);
 
-            if (!response.ok) {
-                const errorMessage =
-                    typeof result === "object"
-                        ? Object.values(result).flat().join(" ")
-                        : "Borrowing request failed.";
+        localStorage.setItem(
+            "borrowingRequests",
+            JSON.stringify(borrowingRequests)
+        );
 
-                throw new Error(errorMessage);
-            }
+        message.textContent =
+            "Your borrowing request has been submitted successfully!";
 
-            message.textContent =
-                "Your book has been borrowed successfully!";
+        message.className = "borrow-message success";
 
-            message.className = "borrow-message success";
+        confirmButton.textContent = "Request Submitted";
 
-            confirmButton.textContent = "Borrowed Successfully";
-
-            sessionStorage.removeItem("selectedBorrowBook");
-
-        } catch (error) {
-
-            console.error("Borrowing error:", error);
-
-            message.textContent = error.message;
-            message.className = "borrow-message error";
-
-            confirmButton.disabled = false;
-            confirmButton.textContent = "Confirm Borrowing";
-        }
+        sessionStorage.removeItem("selectedBorrowBook");
     });
 
 });

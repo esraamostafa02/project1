@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Borrowed Books | OpenShelf</title>
+
+    <link rel="stylesheet" href="../../static/css/user/myborrowedbooks.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <a href="home.html" class="logo">OpenShelf</a>
+
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="home.html#about">About</a>
+            <a href="bookcatalog.html">Books</a>
+            <a href="myborrowedbooks.html" class="active">My Borrowed Books</a>
+        </nav>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="borrowed-hero">
+        <p class="small-heading">YOUR READING SPACE</p>
+        <h1>My Borrowed Books</h1>
+        <p>
+            Keep track of your borrowing requests
+            and manage your borrowed books.
+        </p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="borrowed-container">
+
+        <div class="borrowed-heading">
+            <div>
+                <h2>My Borrowing Requests</h2>
+                <p>View and manage your book requests.</p>
+            </div>
+
+            <span id="requestCount">0 Requests</span>
+        </div>
+
+        <!-- Borrowed Books Grid -->
+        <section class="borrowed-grid" id="borrowedGrid">
+        </section>
+
+        <!-- Empty State -->
+        <p id="noRequests" style="display: none;">
+            You have no borrowing requests yet.
+        </p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 OpenShelf. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../../static/js/user/myborrowedbooks.js"></script>
+
+</body>
+</html>

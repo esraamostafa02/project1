@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const API_URL = "http://10.80.77.156:8000/api/books/";
@@ -20,6 +21,8 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
+        let books = [];
+
         try {
             const response = await fetch(API_URL);
 
@@ -27,38 +30,43 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error("Failed to fetch books");
             }
 
-            const books = await response.json();
+            const data = await response.json();
 
-            const selectedBook = books.find(
-                book => String(book.id) === String(bookId)
-            );
+            books = Array.isArray(data) ? data : data.results;
 
-            if (!selectedBook) {
-                showBookNotFound();
-                return;
-            }
-
-            displayBook(selectedBook);
+            console.log("Loaded books from Backend");
 
         } catch (error) {
-            console.error("Error loading book:", error);
-            bookTitle.textContent = "Unable to load book";
-            bookDescription.textContent =
-                "Please check your connection and try again.";
+
+            console.warn("Backend is unavailable. Using demo books.");
+
+            books = demoBooks;
         }
+
+        const selectedBook = books.find(
+            book => String(book.id) === String(bookId)
+        );
+
+        if (!selectedBook) {
+            showBookNotFound();
+            return;
+        }
+
+        displayBook(selectedBook);
     }
 
     function displayBook(book) {
 
         bookImage.src = "../../static/assests/images/library.jpeg";
         bookImage.alt = book.title;
+        bookImage.style.display = "block";
 
         bookTitle.textContent = book.title;
         bookAuthor.textContent = "By " + book.author;
         bookCategory.textContent = book.category;
-        bookDescription.textContent = book.description;
+        bookDescription.textContent = book.description || "";
 
-        const available = book.available_copies > 0;
+        const available = Number(book.available_copies) > 0;
 
         bookAvailability.textContent = available
             ? `${book.available_copies} copies available`
@@ -67,6 +75,8 @@ document.addEventListener("DOMContentLoaded", function () {
         bookAvailability.className = available
             ? "available"
             : "unavailable";
+
+        bookAvailability.style.display = "inline";
 
         borrowButton.style.display = available
             ? "inline-block"
