@@ -1,0 +1,403 @@
+[1mdiff --git a/templates/admin/reservation-management.html b/templates/admin/reservation-management.html[m
+[1mindex e69de29..2f0bc37 100644[m
+[1m--- a/templates/admin/reservation-management.html[m
+[1m+++ b/templates/admin/reservation-management.html[m
+[36m@@ -0,0 +1,398 @@[m
+[32m+[m
+[32m+[m[32m<!DOCTYPE html>[m
+[32m+[m[32m<html lang="en">[m
+[32m+[m[32m<head>[m
+[32m+[m[32m    <meta charset="UTF-8">[m
+[32m+[m[32m    <meta name="viewport" content="width=device-width, initial-scale=1.0">[m
+[32m+[m[32m    <title>Open Shelf | Reservation Management</title>[m
+[32m+[m[32m    <link rel="stylesheet" href="../../static/css/admin/reservation-management.css">[m
+[32m+[m[32m</head>[m
+[32m+[m
+[32m+[m[32m<body>[m
+[32m+[m
+[32m+[m[32m<div class="dashboard-layout">[m
+[32m+[m
+[32m+[m[32m    <!-- SIDEBAR -->[m
+[32m+[m[32m    <aside class="sidebar" id="sidebar">[m
+[32m+[m
+[32m+[m[32m        <div class="brand">[m
+[32m+[m[32m            <div class="brand-icon">OS</div>[m
+[32m+[m[32m            <div>[m
+[32m+[m[32m                <h2>Open Shelf</h2>[m
+[32m+[m[32m                <span>Library Management</span>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m        </div>[m
+[32m+[m
+[32m+[m[32m        <div class="sidebar-section">[m
+[32m+[m[32m            <p class="section-label">MAIN MENU</p>[m
+[32m+[m
+[32m+[m[32m            <a href="dashboard.html" class="nav-link">[m
+[32m+[m[32m                <span>▦</span> Dashboard[m
+[32m+[m[32m            </a>[m
+[32m+[m
+[32m+[m[32m            <a href="book-management.html" class="nav-link">[m
+[32m+[m[32m                <span>▤</span> Books Management[m
+[32m+[m[32m            </a>[m
+[32m+[m
+[32m+[m[32m            <a href="borrowers-management.html" class="nav-link">[m
+[32m+[m[32m                <span>♙</span> Borrowers Management[m
+[32m+[m[32m            </a>[m
+[32m+[m
+[32m+[m[32m            <a href="borrowing&returning.html" class="nav-link">[m
+[32m+[m[32m                <span>⇄</span> Borrowing &amp; Returning[m
+[32m+[m[32m            </a>[m
+[32m+[m
+[32m+[m[32m            <a href="reservation-management.html" class="nav-link active">[m
+[32m+[m[32m                <span>▣</span> Reservations[m
+[32m+[m[32m            </a>[m
+[32m+[m[32m        </div>[m
+[32m+[m
+[32m+[m[32m        <div class="sidebar-bottom">[m
+[32m+[m
+[32m+[m[32m            <button class="admin-mini admin-menu-trigger"[m
+[32m+[m[32m                    type="button"[m
+[32m+[m[32m                    aria-expanded="false">[m
+[32m+[m[32m                <div class="avatar">A</div>[m
+[32m+[m[32m                <div>[m
+[32m+[m[32m                    <strong>Admin</strong>[m
+[32m+[m[32m                    <span>Administrator</span>[m
+[32m+[m[32m                </div>[m
+[32m+[m[32m            </button>[m
+[32m+[m
+[32m+[m[32m            <div class="account-menu sidebar-account-menu">[m
+[32m+[m[32m                <div class="account-menu-heading">[m
+[32m+[m[32m                    <strong>Admin</strong>[m
+[32m+[m[32m                    <small>Administrator</small>[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m                <button type="button" class="account-logout logout-trigger">[m
+[32m+[m[32m                    <span>↪</span> Logout[m
+[32m+[m[32m                </button>[m
+[32m+[m[32m            </div>[m
+[32m+[m
+[32m+[m[32m            <button class="logout-btn logout-trigger" type="button">[m
+[32m+[m[32m                ↪ <span>Log out</span>[m
+[32m+[m[32m            </button>[m
+[32m+[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m    </aside>[m
+[32m+[m
+[32m+[m[32m    <!-- MAIN CONTENT -->[m
+[32m+[m[32m    <main class="main-content">[m
+[32m+[m
+[32m+[m[32m        <!-- TOPBAR -->[m
+[32m+[m[32m        <header class="topbar">[m
+[32m+[m
+[32m+[m[32m            <div class="topbar-left">[m
+[32m+[m
+[32m+[m[32m                <button class="menu-toggle"[m
+[32m+[m[32m                        id="menuToggle"[m
+[32m+[m[32m                        type="button"[m
+[32m+[m[32m                        aria-label="Open menu">[m
+[32m+[m[32m                    ☰[m
+[32m+[m[32m                </button>[m
+[32m+[m
+[32m+[m[32m                <div>[m
+[32m+[m[32m                    <h1>Reservation Management</h1>[m
+[32m+[m[32m                    <p>View and manage library reservation requests.</p>[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m            </div>[m
+[32m+[m
+[32m+[m[32m            <div class="topbar-right">[m
+[32m+[m
+[32m+[m[32m                <div class="date-display" id="currentDate"></div>[m
+[32m+[m
+[32m+[m[32m                <!-- NOTIFICATIONS -->[m
+[32m+[m[32m                <div class="notification-wrapper">[m
+[32m+[m
+[32m+[m[32m                    <button class="icon-button notification-button"[m
+[32m+[m[32m                            id="notificationButton"[m
+[32m+[m[32m                            type="button"[m
+[32m+[m[32m                            aria-label="Notifications"[m
+[32m+[m[32m                            aria-expanded="false">[m
+[32m+[m
+[32m+[m[32m                        <svg viewBox="0 0 24 24" aria-hidden="true">[m
+[32m+[m[32m                            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>[m
+[32m+[m[32m                            <path d="M10 21h4"/>[m
+[32m+[m[32m                        </svg>[m
+[32m+[m
+[32m+[m[32m                        <span class="notification-dot"></span>[m
+[32m+[m[32m                    </button>[m
+[32m+[m
+[32m+[m[32m                    <div class="notification-menu" id="notificationMenu">[m
+[32m+[m[32m                        <div class="dropdown-heading">Notifications</div>[m
+[32m+[m
+[32m+[m[32m                        <div class="notification-empty">[m
+[32m+[m[32m                            <span class="notification-empty-icon">✓</span>[m
+[32m+[m[32m                            <p>No new notifications</p>[m
+[32m+[m[32m                        </div>[m
+[32m+[m[32m                    </div>[m
+[32m+[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m                <!-- ADMIN MENU -->[m
+[32m+[m[32m                <div class="top-admin-wrapper">[m
+[32m+[m
+[32m+[m[32m                    <button class="profile admin-menu-trigger"[m
+[32m+[m[32m                            type="button"[m
+[32m+[m[32m                            aria-expanded="false">[m
+[32m+[m
+[32m+[m[32m                        <div class="avatar">A</div>[m
+[32m+[m[32m                        <span>Admin</span>[m
+[32m+[m[32m                        <span class="dropdown-arrow">⌄</span>[m
+[32m+[m[32m                    </button>[m
+[32m+[m
+[32m+[m[32m                    <div class="account-menu top-account-menu">[m
+[32m+[m
+[32m+[m[32m                        <div class="account-menu-heading">[m
+[32m+[m[32m                            <strong>Admin</strong>[m
+[32m+[m[32m                            <small>Administrator</small>[m
+[32m+[m[32m                        </div>[m
+[32m+[m
+[32m+[m[32m                        <button type="button" class="account-logout logout-trigger">[m
+[32m+[m[32m                            <span>↪</span> Logout[m
+[32m+[m[32m                        </button>[m
+[32m+[m
+[32m+[m[32m                    </div>[m
+[32m+[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m        </header>[m
+[32m+[m
+[32m+[m[32m        <!-- PAGE CONTENT -->[m
+[32m+[m[32m        <section class="page-content">[m
+[32m+[m
+[32m+[m[32m            <div class="page-heading">[m
+[32m+[m[32m                <div>[m
+[32m+[m[32m                    <p class="eyebrow">OPEN SHELF LIBRARY</p>[m
+[32m+[m[32m                    <h2>Reservations</h2>[m
+[32m+[m[32m                    <p>Review reservation requests and manage their statuses.</p>[m
+[32m+[m[32m                </div>[m
+[32m+[m[32m            </div>[m
+[32m+[m
+[32m+[m[32m            <!-- RESERVATIONS TABLE -->[m
+[32m+[m[32m            <div class="content-panel">[m
+[32m+[m
+[32m+[m[32m                <div class="panel-header">[m
+[32m+[m[32m                    <div>[m
+[32m+[m[32m                        <h2>All Reservations</h2>[m
+[32m+[m[32m                        <p>View, search and manage user reservation requests.</p>[m
+[32m+[m[32m                    </div>[m
+[32m+[m
+[32m+[m[32m                    <span class="reservations-count" id="reservationsCount">[m
+[32m+[m[32m                        0 reservations[m
+[32m+[m[32m                    </span>[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m                <!-- SEARCH AND FILTERS -->[m
+[32m+[m[32m                <div class="table-toolbar">[m
+[32m+[m
+[32m+[m[32m                    <div class="search-box">[m
+[32m+[m[32m                        <span>⌕</span>[m
+[32m+[m
+[32m+[m[32m                        <input[m
+[32m+[m[32m                            type="search"[m
+[32m+[m[32m                            id="reservationSearch"[m
+[32m+[m[32m                            placeholder="Search by ID, borrower or book..."[m
+[32m+[m[32m                            aria-label="Search reservations">[m
+[32m+[m[32m                    </div>[m
+[32m+[m
+[32m+[m[32m                    <select id="statusFilter" aria-label="Filter by status">[m
+[32m+[m[32m                        <option value="all">All Statuses</option>[m
+[32m+[m[32m                        <option value="Pending">Pending</option>[m
+[32m+[m[32m                        <option value="Approved">Approved</option>[m
+[32m+[m[32m                        <option value="Completed">Completed</option>[m
+[32m+[m[32m                        <option value="Cancelled">Cancelled</option>[m
+[32m+[m[32m                    </select>[m
+[32m+[m
+[32m+[m[32m                    <input[m
+[32m+[m[32m                        type="date"[m
+[32m+[m[32m                        id="dateFilter"[m
+[32m+[m[32m                        aria-label="Filter by reservation date">[m
+[32m+[m
+[32m+[m[32m                    <button class="clear-filters-btn"[m
+[32m+[m[32m                            id="clearFiltersBtn"[m
+[32m+[m[32m                            type="button">[m
+[32m+[m[32m                        Clear Filters[m
+[32m+[m[32m                    </button>[m
+[32m+[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m                <!-- TABLE -->[m
+[32m+[m[32m                <div class="table-container">[m
+[32m+[m
+[32m+[m[32m                    <table>[m
+[32m+[m[32m                        <thead>[m
+[32m+[m[32m                            <tr>[m
+[32m+[m[32m                                <th>Reservation ID</th>[m
+[32m+[m[32m                                <th>Borrower</th>[m
+[32m+[m[32m                                <th>Book Title</th>[m
+[32m+[m[32m                                <th>Reservation Date</th>[m
+[32m+[m[32m                                <th>Status</th>[m
+[32m+[m[32m                                <th>Actions</th>[m
+[32m+[m[32m                            </tr>[m
+[32m+[m[32m                        </thead>[m
+[32m+[m
+[32m+[m[32m                        <tbody id="reservationsTableBody">[m
+[32m+[m[32m                            <!-- Reservation rows are rendered by JavaScript -->[m
+[32m+[m[32m                        </tbody>[m
+[32m+[m[32m                    </table>[m
+[32m+[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m                <!-- EMPTY STATE -->[m
+[32m+[m[32m                <div class="empty-state" id="emptyState" hidden>[m
+[32m+[m[32m                    <div class="empty-icon">▣</div>[m
+[32m+[m[32m                    <h3>No reservations found</h3>[m
+[32m+[m[32m                    <p>Try changing your search or filter options.</p>[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m                <!-- LOADING STATE -->[m
+[32m+[m[32m                <div class="loading-state" id="loadingState" hidden>[m
+[32m+[m[32m                    <div class="loader"></div>[m
+[32m+[m[32m                    <p>Loading reservations...</p>[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m                <!-- ERROR STATE -->[m
+[32m+[m[32m                <div class="error-state" id="errorState" hidden>[m
+[32m+[m[32m                    <p>Something went wrong while loading reservations.</p>[m
+[32m+[m[32m                    <button type="button" id="retryBtn">Try Again</button>[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m            </div>[m
+[32m+[m
+[32m+[m[32m            <footer class="dashboard-footer">[m
+[32m+[m[32m                <p>© 2026 Open Shelf Library. All rights reserved.</p>[m
+[32m+[m[32m            </footer>[m
+[32m+[m
+[32m+[m[32m        </section>[m
+[32m+[m
+[32m+[m[32m    </main>[m
+[32m+[m[32m</div>[m
+[32m+[m
+[32m+[m[32m<!-- RESERVATION DETAILS MODAL -->[m
+[32m+[m[32m<div class="modal-overlay" id="detailsModal" aria-hidden="true">[m
+[32m+[m
+[32m+[m[32m    <div class="modal details-modal"[m
+[32m+[m[32m         role="dialog"[m
+[32m+[m[32m         aria-modal="true"[m
+[32m+[m[32m         aria-labelledby="detailsModalTitle">[m
+[32m+[m
+[32m+[m[32m        <div class="modal-header">[m
+[32m+[m[32m            <div>[m
+[32m+[m[32m                <h2 id="detailsModalTitle">Reservation Details</h2>[m
+[32m+[m[32m                <p>View the complete reservation information.</p>[m
+[32m+[m[32m            </div>[m
+[32m+[m
+[32m+[m[32m            <button class="close-btn"[m
+[32m+[m[32m                    id="closeDetailsBtn"[m
+[32m+[m[32m                    type="button"[m
+[32m+[m[32m                    aria-label="Close">[m
+[32m+[m[32m                ×[m
+[32m+[m[32m            </button>[m
+[32m+[m[32m        </div>[m
+[32m+[m
+[32m+[m[32m        <div class="details-content" id="reservationDetails">[m
+[32m+[m[32m            <!-- Details are rendered by JavaScript -->[m
+[32m+[m[32m        </div>[m
+[32m+[m
+[32m+[m[32m        <div class="form-actions">[m
+[32m+[m[32m            <button type="button"[m
+[32m+[m[32m                    class="cancel-btn"[m
+[32m+[m[32m                    id="closeDetailsFooterBtn">[m
+[32m+[m[32m                Close[m
+[32m+[m[32m            </button>[m
+[32m+[m[32m        </div>[m
+[32m+[m
+[32m+[m[32m    </div>[m
+[32m+[m[32m</div>[m
+[32m+[m
+[32m+[m[32m<!-- ACTION CONFIRMATION MODAL -->[m
+[32m+[m[32m<div class="modal-overlay" id="actionModal" aria-hidden="true">[m
+[32m+[m
+[32m+[m[32m    <div class="modal confirmation-modal"[m
+[32m+[m[32m         role="dialog"[m
+[32m+[m[32m         aria-modal="true"[m
+[32m+[m[32m         aria-labelledby="actionModalTitle">[m
+[32m+[m
+[32m+[m[32m        <div class="modal-header">[m
+[32m+[m[32m            <div>[m
+[32m+[m[32m                <h2 id="actionModalTitle">Confirm Action</h2>[m
+[32m+[m[32m                <p id="actionModalMessage">[m
+[32m+[m[32m                    Are you sure you want to continue?[m
+[32m+[m[32m                </p>[m
+[32m+[m[32m            </div>[m
+[32m+[m
+[32m+[m[32m            <button class="close-btn"[m
+[32m+[m[32m                    id="closeActionBtn"[m
+[32m+[m[32m                    type="button"[m
+[32m+[m[32m                    aria-label="Close">[m
+[32m+[m[32m                ×[m
+[32m+[m[32m            </button>[m
+[32m+[m[32m        </div>[m
+[32m+[m
+[32m+[m[32m        <div class="form-actions">[m
+[32m+[m[32m            <button type="button"[m
+[32m+[m[32m                    class="cancel-btn"[m
+[32m+[m[32m                    id="cancelActionBtn">[m
+[32m+[m[32m                Cancel[m
+[32m+[m[32m            </button>[m
+[32m+[m
+[32m+[m[32m            <button type="button"[m
+[32m+[m[32m                    class="primary-btn"[m
+[32m+[m[32m                    id="confirmActionBtn">[m
+[32m+[m[32m                Confirm[m
+[32m+[m[32m            </button>[m
+[32m+[m[32m        </div>[m
+[32m+[m
+[32m+[m[32m    </div>[m
+[32m+[m[32m</div>[m
+[32m+[m
+[32m+[m[32m<!-- LOGOUT CONFIRMATION MODAL -->[m
+[32m+[m[32m<div class="modal-overlay"[m
+[32m+[m[32m     id="logoutModal"[m
+[32m+[m[32m     aria-hidden="true">[m
+[32m+[m
+[32m+[m[32m    <div class="modal logout-modal"[m
+[32m+[m[32m         role="dialog"[m
+[32m+[m[32m         aria-modal="true"[m
+[32m+[m[32m         aria-labelledby="logoutTitle">[m
+[32m+[m
+[32m+[m[32m        <div class="logout-icon">[m
+[32m+[m[32m            <svg viewBox="0 0 24 24" aria-hidden="true">[m
+[32m+[m[32m                <path d="M10 17l5-5-5-5"/>[m
+[32m+[m[32m                <path d="M15 12H3"/>[m
+[32m+[m[32m                <path d="M12 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/>[m
+[32m+[m[32m            </svg>[m
+[32m+[m[32m        </div>[m
+[32m+[m
+[32m+[m[32m        <h2 id="logoutTitle">Are you sure?</h2>[m
+[32m+[m[32m        <p>Are you sure you want to log out?</p>[m
+[32m+[m
+[32m+[m[32m        <div class="modal-footer logout-actions">[m
+[32m+[m
+[32m+[m[32m            <button type="button"[m
+[32m+[m[32m                    class="secondary-button"[m
+[32m+[m[32m                    id="cancelLogout">[m
+[32m+[m[32m                Cancel[m
+[32m+[m[32m            </button>[m
+[32m+[m
+[32m+[m[32m            <button type="button"[m
+[32m+[m[32m                    class="danger-button"[m
+[32m+[m[32m                    id="confirmLogout">[m
+[32m+[m[32m                Yes, Log out[m
+[32m+[m[32m            </button>[m
+[32m+[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m    </div>[m
+[32m+[m[32m</div>[m
+[32m+[m
+[32m+[m[32m<!-- TOAST MESSAGE -->[m
+[32m+[m[32m<div class="toast" id="toast" role="status" aria-live="polite"></div>[m
+[32m+[m
+[32m+[m[32m<script src="../../static/js/admin/reservation.js"></script>[m
+[32m+[m
+[32m+[m[32m</body>[m
+[32m+[m[32m</html>[m

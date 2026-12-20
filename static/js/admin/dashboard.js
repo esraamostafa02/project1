@@ -1,8 +1,9 @@
+
 /* =====================================
    OPEN SHELF - ADMIN DASHBOARD
 ===================================== */
 
-/* Temporary Demo Data */
+/* TEMPORARY DEMO DATA */
 
 const db = {
     books: [
@@ -87,7 +88,12 @@ const db = {
     ],
 
     reservations: [
-        { id: 1, userId: 5, bookId: 5, status: "Pending" }
+        {
+            id: 1,
+            userId: 5,
+            bookId: 5,
+            status: "Pending"
+        }
     ]
 };
 
@@ -181,10 +187,30 @@ function renderStats() {
         item => isOverdue(item)
     ).length;
 
-    getElement("totalBooks").textContent = totalBooks;
-    getElement("totalUsers").textContent = totalUsers;
-    getElement("activeBorrowings").textContent = activeBorrowings;
-    getElement("overdueBooks").textContent = overdueBooks;
+    const pendingReservations = db.reservations.filter(
+        item => item.status === "Pending"
+    ).length;
+
+    if (getElement("totalBooks")) {
+        getElement("totalBooks").textContent = totalBooks;
+    }
+
+    if (getElement("totalUsers")) {
+        getElement("totalUsers").textContent = totalUsers;
+    }
+
+    if (getElement("activeBorrowings")) {
+        getElement("activeBorrowings").textContent = activeBorrowings;
+    }
+
+    if (getElement("overdueBooks")) {
+        getElement("overdueBooks").textContent = overdueBooks;
+    }
+
+    if (getElement("pendingReservations")) {
+        getElement("pendingReservations").textContent =
+            pendingReservations;
+    }
 }
 
 
@@ -220,16 +246,29 @@ function renderRecentBooks(searchText = "") {
     filteredBooks.slice(0, 5).forEach(book => {
         const row = document.createElement("tr");
 
-        row.innerHTML = `
-            <td>${book.title}</td>
-            <td>${book.author}</td>
-            <td>${book.category}</td>
-            <td>
-                <span class="status ${getStatusClass(book.status)}">
-                    ${book.status}
-                </span>
-            </td>
-        `;
+        const titleCell = document.createElement("td");
+        titleCell.textContent = book.title;
+
+        const authorCell = document.createElement("td");
+        authorCell.textContent = book.author;
+
+        const categoryCell = document.createElement("td");
+        categoryCell.textContent = book.category;
+
+        const statusCell = document.createElement("td");
+        const statusBadge = document.createElement("span");
+
+        statusBadge.className = `status ${getStatusClass(book.status)}`;
+        statusBadge.textContent = book.status;
+
+        statusCell.appendChild(statusBadge);
+
+        row.append(
+            titleCell,
+            authorCell,
+            categoryCell,
+            statusCell
+        );
 
         table.appendChild(row);
     });
@@ -251,11 +290,12 @@ function renderRecentActivities(searchText = "") {
     const filteredActivities = db.borrowings.filter(item => {
         const member = getUserName(item.userId).toLowerCase();
         const book = getBookTitle(item.bookId).toLowerCase();
+        const status = getBorrowingStatus(item).toLowerCase();
 
         return (
             member.includes(search) ||
             book.includes(search) ||
-            item.status.toLowerCase().includes(search)
+            status.includes(search)
         );
     });
 
@@ -334,7 +374,8 @@ function renderNotifications() {
         .forEach(item => {
             notifications.push({
                 title: "New Reservation",
-                message: `${getUserName(item.userId)} has a pending reservation.`
+                message: `${getUserName(item.userId)} has a pending reservation.`,
+                link: "reservation-management.html"
             });
         });
 
@@ -354,6 +395,15 @@ function renderNotifications() {
             message.textContent = notification.message;
 
             item.append(title, message);
+
+            if (notification.link) {
+                const link = document.createElement("a");
+                link.href = notification.link;
+                link.className = "notification-link";
+                link.textContent = "View reservation";
+                item.appendChild(link);
+            }
+
             notificationList.appendChild(item);
         });
     }
@@ -388,7 +438,7 @@ function setupDropdowns() {
 
         const isOpen = notificationDropdown.classList.toggle("show");
 
-        notificationBtn.setAttribute("aria-expanded", isOpen);
+        notificationBtn.setAttribute("aria-expanded", String(isOpen));
         profileBtn.setAttribute("aria-expanded", "false");
     });
 
@@ -399,7 +449,7 @@ function setupDropdowns() {
 
         const isOpen = profileDropdown.classList.toggle("show");
 
-        profileBtn.setAttribute("aria-expanded", isOpen);
+        profileBtn.setAttribute("aria-expanded", String(isOpen));
         notificationBtn.setAttribute("aria-expanded", "false");
     });
 
@@ -462,7 +512,6 @@ function setupMobileMenu() {
         }
     });
 
-    // Close sidebar after selecting a page
     sidebar.querySelectorAll(".nav-link").forEach(link => {
         link.addEventListener("click", () => {
             sidebar.classList.remove("open");
@@ -494,19 +543,21 @@ function setupLogout() {
     function openLogoutModal() {
         previousFocus = document.activeElement;
 
-        // Close dropdowns
         getElement("notificationDropdown")?.classList.remove("show");
         getElement("profileDropdown")?.classList.remove("show");
 
         getElement("notificationBtn")?.setAttribute("aria-expanded", "false");
         getElement("profileBtn")?.setAttribute("aria-expanded", "false");
 
-        logoutModal.hidden = false;
+        logoutModal.classList.add("show");
+        logoutModal.setAttribute("aria-hidden", "false");
+
         cancelLogout.focus();
     }
 
     function closeLogoutModal() {
-        logoutModal.hidden = true;
+        logoutModal.classList.remove("show");
+        logoutModal.setAttribute("aria-hidden", "true");
 
         if (previousFocus) {
             previousFocus.focus();
@@ -517,32 +568,29 @@ function setupLogout() {
         window.location.href = "../shared/login.html";
     }
 
-    // Sidebar Logout
     if (logoutBtn) {
         logoutBtn.addEventListener("click", openLogoutModal);
     }
 
-    // Profile Dropdown Logout
     if (profileLogout) {
         profileLogout.addEventListener("click", openLogoutModal);
     }
 
-    // Cancel
     cancelLogout.addEventListener("click", closeLogoutModal);
 
-    // Confirm
     confirmLogout.addEventListener("click", confirmLogoutAction);
 
-    // Close when clicking outside the modal content
     logoutModal.addEventListener("click", (event) => {
         if (event.target === logoutModal) {
             closeLogoutModal();
         }
     });
 
-    // Close when pressing Escape
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !logoutModal.hidden) {
+        if (
+            event.key === "Escape" &&
+            logoutModal.classList.contains("show")
+        ) {
             closeLogoutModal();
         }
     });
