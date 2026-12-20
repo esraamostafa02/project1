@@ -1,0 +1,859 @@
+
+/* =========================================
+   OPEN SHELF - OVERDUE BOOKS MANAGEMENT
+   Dashboard layout preserved
+========================================= */
+
+.overdue-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.overdue-welcome h2 {
+    margin: 0 0 7px;
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.overdue-welcome p {
+    margin: 0;
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.view-borrowing-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.view-borrowing-link:hover {
+    background: #F5F1EC;
+    border-color: var(--beige);
+}
+
+.view-borrowing-link svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================
+   SIDEBAR ICONS
+   Preserve original Dashboard dimensions
+========================================= */
+
+.sidebar .nav-link .nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    min-width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    font-size: 0;
+    line-height: 0;
+    text-align: center;
+}
+
+.sidebar .nav-link .nav-icon svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Do not change the original .nav-link dimensions or spacing */
+
+/* Sidebar logout icon */
+.sidebar .logout-btn svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================
+   TOPBAR ICONS
+========================================= */
+
+.menu-toggle svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.profile-btn .dropdown-arrow {
+    display: block;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.profile-dropdown button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.profile-dropdown button svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* =========================================
+   STATISTICS
+========================================= */
+
+.overdue-stats-grid {
+    margin-bottom: 25px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.overdue-stat-card {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.overdue-stat-card .stat-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.overdue-stat-card .stat-info small {
+    display: block;
+    margin-top: 5px;
+    color: var(--gray);
+    font-size: 10px;
+}
+
+.overdue-stat-card .stat-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    flex-shrink: 0;
+}
+
+.overdue-stat-card .stat-icon svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.overdue-icon {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.week-icon {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.month-icon {
+    background: #F0E9E2;
+    color: var(--brown);
+}
+
+.long-icon {
+    background: #F8E5E3;
+    color: #923B3B;
+}
+/* =========================================
+   MAIN PANEL
+========================================= */
+
+.overdue-panel {
+    overflow: hidden;
+}
+
+.overdue-panel .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.overdue-panel .panel-heading h2 {
+    margin: 0 0 6px;
+    color: var(--primary);
+    font-size: 16px;
+}
+
+.overdue-panel .panel-heading p {
+    margin: 0;
+    color: var(--gray);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.records-count {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #F0E9E2;
+    color: var(--brown);
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* =========================================
+   FILTER CONTROLS
+========================================= */
+
+.overdue-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.overdue-search-wrapper {
+    position: relative;
+    flex: 1 1 300px;
+    min-width: 180px;
+}
+
+.overdue-search-wrapper svg {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    width: 16px;
+    height: 16px;
+    color: var(--gray);
+    transform: translateY(-50%);
+    pointer-events: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.overdue-search-wrapper input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 38px;
+    padding: 10px 12px 10px 36px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    background: var(--white);
+    color: var(--primary);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+}
+
+.overdue-search-wrapper input:focus,
+.overdue-controls select:focus,
+.overdue-controls input[type="date"]:focus {
+    border-color: var(--gray);
+}
+
+.overdue-controls select,
+.overdue-controls input[type="date"] {
+    box-sizing: border-box;
+    min-height: 38px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    background: var(--white);
+    color: var(--primary);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+}
+
+.overdue-controls select {
+    min-width: 135px;
+    cursor: pointer;
+}
+
+.overdue-controls input[type="date"] {
+    min-width: 135px;
+    cursor: pointer;
+}
+
+.clear-filters-btn {
+    min-height: 38px;
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #F7F5F2;
+    color: var(--brown);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.clear-filters-btn:hover {
+    background: #EEE7DF;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.overdue-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.overdue-table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+.overdue-table th,
+.overdue-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #EEEAE5;
+}
+
+.overdue-table th {
+    background: #F8F6F3;
+    color: var(--gray);
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.overdue-table td {
+    color: var(--brown);
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.overdue-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.overdue-table tbody tr:hover {
+    background: #FCFAF7;
+}
+
+.overdue-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.overdue-id {
+    color: var(--gray);
+    font-weight: bold;
+}
+
+.overdue-borrower {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.overdue-book-title {
+    color: var(--brown);
+    font-weight: bold;
+}
+
+.overdue-days {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: var(--danger-bg);
+    color: var(--danger);
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.overdue-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: var(--danger-bg);
+    color: var(--danger);
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.view-details-btn {
+    padding: 8px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--primary);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.view-details-btn:hover {
+    background: #F0E9E2;
+    border-color: var(--beige);
+}
+
+.table-message {
+    padding: 35px 15px !important;
+    color: var(--gray) !important;
+    text-align: center !important;
+    font-size: 12px !important;
+}
+
+.table-message.error-message {
+    color: var(--danger) !important;
+}
+
+.table-message.empty-message {
+    color: var(--gray) !important;
+}
+
+.overdue-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    color: var(--gray);
+    font-size: 10px;
+}
+
+/* =========================================
+   DETAILS MODAL
+========================================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 29, 34, 0.48);
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.overdue-details-modal {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 510px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gray);
+    cursor: pointer;
+}
+
+.modal-close svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.modal-close:hover {
+    background: #F3F0EC;
+    color: var(--primary);
+}
+
+.details-modal-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.details-modal-icon svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.overdue-details-modal h2 {
+    margin: 0 0 7px;
+    color: var(--primary);
+    text-align: center;
+    font-size: 18px;
+}
+
+.details-modal-subtitle {
+    margin: 0 0 22px;
+    color: var(--gray);
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.detail-item {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #EEEAE5;
+    border-radius: 8px;
+    background: #FCFAF7;
+}
+
+.detail-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.detail-item span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--gray);
+    font-size: 10px;
+}
+
+.detail-item strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.detail-item strong.detail-overdue-value {
+    color: var(--danger);
+}
+
+.details-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.details-close-btn,
+.details-borrowing-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 7px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.details-close-btn {
+    background: #F0E9E2;
+    color: var(--brown);
+}
+
+.details-close-btn:hover {
+    background: #E8DED3;
+}
+
+.details-borrowing-btn {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.details-borrowing-btn:hover {
+    background: var(--secondary);
+}
+
+/* =========================================
+   LOGOUT MODAL
+========================================= */
+
+.logout-modal {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 400px;
+    padding: 28px;
+    border-radius: 12px;
+    background: var(--white);
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.logout-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.logout-icon svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.logout-modal h2 {
+    margin: 0 0 8px;
+    color: var(--primary);
+    font-size: 19px;
+}
+
+.logout-modal p {
+    margin: 0;
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   TOAST
+========================================= */
+
+.toast-container {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    min-width: 250px;
+    max-width: 350px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    line-height: 1.5;
+    animation: overdueToastAppear 0.25s ease;
+}
+
+.toast.success {
+    border-left: 4px solid var(--success);
+}
+
+.toast.error {
+    border-left: 4px solid var(--danger);
+}
+
+@keyframes overdueToastAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1250px) {
+    .overdue-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1100px) {
+    .overdue-controls {
+        flex-wrap: wrap;
+    }
+
+    .overdue-search-wrapper {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 850px) {
+    .overdue-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .overdue-controls select,
+    .overdue-controls input[type="date"] {
+        flex: 1 1 150px;
+    }
+
+    .clear-filters-btn {
+        flex: 1 1 auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .overdue-panel .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .overdue-welcome h2 {
+        font-size: 18px;
+    }
+
+    .overdue-controls {
+        align-items: stretch;
+    }
+
+    .overdue-search-wrapper,
+    .overdue-controls select,
+    .overdue-controls input[type="date"],
+    .clear-filters-btn {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .records-count {
+        font-size: 9px;
+    }
+
+    .overdue-details-modal,
+    .logout-modal {
+        padding: 22px 18px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-item.full-width {
+        grid-column: auto;
+    }
+
+    .details-modal-actions {
+        flex-direction: column;
+    }
+
+    .details-modal-actions button,
+    .details-modal-actions a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .toast-container {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+    }
+
+    .toast {
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 480px) {
+    .overdue-controls select,
+    .overdue-controls input[type="date"] {
+        font-size: 11px;
+    }
+
+    .view-borrowing-link {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
