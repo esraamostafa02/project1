@@ -9,6 +9,8 @@ from django.db import transaction
 from django.db.models import Q
 
 from accounts.permissions import IsAdminRole
+from accounts.roles import is_admin
+from rest_framework.permissions import IsAuthenticated
 from books.models import Book
 
 from .models import Reservation
@@ -20,15 +22,19 @@ from .services import create_reservation
 
 
 @api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
 def reservation_list(request):
 
     if request.method == 'GET':
-        reservations = Reservation.objects.all()
+        reservations = Reservation.objects.all() if is_admin(request.user) else Reservation.objects.filter(user=request.user)
         serializer = ReservationSerializer(reservations, many=True)
         return Response(serializer.data)
 
     if request.method == 'POST':
-        serializer = ReservationSerializer(data=request.data)
+        data = request.data.copy()
+        if not is_admin(request.user):
+            data['user'] = request.user.pk
+        serializer = ReservationSerializer(data=data)
 
         if serializer.is_valid():
             try:
@@ -59,10 +65,11 @@ def reservation_list(request):
 
 
 @api_view(['POST'])
+@permission_classes([IsAuthenticated])
 def cancel_reservation(request, pk):
 
     try:
-        reservation = Reservation.objects.get(id=pk)
+        reservation = Reservation.objects.get(id=pk, user=request.user)
 
         if reservation.status != Reservation.Status.PENDING:
             return Response(

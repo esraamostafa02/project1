@@ -8,6 +8,8 @@ from django.utils import timezone
 from django.db.models import Q
 
 from accounts.permissions import IsAdminRole
+from accounts.roles import is_admin
+from rest_framework.permissions import IsAuthenticated
 from books.models import Book
 from .models import Borrowing
 from .serializers import (
@@ -17,20 +19,25 @@ from .serializers import (
 from .services import (
     create_borrowing,
     return_borrowing,
+    approve_borrowing,
     cancel_borrowing
 )
 
 
 @api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
 def borrowing_list(request):
 
     if request.method == 'GET':
-        borrowings = Borrowing.objects.all()
+        borrowings = Borrowing.objects.all() if is_admin(request.user) else Borrowing.objects.filter(user=request.user)
         serializer = BorrowingSerializer(borrowings, many=True)
         return Response(serializer.data)
 
     if request.method == 'POST':
-        serializer = BorrowingSerializer(data=request.data)
+        data = request.data.copy()
+        if not is_admin(request.user):
+            data['user'] = request.user.pk
+        serializer = BorrowingSerializer(data=data)
 
         if serializer.is_valid():
             try:
@@ -63,6 +70,7 @@ def borrowing_list(request):
 
 
 @api_view(['POST'])
+@permission_classes([IsAdminRole])
 def return_book(request, pk):
 
     if not request.user.is_authenticated:
@@ -93,6 +101,18 @@ def return_book(request, pk):
 
 
 @api_view(['POST'])
+@permission_classes([IsAdminRole])
+def approve_borrowing_request(request, pk):
+    try:
+        return Response(BorrowingSerializer(approve_borrowing(pk)).data)
+    except Borrowing.DoesNotExist:
+        return Response({"error": "Borrowing not found."}, status=status.HTTP_404_NOT_FOUND)
+    except ValidationError as error:
+        return Response({"error": str(error)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
 def cancel_borrowing_request(request, pk):
 
     if not request.user.is_authenticated:

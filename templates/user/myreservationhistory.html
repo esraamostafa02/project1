@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reservation History | OpenShelf</title>
+
+    <link rel="stylesheet" href="/static/css/user/myreservationhistory.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <a href="home.html" class="logo">OpenShelf</a>
+
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="home.html#about">About</a>
+            <a href="bookcatalog.html">Books</a>
+            <a href="myborrowedbooks.html">My Borrowed Books</a>
+            <a href="myreservationhistory.html" class="active">Reservation History</a>
+        </nav>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="reservation-hero">
+        <p class="small-heading">YOUR READING SPACE</p>
+        <h1>My Reservation History</h1>
+        <p>
+            Keep track of your book reservations
+            and check their current status.
+        </p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="reservation-container">
+
+        <div class="reservation-heading">
+            <div>
+                <h2>My Reservations</h2>
+                <p>View all your book reservation requests.</p>
+            </div>
+
+            <span id="reservationCount">0 Reservations</span>
+        </div>
+
+        <!-- Reservation History Grid -->
+        <section class="reservation-grid" id="reservationGrid">
+        </section>
+
+        <!-- Empty State -->
+        <p id="noReservations" style="display: none;">
+            You have no reservations yet.
+        </p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 OpenShelf. All Rights Reserved.</p>
+    </footer>
+
+
+
+<script src="/static/js/shared/api.js"></script>
+<script src="/static/js/user/library.js"></script>
+</body>
+</html>
