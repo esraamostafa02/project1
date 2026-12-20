@@ -85,17 +85,97 @@ const db = {
             dueDate: "2026-12-07",
             status: "Borrowed"
         }
-    ],
-
-    reservations: [
-        {
-            id: 1,
-            userId: 5,
-            bookId: 5,
-            status: "Pending"
-        }
     ]
 };
+
+
+/* =====================================
+   RESERVATION STORAGE CONNECTION
+===================================== */
+
+const RESERVATION_STORAGE_KEY = "openShelfAdminReservations";
+
+const defaultReservations = [
+    {
+        id: 1001,
+        borrower: "Sarah Ahmed",
+        book: "Atomic Habits",
+        date: "2026-12-15",
+        status: "Pending"
+    },
+    {
+        id: 1002,
+        borrower: "Omar Mohamed",
+        book: "The Great Gatsby",
+        date: "2026-12-14",
+        status: "Approved"
+    },
+    {
+        id: 1003,
+        borrower: "Mariam Ali",
+        book: "Clean Code",
+        date: "2026-12-10",
+        status: "Completed"
+    },
+    {
+        id: 1004,
+        borrower: "Youssef Hassan",
+        book: "The Alchemist",
+        date: "2026-12-12",
+        status: "Cancelled"
+    },
+    {
+        id: 1005,
+        borrower: "Nour Khaled",
+        book: "Deep Work",
+        date: "2026-12-18",
+        status: "Pending"
+    }
+];
+
+const VALID_RESERVATION_STATUSES = [
+    "Pending",
+    "Approved",
+    "Completed",
+    "Cancelled"
+];
+
+function loadDashboardReservations() {
+    try {
+        const saved = localStorage.getItem(RESERVATION_STORAGE_KEY);
+
+        if (saved !== null) {
+            const parsed = JSON.parse(saved);
+
+            if (Array.isArray(parsed)) {
+                return parsed.map(item => ({
+                    ...item,
+                    status: VALID_RESERVATION_STATUSES.includes(item.status)
+                        ? item.status
+                        : "Pending"
+                }));
+            }
+        }
+    } catch (error) {
+        console.error("Could not load dashboard reservations:", error);
+    }
+
+    return defaultReservations.map(item => ({ ...item }));
+}
+
+let dashboardReservations = loadDashboardReservations();
+
+function refreshDashboardReservations() {
+    dashboardReservations = loadDashboardReservations();
+}
+
+function getReservationName(reservation) {
+    return reservation.borrower || "Unknown Member";
+}
+
+function getReservationBook(reservation) {
+    return reservation.book || "Unknown Book";
+}
 
 
 /* =====================================
@@ -146,7 +226,7 @@ function getBorrowingStatus(borrowing) {
 }
 
 function getStatusClass(status) {
-    return status.toLowerCase();
+    return String(status || "").toLowerCase();
 }
 
 
@@ -187,7 +267,9 @@ function renderStats() {
         item => isOverdue(item)
     ).length;
 
-    const pendingReservations = db.reservations.filter(
+    refreshDashboardReservations();
+
+    const pendingReservations = dashboardReservations.filter(
         item => item.status === "Pending"
     ).length;
 
@@ -356,6 +438,8 @@ function renderNotifications() {
 
     if (!notificationList || !notificationDot) return;
 
+    refreshDashboardReservations();
+
     const overdueItems = db.borrowings.filter(
         item => isOverdue(item)
     );
@@ -369,12 +453,12 @@ function renderNotifications() {
         });
     });
 
-    db.reservations
+    dashboardReservations
         .filter(item => item.status === "Pending")
         .forEach(item => {
             notifications.push({
                 title: "New Reservation",
-                message: `${getUserName(item.userId)} has a pending reservation.`,
+                message: `${getReservationName(item)} has a pending reservation for ${getReservationBook(item)}.`,
                 link: "reservation-management.html"
             });
         });
@@ -598,6 +682,36 @@ function setupLogout() {
 
 
 /* =====================================
+   RESERVATION DATA LIVE UPDATE
+===================================== */
+
+function setupReservationUpdates() {
+    // Update when returning to the dashboard tab.
+    window.addEventListener("focus", () => {
+        renderStats();
+        renderNotifications();
+    });
+
+    // Update when the reservation page changes localStorage
+    // in another browser tab.
+    window.addEventListener("storage", (event) => {
+        if (event.key === RESERVATION_STORAGE_KEY) {
+            renderStats();
+            renderNotifications();
+        }
+    });
+
+    // Refresh when the dashboard becomes visible again.
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            renderStats();
+            renderNotifications();
+        }
+    });
+}
+
+
+/* =====================================
    INITIALIZE DASHBOARD
 ===================================== */
 
@@ -612,8 +726,9 @@ function initializeDashboard() {
     setupSearch();
     setupMobileMenu();
     setupLogout();
+    setupReservationUpdates();
 
-    // Refresh date and overdue information periodically
+    // Refresh date and overdue information periodically.
     setInterval(() => {
         renderCurrentDate();
         renderStats();
