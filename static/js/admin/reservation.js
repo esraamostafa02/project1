@@ -3,16 +3,17 @@
    OPEN SHELF - RESERVATION MANAGEMENT
 ========================================= */
 
+/* DEFAULT DEMO DATA */
+
 const defaultReservations = [
     { id: 1001, borrower: "Sarah Ahmed", book: "Atomic Habits", date: "2026-12-15", status: "Pending" },
     { id: 1002, borrower: "Omar Mohamed", book: "The Great Gatsby", date: "2026-12-14", status: "Approved" },
-    { id: 1003, borrower: "Mariam Ali", book: "Clean Code", date: "2026-12-10", status: "Completed" },
-    { id: 1004, borrower: "Youssef Hassan", book: "The Alchemist", date: "2026-12-12", status: "Cancelled" },
     { id: 1005, borrower: "Nour Khaled", book: "Deep Work", date: "2026-12-18", status: "Pending" }
 ];
 
 const STORAGE_KEY = "openShelfAdminReservations";
-const VALID_STATUSES = ["Pending", "Approved", "Completed", "Cancelled"];
+
+const VALID_STATUSES = ["Pending", "Approved"];
 
 let reservations = loadReservations();
 let pendingAction = null;
@@ -21,22 +22,26 @@ let toastTimeout = null;
 
 const $ = id => document.getElementById(id);
 
-/* STORAGE */
+
+/* =========================================
+   STORAGE
+========================================= */
 
 function loadReservations() {
     try {
         const saved = localStorage.getItem(STORAGE_KEY);
 
-        if (saved) {
+        if (saved !== null) {
             const parsed = JSON.parse(saved);
 
             if (Array.isArray(parsed)) {
-                return parsed.map(item => ({
-                    ...item,
-                    status: VALID_STATUSES.includes(item.status)
-                        ? item.status
-                        : "Pending"
-                }));
+                // Keep only reservations with supported statuses.
+                // Old Completed and Cancelled records are removed.
+                return parsed.filter(item =>
+                    item &&
+                    typeof item === "object" &&
+                    VALID_STATUSES.includes(item.status)
+                );
             }
         }
     } catch (error) {
@@ -57,7 +62,10 @@ function saveReservations() {
     }
 }
 
-/* HELPERS */
+
+/* =========================================
+   HELPERS
+========================================= */
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -102,7 +110,10 @@ function getStatusClass(status) {
     return String(status || "").toLowerCase();
 }
 
-/* DATE */
+
+/* =========================================
+   DATE
+========================================= */
 
 function renderCurrentDate() {
     const element = $("currentDate");
@@ -116,15 +127,22 @@ function renderCurrentDate() {
     });
 }
 
-/* STATISTICS */
+
+/* =========================================
+   STATISTICS
+========================================= */
 
 function renderStats() {
     const stats = {
         totalReservations: reservations.length,
-        pendingReservations: reservations.filter(item => item.status === "Pending").length,
-        approvedReservations: reservations.filter(item => item.status === "Approved").length,
-        completedReservations: reservations.filter(item => item.status === "Completed").length,
-        cancelledReservations: reservations.filter(item => item.status === "Cancelled").length
+
+        pendingReservations: reservations.filter(
+            item => item.status === "Pending"
+        ).length,
+
+        approvedReservations: reservations.filter(
+            item => item.status === "Approved"
+        ).length
     };
 
     Object.entries(stats).forEach(([id, value]) => {
@@ -133,7 +151,10 @@ function renderStats() {
     });
 }
 
-/* TABLE */
+
+/* =========================================
+   TABLE
+========================================= */
 
 function renderReservations() {
     const table = $("reservationsTable");
@@ -176,6 +197,7 @@ function renderReservations() {
             </button>
         `;
 
+        // Only Pending reservations can be approved.
         if (item.status === "Pending") {
             actionButtons += `
                 <button class="table-action approve-action"
@@ -183,13 +205,6 @@ function renderReservations() {
                         data-action="approve"
                         data-id="${escapeHTML(item.id)}">
                     Approve
-                </button>
-
-                <button class="table-action cancel-action"
-                        type="button"
-                        data-action="cancel"
-                        data-id="${escapeHTML(item.id)}">
-                    Cancel
                 </button>
             `;
         }
@@ -257,7 +272,10 @@ function renderReservations() {
     }
 }
 
-/* DETAILS AND EDIT MODAL */
+
+/* =========================================
+   DETAILS AND EDIT MODAL
+========================================= */
 
 function openReservationModal(id) {
     const reservation = getReservationById(id);
@@ -325,24 +343,25 @@ function saveReservationStatus() {
 
     const messages = {
         Pending: "Reservation status changed to Pending successfully.",
-        Approved: "Reservation approved successfully.",
-        Completed: "Reservation marked as Completed successfully.",
-        Cancelled: "Reservation cancelled successfully."
+        Approved: "Reservation approved successfully."
     };
 
     showToast(messages[newStatus]);
 }
 
-/* APPROVE / CANCEL CONFIRMATION */
 
-function openActionConfirmation(id, action) {
+/* =========================================
+   APPROVE CONFIRMATION
+========================================= */
+
+function openActionConfirmation(id) {
     const reservation = getReservationById(id);
 
     if (!reservation || reservation.status !== "Pending") return;
 
     pendingAction = {
         id: reservation.id,
-        action
+        action: "approve"
     };
 
     const title = $("actionConfirmTitle");
@@ -350,23 +369,15 @@ function openActionConfirmation(id, action) {
     const button = $("confirmAction");
     const icon = $("confirmationIcon");
 
-    if (action === "approve") {
-        title.textContent = "Approve Reservation?";
-        message.textContent =
-            `Are you sure you want to approve reservation #${reservation.id} for ${reservation.borrower}?`;
+    title.textContent = "Approve Reservation?";
 
-        button.textContent = "Approve Reservation";
-        button.className = "primary-button";
-        icon.textContent = "✓";
-    } else {
-        title.textContent = "Cancel Reservation?";
-        message.textContent =
-            `Are you sure you want to cancel reservation #${reservation.id} for ${reservation.borrower}?`;
+    message.textContent =
+        `Are you sure you want to approve reservation #${reservation.id} for ${reservation.borrower}?`;
 
-        button.textContent = "Cancel Reservation";
-        button.className = "danger-button";
-        icon.textContent = "!";
-    }
+    button.textContent = "Approve Reservation";
+    button.className = "primary-button";
+
+    icon.textContent = "✓";
 
     openModal("actionConfirmModal");
 }
@@ -384,26 +395,26 @@ function executeConfirmedAction() {
 
     const oldStatus = reservation.status;
 
-    reservation.status =
-        pendingAction.action === "approve" ? "Approved" : "Cancelled";
+    reservation.status = "Approved";
 
     if (!saveReservations()) {
         reservation.status = oldStatus;
         return;
     }
 
-    const message = pendingAction.action === "approve"
-        ? "Reservation approved successfully."
-        : "Reservation cancelled successfully.";
-
     pendingAction = null;
 
     closeModal("actionConfirmModal");
+
     renderAll();
-    showToast(message);
+
+    showToast("Reservation approved successfully.");
 }
 
-/* MODALS */
+
+/* =========================================
+   MODALS
+========================================= */
 
 function openModal(id) {
     const modal = $(id);
@@ -421,7 +432,10 @@ function closeModal(id) {
     modal.setAttribute("aria-hidden", "true");
 }
 
-/* TOAST */
+
+/* =========================================
+   TOAST
+========================================= */
 
 function showToast(message) {
     const toast = $("reservationToast");
@@ -437,7 +451,10 @@ function showToast(message) {
     }, 2800);
 }
 
-/* TABLE ACTION EVENTS */
+
+/* =========================================
+   TABLE ACTION EVENTS
+========================================= */
 
 function setupTableActions() {
     const table = $("reservationsTable");
@@ -452,14 +469,15 @@ function setupTableActions() {
         if (action === "view") {
             openReservationModal(id);
         } else if (action === "approve") {
-            openActionConfirmation(id, "approve");
-        } else if (action === "cancel") {
-            openActionConfirmation(id, "cancel");
+            openActionConfirmation(id);
         }
     });
 }
 
-/* FILTERS */
+
+/* =========================================
+   FILTERS
+========================================= */
 
 function setupFilters() {
     $("reservationSearch")?.addEventListener("input", renderReservations);
@@ -467,15 +485,26 @@ function setupFilters() {
     $("dateFilter")?.addEventListener("change", renderReservations);
 
     $("clearFilters")?.addEventListener("click", () => {
-        if ($("reservationSearch")) $("reservationSearch").value = "";
-        if ($("statusFilter")) $("statusFilter").value = "all";
-        if ($("dateFilter")) $("dateFilter").value = "";
+        if ($("reservationSearch")) {
+            $("reservationSearch").value = "";
+        }
+
+        if ($("statusFilter")) {
+            $("statusFilter").value = "all";
+        }
+
+        if ($("dateFilter")) {
+            $("dateFilter").value = "";
+        }
 
         renderReservations();
     });
 }
 
-/* NOTIFICATIONS */
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
 
 function renderNotifications() {
     const list = $("notificationList");
@@ -511,7 +540,10 @@ function renderNotifications() {
     dot.style.display = pending.length ? "block" : "none";
 }
 
-/* DROPDOWNS */
+
+/* =========================================
+   DROPDOWNS
+========================================= */
 
 function setupDropdowns() {
     const notificationBtn = $("notificationBtn");
@@ -555,7 +587,10 @@ function setupDropdowns() {
     });
 }
 
-/* MOBILE SIDEBAR */
+
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
 
 function setupMobileMenu() {
     const menuToggle = $("menuToggle");
@@ -579,7 +614,10 @@ function setupMobileMenu() {
     });
 }
 
-/* LOGOUT */
+
+/* =========================================
+   LOGOUT
+========================================= */
 
 function setupLogout() {
     const logoutModal = $("logoutModal");
@@ -613,7 +651,10 @@ function setupLogout() {
     });
 }
 
-/* MODAL EVENTS */
+
+/* =========================================
+   MODAL EVENTS
+========================================= */
 
 function setupModalEvents() {
     $("closeReservationModal")?.addEventListener("click", () => {
@@ -671,7 +712,10 @@ function setupModalEvents() {
     });
 }
 
-/* RENDER */
+
+/* =========================================
+   RENDER ALL
+========================================= */
 
 function renderAll() {
     renderStats();
@@ -679,7 +723,10 @@ function renderAll() {
     renderNotifications();
 }
 
-/* INITIALIZE */
+
+/* =========================================
+   INITIALIZE
+========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
     renderCurrentDate();
