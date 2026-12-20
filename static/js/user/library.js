@@ -67,6 +67,7 @@
       button.textContent = "Reserve This Book";
       button.addEventListener("click", async event => {
         event.preventDefault();
+        if (button.getAttribute("aria-disabled") === "true") return;
         button.setAttribute("aria-disabled", "true");
         try {
           await api.request("reservations/", { method: "POST", body: { book: book.id } });
@@ -75,7 +76,7 @@
           fail(error);
           button.removeAttribute("aria-disabled");
         }
-      }, { once: true });
+      });
     }
   }
 
@@ -103,8 +104,10 @@
           book: book.id, borrowing_date: iso(today), due_date: iso(due)
         } });
         put("borrowMessage", "Borrowing request submitted.");
+        $("borrowMessage").className = "borrow-message success";
       } catch (error) {
         put("borrowMessage", error.message);
+        $("borrowMessage").className = "borrow-message error";
         button.disabled = false;
       }
     });

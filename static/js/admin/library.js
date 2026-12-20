@@ -72,6 +72,28 @@
     button.addEventListener("click", () => show(button.dataset.closeModal, false));
   });
 
+  async function notifications() {
+    const [borrowings, reservations, overdue] = await Promise.all([
+      get("borrowing/"), get("reservations/admin/?status=Pending"), get("borrowing/admin/overdue/")
+    ]);
+    const items = [
+      [borrowings.filter(b => b.status === "Pending").length, "pending borrowings", "borrowing&returning.html"],
+      [reservations.length, "pending reservations", "reservation-management.html"],
+      [overdue.length, "overdue books", "overdue-books.html"]
+    ].filter(([count]) => count > 0);
+    const menu = $("notificationList") || $("notificationMenu");
+    if (!menu) return;
+    const links = items.map(([count, label, href]) =>
+      `<p><a href="${href}">${count} ${label}</a></p>`).join("");
+    if ($("notificationList")) {
+      menu.innerHTML = links || "<p>No new notifications.</p>";
+    } else if (items.length) {
+      menu.innerHTML = '<div class="dropdown-heading">Notifications</div>' + links;
+    }
+    document.querySelectorAll(".notification-dot").forEach(dot => { dot.hidden = !items.length; });
+  }
+  notifications().catch(() => {});
+
   async function dashboard() {
     const [books, users, borrowing, reservations, overdue] = await Promise.all([
       get("books/"), get("accounts/users/"), get("borrowing/"),
@@ -99,12 +121,15 @@
 
   async function booksPage() {
     let books = await get("books/");
-    for (const category of new Set(books.map(b => b.category).filter(Boolean))) {
-      if (![...$("categoryFilter").options].some(option => option.value === category)) {
-        $("categoryFilter").add(new Option(category, category));
+    function syncCategories() {
+      for (const category of new Set(books.map(b => b.category).filter(Boolean))) {
+        if (![...$("categoryFilter").options].some(option => option.value === category)) {
+          $("categoryFilter").add(new Option(category, category));
+        }
       }
     }
     function draw() {
+      syncCategories();
       put("totalBooks", books.length);
       put("totalCopiesStat", books.reduce((sum, b) => sum + b.total_copies, 0));
       put("availableCopies", books.reduce((sum, b) => sum + b.available_copies, 0));
@@ -171,7 +196,19 @@
       put("detailsName", u.full_name); put("detailsAvatar", u.full_name?.[0]);
       put("detailsId", u.id); put("detailsEmail", u.email); put("detailsDate", date(u.date_joined));
       put("detailsStatus", u.is_active ? "Active" : "Inactive");
-      put("detailsStatusText", u.is_active ? "Active" : "Inactive"); show("detailsModal");
+      put("detailsStatusText", u.is_active ? "Active" : "Inactive");
+      let history = $("borrowerHistory");
+      if (!history) {
+        history = document.createElement("div");
+        history.id = "borrowerHistory";
+        document.querySelector(".details-content").append(history);
+      }
+      const borrowings = [...(u.borrowings?.current || []), ...(u.borrowings?.history || [])];
+      history.innerHTML = "<h3>Borrowings</h3>" + (borrowings.map(b =>
+        "<p>" + esc(b.book_title) + " · " + esc(b.status) + "</p>").join("") || "<p>No borrowings.</p>") +
+        "<h3>Reservations</h3>" + ((u.reservations || []).map(r =>
+          "<p>" + esc(r.book_title) + " · " + esc(r.status) + "</p>").join("") || "<p>No reservations.</p>");
+      show("detailsModal");
     });
     filterEvents(["borrowerSearch", "statusFilter"], draw); draw();
   }
@@ -181,7 +218,10 @@
     const names = new Map(users.map(u => [u.id, u.full_name]));
     let selected;
     function draw() {
-      const overdue = b => b.status === "Borrowed" && b.due_date < new Date().toISOString().slice(0, 10);
+      const today = new Date();
+      const localDate = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")].join("-");
+      const overdue = b => b.status === "Borrowed" && b.due_date < localDate;
       put("totalRecords", records.length); put("activeRecords", records.filter(b => b.status === "Borrowed").length);
       put("overdueRecords", records.filter(overdue).length); put("returnedRecords", records.filter(b => b.status === "Returned").length);
       const filtered = records.filter(b => matches([b.id, names.get(b.user), b.book_title].join(" "), value("recordSearch")) &&
@@ -190,7 +230,7 @@
       put("recordsCount", filtered.length + " records");
       table("borrowingTableBody", filtered.map(b => row([
         cell(b.id), cell(names.get(b.user) || b.user), cell(b.book_title), cell(date(b.borrowing_date)),
-        cell(date(b.due_date)), cell(date(b.return_date)), "<td>" + statusBadge(b.status) + "</td>",
+        cell(date(b.due_date)), cell(date(b.return_date)), "<td>" + statusBadge(overdue(b) ? "Overdue" : b.status) + "</td>",
         "<td>" + (b.status === "Borrowed" ? action("return", b.id, "Return") :
           b.status === "Pending" ? action("approve", b.id, "Approve") : "-") + "</td>"
       ])), "emptyState");
