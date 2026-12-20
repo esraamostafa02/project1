@@ -46,32 +46,74 @@ document.addEventListener("DOMContentLoaded", function () {
     function readStorage(key, fallback) {
         try {
             const saved = localStorage.getItem(key);
-            return saved ? JSON.parse(saved) : fallback;
+            return saved !== null ? JSON.parse(saved) : fallback;
         } catch (error) {
             console.error(`Could not read ${key}:`, error);
             return fallback;
         }
     }
 
+    function normalizeBorrowers(records) {
+        if (!Array.isArray(records)) return [];
+
+        return records.map((borrower, index) => ({
+            ...borrower,
+
+            // Support both frontend and database field names.
+            userId: Number(
+                borrower.userId ??
+                borrower.User_ID ??
+                borrower.idNumber ??
+                index + 1
+            ),
+
+            id: borrower.id ||
+                borrower.Borrower_ID ||
+                `BR${String(index + 1).padStart(3, "0")}`,
+
+            name: borrower.name ||
+                borrower.Full_Name ||
+                borrower.fullName ||
+                "Unknown Borrower",
+
+            email: borrower.email ||
+                borrower.Email_Address ||
+                borrower.Email_Addres ||
+                "",
+
+            registrationDate: borrower.registrationDate ||
+                borrower.Registration_Date ||
+                "",
+
+            status: borrower.status || "active"
+        }));
+    }
+
+    function loadBorrowers() {
+        const savedBorrowers = readStorage(BORROWERS_KEY, null);
+
+        if (!Array.isArray(savedBorrowers)) {
+            borrowers = normalizeBorrowers(defaultBorrowers);
+            saveBorrowers();
+            return;
+        }
+
+        borrowers = normalizeBorrowers(savedBorrowers);
+    }
+
     function saveBorrowers() {
-        localStorage.setItem(BORROWERS_KEY, JSON.stringify(borrowers));
+        try {
+            localStorage.setItem(
+                BORROWERS_KEY,
+                JSON.stringify(borrowers)
+            );
+        } catch (error) {
+            console.error("Could not save borrowers:", error);
+        }
     }
 
-    let borrowers = readStorage(BORROWERS_KEY, null);
-
-    if (!Array.isArray(borrowers)) {
-        borrowers = defaultBorrowers.map(borrower => ({ ...borrower }));
-        saveBorrowers();
-    }
-
-    // Keep a numeric User_ID for compatibility with borrowing records.
-    borrowers = borrowers.map((borrower, index) => ({
-        ...borrower,
-        userId: Number(borrower.userId ?? index + 1),
-        id: borrower.id || `BR${String(index + 1).padStart(3, "0")}`,
-        status: borrower.status || "active"
-    }));
-
+    let borrowers = [];
+    loadBorrowers();
     saveBorrowers();
 
     function escapeHTML(value) {
@@ -349,14 +391,22 @@ document.addEventListener("DOMContentLoaded", function () {
             event.key === BORROWINGS_KEY ||
             event.key === RESERVATIONS_KEY
         ) {
-            borrowers = readStorage(BORROWERS_KEY, defaultBorrowers);
+            loadBorrowers();
             renderAll();
         }
     });
 
+    // Refresh when returning to this page
     window.addEventListener("focus", function () {
-        borrowers = readStorage(BORROWERS_KEY, defaultBorrowers);
+        loadBorrowers();
         renderAll();
+    });
+
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+            loadBorrowers();
+            renderAll();
+        }
     });
 
     renderAll();
