@@ -19,6 +19,18 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Register a reader account
 
 The pages use session authentication and CSRF protection. Open them through Django so the browser receives the session and CSRF cookies. Book data is stored in the local SQLite database.
 
+## Load the shared book catalog
+
+After migrating, run the following from `backend` if the books table is empty
+
+```bash
+python manage.py load_library_books
+```
+
+The command imports `books/fixtures/library_books.json`, containing 50 book records and their original copy counts. It stops if any books already exist, preserving the existing catalog. The fixture contains no user accounts or borrowing and reservation records.
+
+If you use the portable Python provided in the local workspace, replace `python` with its executable path.
+
 ## Connected features
 
 - Shared pages register, log in and redirect by role, and log out.
