@@ -77,7 +77,7 @@
 /* STATS */
 
 .reservation-stats {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     margin-bottom: 28px;
 }
 
@@ -101,15 +101,9 @@
     color: var(--warning);
 }
 
-.reservation-approved-icon,
-.reservation-completed-icon {
-    background: var(--success-bg);
-    color: var(--success);
-}
-
-.reservation-cancelled-icon {
-    background: var(--danger-bg);
-    color: var(--danger);
+.reservation-approved-icon {
+    background: #E9EDF0;
+    color: var(--secondary);
 }
 
 /* RECORDS PANEL */
@@ -374,16 +368,6 @@
     color: var(--secondary);
 }
 
-.status.completed {
-    background: var(--success-bg);
-    color: var(--success);
-}
-
-.status.cancelled {
-    background: var(--danger-bg);
-    color: var(--danger);
-}
-
 /* ACTIONS */
 
 .reservation-actions {
@@ -419,15 +403,6 @@
 
 .table-action.approve-action:hover {
     background: var(--success-bg);
-}
-
-.table-action.cancel-action {
-    color: var(--danger);
-    border-color: #F0D8D5;
-}
-
-.table-action.cancel-action:hover {
-    background: var(--danger-bg);
 }
 
 /* EMPTY STATE */

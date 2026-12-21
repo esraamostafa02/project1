@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,7 +13,6 @@
 <body>
 
     <div class="dashboard-layout">
-
 
         <aside class="sidebar" id="sidebar">
             <div class="brand">
@@ -169,7 +169,7 @@
                         <h2>Reservations Overview</h2>
                         <p>
                             Monitor reservation requests, review member activity,
-                            and approve or cancel pending reservations.
+                            and approve pending reservations.
                         </p>
                     </div>
                     <div class="reservation-intro-icon">▣</div>
@@ -203,24 +203,6 @@
                         </div>
                         <h2 id="approvedReservations">0</h2>
                         <p>Approved requests</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-top">
-                            <span>Completed</span>
-                            <div class="stat-icon reservation-completed-icon">✓</div>
-                        </div>
-                        <h2 id="completedReservations">0</h2>
-                        <p>Successfully completed</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-top">
-                            <span>Cancelled</span>
-                            <div class="stat-icon reservation-cancelled-icon">×</div>
-                        </div>
-                        <h2 id="cancelledReservations">0</h2>
-                        <p>Cancelled requests</p>
                     </div>
 
                 </div>
@@ -257,8 +239,6 @@
                                 <option value="all">All statuses</option>
                                 <option value="Pending">Pending</option>
                                 <option value="Approved">Approved</option>
-                                <option value="Completed">Completed</option>
-                                <option value="Cancelled">Cancelled</option>
                             </select>
                         </div>
 
@@ -310,14 +290,16 @@
 
     <!-- DETAILS AND EDIT MODAL -->
     <div class="modal-overlay" id="reservationModal" aria-hidden="true">
-        <div class="modal reservation-modal" role="dialog" aria-modal="true" aria-labelledby="reservationModalTitle">
+        <div class="modal reservation-modal" role="dialog" aria-modal="true"
+            aria-labelledby="reservationModalTitle">
 
             <div class="reservation-modal-header">
                 <div>
                     <p class="eyebrow">RESERVATION INFORMATION</p>
                     <h2 id="reservationModalTitle">Reservation Details</h2>
                 </div>
-                <button type="button" class="modal-close-btn" id="closeReservationModal" aria-label="Close">×</button>
+                <button type="button" class="modal-close-btn" id="closeReservationModal"
+                    aria-label="Close">×</button>
             </div>
 
             <div class="reservation-details">
@@ -351,8 +333,6 @@
                     <select id="editReservationStatus" class="status-edit-select">
                         <option value="Pending">Pending</option>
                         <option value="Approved">Approved</option>
-                        <option value="Completed">Completed</option>
-                        <option value="Cancelled">Cancelled</option>
                     </select>
                 </div>
             </div>
