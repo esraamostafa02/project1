@@ -8,6 +8,7 @@ venv/
 
 # Django database
 db.sqlite3
+/backend/staticfiles/
 
 # Environment variables
 .env

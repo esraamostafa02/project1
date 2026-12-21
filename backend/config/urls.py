@@ -17,8 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from . import pages
+from .health import healthz
 
 urlpatterns = [
+    path('healthz/', healthz, name='healthz'),
     path('', pages.home, name='site-home'),
     path('admin-dashboard/', pages.admin_dashboard),
     path('dashboard/', pages.user_dashboard),

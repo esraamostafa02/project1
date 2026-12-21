@@ -49,3 +49,9 @@ python manage.py makemigrations --check --dry-run
 ```
 
 The integration tests cover page access, session and CSRF handling, role restrictions, borrowing approval and return, and reservation approval.
+
+## CI/CD and deployment
+
+GitHub Actions runs tests on pushes and pull requests, then checks production settings, migrations and static files against PostgreSQL. Render deployment is opt-in and runs only for the tested `main` commit.
+
+See [the deployment guide](docs/deployment.md) for Render setup, GitHub secrets and the first deployment.
