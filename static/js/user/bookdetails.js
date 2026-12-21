@@ -93,6 +93,13 @@ document.addEventListener("DOMContentLoaded", function () {
         reserveButton.style.display = available
             ? "none"
             : "inline-block";
+        borrowButton.style.display = available
+            ? "inline-block"
+            : "none";
+
+        reserveButton.style.display = available
+            ? "none"
+            : "inline-block";
 
         document.title = book.title + " | OpenShelf";
 
