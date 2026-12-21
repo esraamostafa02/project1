@@ -12,6 +12,7 @@
 
 <body>
 
+    <!-- Navigation Bar -->
     <header class="navbar">
         <a href="home.html" class="logo">OpenShelf</a>
 
@@ -19,9 +20,12 @@
             <a href="home.html">Home</a>
             <a href="home.html#about">About</a>
             <a href="bookcatalog.html" class="active">Books</a>
+            <a href="myborrowedbooks.html">My Borrowed Books</a>
+            <a href="myreservationhistory.html">Reservation History</a>
         </nav>
     </header>
 
+    <!-- Book Details -->
     <main class="details-container">
 
         <a href="bookcatalog.html" class="back-link">
@@ -55,10 +59,18 @@
                     <span id="bookAvailability"></span>
                 </div>
 
-<a href="#" id="borrowBookBtn" class="borrow-btn" style="display: none;">
-    Borrow This Book
-</a>
+                <!-- Book Actions -->
+                <div class="book-actions">
 
+                    <a href="#" id="borrowBookBtn" class="borrow-btn" style="display: none;">
+                        Borrow This Book
+                    </a>
+
+                    <button id="reserveBookBtn" class="reserve-btn" style="display: none;">
+                        Reserve This Book
+                    </button>
+
+                </div>
 
             </div>
 
@@ -66,10 +78,12 @@
 
     </main>
 
+    <!-- Footer -->
     <footer class="footer">
         <p>© 2026 OpenShelf. All Rights Reserved.</p>
     </footer>
 
+    <script src="../../static/js/user/demo-books.js"></script>
     <script src="../../static/js/user/bookdetails.js"></script>
 
 </body>

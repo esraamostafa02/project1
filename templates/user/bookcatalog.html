@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +10,7 @@
 </head>
 <body>
 
+    <!-- Navigation Bar -->
     <header class="navbar">
         <a href="home.html" class="logo">OpenShelf</a>
 
@@ -16,9 +18,12 @@
             <a href="home.html">Home</a>
             <a href="home.html#about">About</a>
             <a href="bookcatalog.html" class="active">Books</a>
+            <a href="myborrowedbooks.html">My Borrowed Books</a>
+            <a href="myreservationhistory.html">Reservation History</a>
         </nav>
     </header>
 
+    <!-- Catalog Hero -->
     <section class="catalog-hero">
         <p class="small-heading">EXPLORE OUR COLLECTION</p>
         <h1>Discover Your Next Favorite Book</h1>
@@ -28,6 +33,7 @@
         </p>
     </section>
 
+    <!-- Main Content -->
     <main class="catalog-container">
 
         <div class="catalog-heading">
@@ -39,6 +45,7 @@
             <span id="bookCount">6 Books</span>
         </div>
 
+        <!-- Search and Filter -->
         <div class="filter-section">
 
             <div class="search-box">
@@ -64,6 +71,7 @@
             No books found.
         </p>
 
+        <!-- Books Grid -->
         <section class="books-grid" id="booksGrid">
 
             <!-- Book 1 -->
@@ -202,10 +210,12 @@
 
     </main>
 
+    <!-- Footer -->
     <footer class="footer">
         <p>© 2026 OpenShelf. All Rights Reserved.</p>
     </footer>
 
+    <script src="../../static/js/user/demo-books.js"></script>
     <script src="../../static/js/user/bookcatalog.js"></script>
 
 </body>
