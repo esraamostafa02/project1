@@ -1,24 +1,14 @@
+
+
 # OpenShelf
 
 ## Project Overview
 
-## Features
+OpenShelf is an online library management system designed to make library services easier for users and administrators.
 
-## Technologies Used
+Users can browse books, search and filter the catalog, view book details, borrow available books, reserve unavailable books, and track their borrowing and reservation history.
 
-## Project Structure
-
-## Installation and Setup
-
-## How to Run the Project# OpenShelf
-
-## Project Overview
-
-OpenShelf is an Online Library Management System developed to simplify library operations and improve the experience of both library users and administrators.
-
-The system allows users to browse books, search for specific titles, borrow available books, reserve unavailable books, and track their borrowing and reservation history.
-
-Administrators can manage books, borrowers, borrowing operations, reservations, overdue books, fines, and reports through an administration interface.
+Administrators can manage books, borrowers, borrowing and returning operations, reservations, overdue books, fines, and library reports.
 
 ## Features
 
@@ -35,14 +25,14 @@ Administrators can manage books, borrowers, borrowing operations, reservations, 
 
 ### Admin Features
 - Admin Dashboard.
-- Books Management.
-- Borrowers Management.
-- Borrowing and Returning Management.
-- Reservation Management.
-- Overdue Books Management.
-- Fine Management.
-- Reports and Statistics.
-- Reports Export.
+- Manage Books.
+- Manage Borrowers.
+- Manage Borrowing and Returning Operations.
+- Manage Book Reservations.
+- Track Overdue Books.
+- Manage Fines.
+- View Reports and Statistics.
+- Export Reports.
 
 ## Technologies Used
 
@@ -72,52 +62,41 @@ OpenShelf/
 │
 ├── backend/
 │   ├── manage.py
-│   ├── requirements.txt
-│   └── ...
+│   └── requirements.txt
 │
 ├── static/
 │   ├── css/
-│   ├── js/
-│   └── ...
+│   └── js/
 │
 ├── templates/
-│   └── ...
+│
+├── docs/
 │
 ├── .gitignore
 └── README.md
 ```
 
-- `backend/`: Contains the Django backend application.
-- `static/`: Contains CSS, JavaScript, and other frontend resources.
-- `templates/`: Contains HTML templates.
-- `.github/workflows/`: Contains GitHub Actions workflow files.
-
 ## Installation and Setup
 
-### Prerequisites
-- Python 3.12
-- Git
-- Visual Studio Code
-
-### 1. Clone the Repository
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/esraamostafa02/project1.git
 ```
 
-### 2. Navigate to the Backend Directory
+2. Navigate to the backend directory:
 
 ```bash
 cd project1/backend
 ```
 
-### 3. Install Dependencies
+3. Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Apply Database Migrations
+4. Apply database migrations:
 
 ```bash
 python manage.py migrate
@@ -125,53 +104,55 @@ python manage.py migrate
 
 ## How to Run the Project
 
-Navigate to the backend directory and run:
+### Run the Backend
+
+From the `backend` directory, execute:
 
 ```bash
 python manage.py runserver
 ```
 
-The Django development server will be available at:
+The backend will be available at:
 
 ```text
 http://127.0.0.1:8000/
 ```
 
-The frontend can be accessed through the configured frontend development environment.
+### Run the Frontend
+
+Open the project in Visual Studio Code and use the Live Server extension to run the frontend pages locally.
 
 ## Testing
 
-The project includes testing activities to verify backend functionality and system behavior.
+The project includes a testing and continuous integration workflow using GitHub Actions.
 
-GitHub Actions is used to automate checks when changes are pushed or Pull Requests are created.
+The workflow is used to check the Django backend during development.
 
 ## Deployment
 
-The project is currently developed and tested in a local development environment.
-
-Deployment information will be added when a production environment is configured.
+OpenShelf is currently running in a local development environment and has not yet been deployed to a production server.
 
 ## Documentation
 
-Project documentation is maintained in the `docs/` directory and includes:
+Project documentation is available in the `docs/` directory, including:
 
 - Software Requirements Specification (SRS).
 - Technical Documentation.
 - UML Diagrams.
-- Testing Documentation.
 - Project Management Documentation.
 - Product Backlog.
 
 ## Team Members
 
-OpenShelf is developed by a team of six members.
+| Member | Name | Role |
+|---|---|---|
+| Member 1 | Mayar Ahmed | Admin Frontend Developer |
+| Member 2 | Esraa Mostafa | User Frontend Developer |
+| Member 3 | Mahmoud Emad | Database Developer |
+| Member 4 | Youssef Mohamed | Core Backend Developer |
+| Member 5 | Abdallah Ebrahem | Authentication & User Backend Developer |
 
-Team member names and responsibilities will be listed here.
+## Repository
 
-## Testing
+[OpenShelf – GitHub Repository](https://github.com/esraamostafa02/project1)
 
-## Deployment
-
-## Documentation
-
-## Team Members
