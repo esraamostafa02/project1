@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
@@ -153,6 +154,8 @@ body {
     font-size: 15px;
 }
 
+/* Availability */
+
 .availability-section {
     margin-top: 30px;
     display: flex;
@@ -176,6 +179,52 @@ body {
     background-color: #F7E5E3;
     color: #A6423A;
 }
+
+/* Book Action Buttons */
+
+.book-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.borrow-btn,
+.reserve-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.borrow-btn {
+    background-color: var(--primary-color);
+    color: var(--ivory);
+    border: none;
+}
+
+.borrow-btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.reserve-btn {
+    background-color: var(--beige);
+    color: var(--primary-color);
+    border: none;
+}
+
+.reserve-btn:hover {
+    background-color: #C2AC9B;
+    transform: translateY(-2px);
+}
+
+/* Back Button */
 
 .back-btn {
     display: inline-block;
@@ -244,22 +293,14 @@ body {
         padding: 20px;
     }
 
-}
+    .book-actions {
+        flex-direction: column;
+    }
 
-.borrow-btn {
-    display: inline-block;
-    background: #1F313B;
-    color: #ECE4D9;
-    padding: 14px 30px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.3s;
-    margin-top: 20px;
-}
+    .borrow-btn,
+    .reserve-btn {
+        text-align: center;
+        width: 100%;
+    }
 
-.borrow-btn:hover {
-    background: #2B3D47;
-    transform: translateY(-2px);
 }
