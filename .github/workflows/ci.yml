@@ -25,58 +25,58 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Debug project structure
-      - name: Debug project structure
+      # 2. Check frontend structure
+      - name: Check frontend structure
         run: |
-          echo "Current directory:"
-          pwd
+          test -d templates
+          test -d static
+          test -d static/css
+          test -d static/js
 
-          echo "Root directory contents:"
-          ls -la
+          echo "Frontend structure check passed."
 
-          echo "Git repository root:"
-          git rev-parse --show-toplevel
+      # 3. Check backend availability
+      - name: Check backend availability
+        if: ${{ hashFiles('backend/manage.py') == '' }}
+        run: echo "Backend is not available in this branch. Django checks will be skipped."
 
-          echo "Tracked project files:"
-          git ls-tree --name-only HEAD
-
-          echo "Templates directory:"
-          ls -la templates || true
-
-          echo "Static directory:"
-          ls -la static || true
-
-      # 3. Set up Python
+      # 4. Set up Python
       - name: Set up Python
+        if: ${{ hashFiles('backend/manage.py') != '' && hashFiles('backend/requirements.txt') != '' }}
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: "pip"
           cache-dependency-path: backend/requirements.txt
 
-      # 4. Install dependencies
+      # 5. Install dependencies
       - name: Install dependencies
+        if: ${{ hashFiles('backend/manage.py') != '' && hashFiles('backend/requirements.txt') != '' }}
         working-directory: backend
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # 5. Django system check
+      # 6. Django system check
       - name: Django system check
+        if: ${{ hashFiles('backend/manage.py') != '' && hashFiles('backend/requirements.txt') != '' }}
         working-directory: backend
         run: python manage.py check
 
-      # 6. Check migration consistency
+      # 7. Check migration consistency
       - name: Check migrations
+        if: ${{ hashFiles('backend/manage.py') != '' && hashFiles('backend/requirements.txt') != '' }}
         working-directory: backend
         run: python manage.py makemigrations --check --dry-run
 
-      # 7. Apply database migrations
+      # 8. Apply database migrations
       - name: Apply migrations
+        if: ${{ hashFiles('backend/manage.py') != '' && hashFiles('backend/requirements.txt') != '' }}
         working-directory: backend
         run: python manage.py migrate --noinput
 
-      # 8. Run Django tests
+      # 9. Run Django tests
       - name: Run tests
+        if: ${{ hashFiles('backend/manage.py') != '' && hashFiles('backend/requirements.txt') != '' }}
         working-directory: backend
         run: python manage.py test
