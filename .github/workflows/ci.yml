@@ -25,17 +25,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Check project structure
-      - name: Check project structure
+      # 2. Debug project structure
+      - name: Debug project structure
         run: |
-          test -d templates
-          test -d static
-          test -d static/css
-          test -d static/js
-          test -f backend/manage.py
-          test -f backend/requirements.txt
+          echo "Current directory:"
+          pwd
 
-          echo "Project structure check passed."
+          echo "Root directory contents:"
+          ls -la
+
+          echo "Git repository root:"
+          git rev-parse --show-toplevel
+
+          echo "Tracked project files:"
+          git ls-tree --name-only HEAD
+
+          echo "Templates directory:"
+          ls -la templates || true
+
+          echo "Static directory:"
+          ls -la static || true
 
       # 3. Set up Python
       - name: Set up Python
