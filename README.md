@@ -52,6 +52,6 @@ The integration tests cover page access, session and CSRF handling, role restric
 
 ## CI/CD and deployment
 
-GitHub Actions runs tests on pushes and pull requests, then checks production settings, migrations and static files against PostgreSQL. Render deployment is opt-in and runs only for the tested `main` commit.
+GitHub Actions runs tests on pushes and pull requests, then checks production settings, migrations and static files against PostgreSQL. Heroku deployment is opt-in and runs only for the tested `main` commit.
 
-See [the deployment guide](docs/deployment.md) for Render setup, GitHub secrets and the first deployment.
+See [the Heroku student deployment guide](docs/heroku-students.md) for setup, GitHub secrets and the first deployment.
