@@ -1,0 +1,350 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-29T16:28:18+00:00" agent="OpenAI" version="24.7.17" type="device">
+  <diagram id="page1" name="Sequence - Borrow a Book">
+    <mxGraphModel dx="2600" dy="2320" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="2320" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="LIBRARY MANAGEMENT SYSTEM" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=28;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="600" y="22" width="1400" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Sequence Diagram — Borrow a Book (implemented workflow; SRS gaps noted)" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="600" y="70" width="1400" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="&lt;div style=&quot;font-family:Arial;text-align:center;&quot;&gt;&lt;b&gt;Member&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;color:#64748B;&quot;&gt;Actor&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=2;fontFamily=Arial;fontSize=15;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="33" y="145" width="224" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#94A3B8;endArrow=none;endFill=1;startArrow=none;fontSize=14;fontColor=#94A3B8;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="233" as="sourcePoint" />
+            <mxPoint x="145" y="2050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6" value="&lt;div style=&quot;font-family:Arial;text-align:center;&quot;&gt;&lt;b&gt;Web UI&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;color:#64748B;&quot;&gt;Frontend&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFEFF;strokeColor=#64748B;strokeWidth=2;fontFamily=Arial;fontSize=15;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="318" y="145" width="224" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#94A3B8;endArrow=none;endFill=1;startArrow=none;fontSize=14;fontColor=#94A3B8;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="233" as="sourcePoint" />
+            <mxPoint x="430" y="2050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" value="&lt;div style=&quot;font-family:Arial;text-align:center;&quot;&gt;&lt;b&gt;Django View&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;color:#64748B;&quot;&gt;borrowing_list / approve_borrowing_request&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFEFF;strokeColor=#64748B;strokeWidth=2;fontFamily=Arial;fontSize=15;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="603" y="145" width="224" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#94A3B8;endArrow=none;endFill=1;startArrow=none;fontSize=14;fontColor=#94A3B8;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="233" as="sourcePoint" />
+            <mxPoint x="715" y="2050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10" value="&lt;div style=&quot;font-family:Arial;text-align:center;&quot;&gt;&lt;b&gt;Auth / Permissions&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;color:#64748B;&quot;&gt;IsAuthenticated / IsAdminRole&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFEFF;strokeColor=#64748B;strokeWidth=2;fontFamily=Arial;fontSize=15;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="888" y="145" width="224" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#94A3B8;endArrow=none;endFill=1;startArrow=none;fontSize=14;fontColor=#94A3B8;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1000" y="233" as="sourcePoint" />
+            <mxPoint x="1000" y="2050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="12" value="&lt;div style=&quot;font-family:Arial;text-align:center;&quot;&gt;&lt;b&gt;Borrowing Service&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;color:#64748B;&quot;&gt;create_borrowing / approve_borrowing&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;fontFamily=Arial;fontSize=15;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1173" y="145" width="224" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#94A3B8;endArrow=none;endFill=1;startArrow=none;fontSize=14;fontColor=#94A3B8;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1285" y="233" as="sourcePoint" />
+            <mxPoint x="1285" y="2050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="14" value="&lt;div style=&quot;font-family:Arial;text-align:center;&quot;&gt;&lt;b&gt;Book Model&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;color:#64748B;&quot;&gt;books.Book&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;fontFamily=Arial;fontSize=15;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1458" y="145" width="224" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#94A3B8;endArrow=none;endFill=1;startArrow=none;fontSize=14;fontColor=#94A3B8;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1570" y="233" as="sourcePoint" />
+            <mxPoint x="1570" y="2050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="16" value="&lt;div style=&quot;font-family:Arial;text-align:center;&quot;&gt;&lt;b&gt;Borrowing Model&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;color:#64748B;&quot;&gt;borrowing.Borrowing&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;fontFamily=Arial;fontSize=15;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1743" y="145" width="224" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#94A3B8;endArrow=none;endFill=1;startArrow=none;fontSize=14;fontColor=#94A3B8;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1855" y="233" as="sourcePoint" />
+            <mxPoint x="1855" y="2050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" value="&lt;div style=&quot;font-family:Arial;text-align:center;&quot;&gt;&lt;b&gt;SQLite Database&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;color:#64748B;&quot;&gt;db.sqlite3&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;fontFamily=Arial;fontSize=15;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2028" y="145" width="224" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#94A3B8;endArrow=none;endFill=1;startArrow=none;fontSize=14;fontColor=#94A3B8;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2140" y="233" as="sourcePoint" />
+            <mxPoint x="2140" y="2050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" value="&lt;div style=&quot;font-family:Arial;text-align:center;&quot;&gt;&lt;b&gt;Admin&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;color:#64748B;&quot;&gt;staff / superuser&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=2;fontFamily=Arial;fontSize=15;fontColor=#1E293B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2313" y="145" width="224" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="" style="edgeStyle=none;html=1;rounded=0;strokeWidth=1.2;strokeColor=#94A3B8;endArrow=none;endFill=1;startArrow=none;fontSize=14;fontColor=#94A3B8;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2425" y="233" as="sourcePoint" />
+            <mxPoint x="2425" y="2050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="22" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEAFE;strokeColor=#5B86B5;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="708" y="320" width="14" height="1250" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEAFE;strokeColor=#5B86B5;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="993" y="355" width="14" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEAFE;strokeColor=#5B86B5;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1278" y="520" width="14" height="800" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEAFE;strokeColor=#5B86B5;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1563" y="780" width="14" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEAFE;strokeColor=#5B86B5;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1848" y="1120" width="14" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEAFE;strokeColor=#5B86B5;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="2418" y="1510" width="14" height="430" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="&lt;b&gt;A. MEMBER SUBMITS A BORROWING REQUEST&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#BFDBFE;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontColor=#1D4ED8;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="35" y="265" width="2530" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="&lt;b&gt;B. ADMIN APPROVES THE PENDING REQUEST&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#A7F3D0;strokeWidth=1.5;fontFamily=Arial;fontSize=17;fontColor=#047857;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="35" y="1390" width="2530" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="1. Click “Borrow”" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="340" as="sourcePoint" />
+            <mxPoint x="430" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="31" value="2. POST /api/borrowing/  (authenticated request)" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="395" as="sourcePoint" />
+            <mxPoint x="715" y="395" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="32" value="3. Check IsAuthenticated" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="450" as="sourcePoint" />
+            <mxPoint x="1000" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="33" value="4. User is authenticated" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1000" y="495" as="sourcePoint" />
+            <mxPoint x="715" y="495" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" value="5. create_borrowing(user_id, book_id, borrowing_date, due_date)" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="550" as="sourcePoint" />
+            <mxPoint x="1285" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="35" value="6. User.objects.get(id=user_id)" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1285" y="605" as="sourcePoint" />
+            <mxPoint x="2140" y="605" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="36" value="7. User row returned" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2140" y="650" as="sourcePoint" />
+            <mxPoint x="1285" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="37" value="8. Book.select_for_update().get(id=book_id)" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1285" y="705" as="sourcePoint" />
+            <mxPoint x="1570" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="38" value="9. SELECT Book by id" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1570" y="750" as="sourcePoint" />
+            <mxPoint x="2140" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="39" value="10. Return Book row" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2140" y="795" as="sourcePoint" />
+            <mxPoint x="1570" y="795" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="40" value="11. Book instance returned" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1570" y="840" as="sourcePoint" />
+            <mxPoint x="1285" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="41" value="&lt;b&gt;Service validation&lt;/b&gt;&lt;br/&gt;Check &lt;b&gt;available_copies &amp;gt; 0&lt;/b&gt; and &lt;b&gt;due_date &amp;gt;= borrowing_date&lt;/b&gt;. If either check fails, the service raises ValidationError." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#D97706;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#7C2D12;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="865" width="800" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="42" value="12. Create Borrowing(status=&quot;Pending&quot;)" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1285" y="985" as="sourcePoint" />
+            <mxPoint x="1855" y="985" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="43" value="13. INSERT Borrowing record" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1855" y="1030" as="sourcePoint" />
+            <mxPoint x="2140" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="44" value="14. Row inserted" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2140" y="1075" as="sourcePoint" />
+            <mxPoint x="1855" y="1075" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="45" value="15. Borrowing instance returned" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1855" y="1120" as="sourcePoint" />
+            <mxPoint x="1285" y="1120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="46" value="16. Decrease available_copies by 1; save Book" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1285" y="1165" as="sourcePoint" />
+            <mxPoint x="1570" y="1165" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="47" value="17. UPDATE Book.available_copies" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1570" y="1210" as="sourcePoint" />
+            <mxPoint x="2140" y="1210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="48" value="18. Book update saved" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2140" y="1255" as="sourcePoint" />
+            <mxPoint x="1570" y="1255" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="49" value="19. Return created Borrowing record" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1285" y="1300" as="sourcePoint" />
+            <mxPoint x="715" y="1300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="50" value="20. HTTP 201 Created + status Pending" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="1345" as="sourcePoint" />
+            <mxPoint x="430" y="1345" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="51" value="21. Show pending request" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="1378" as="sourcePoint" />
+            <mxPoint x="145" y="1378" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="52" value="22. Select “Approve”" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2425" y="1460" as="sourcePoint" />
+            <mxPoint x="430" y="1460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="53" value="23. POST /api/borrowing/{id}/approve/" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="1505" as="sourcePoint" />
+            <mxPoint x="715" y="1505" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="54" value="24. Check IsAdminRole" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="1550" as="sourcePoint" />
+            <mxPoint x="1000" y="1550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="55" value="25. Admin authorized (staff / superuser)" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1000" y="1595" as="sourcePoint" />
+            <mxPoint x="715" y="1595" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="56" value="26. approve_borrowing(borrowing_id)" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="1640" as="sourcePoint" />
+            <mxPoint x="1285" y="1640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="57" value="27. Fetch Borrowing row for update" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1285" y="1685" as="sourcePoint" />
+            <mxPoint x="1855" y="1685" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="58" value="28. SELECT Borrowing by id" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1855" y="1730" as="sourcePoint" />
+            <mxPoint x="2140" y="1730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="59" value="29. Return Borrowing row" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2140" y="1775" as="sourcePoint" />
+            <mxPoint x="1855" y="1775" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="60" value="30. Pending status confirmed" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1855" y="1820" as="sourcePoint" />
+            <mxPoint x="1285" y="1820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="61" value="31. Set status=&quot;Borrowed&quot; and save" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1285" y="1865" as="sourcePoint" />
+            <mxPoint x="1855" y="1865" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="62" value="32. UPDATE Borrowing.status only" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=block;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1855" y="1910" as="sourcePoint" />
+            <mxPoint x="2140" y="1910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="63" value="33. Update saved" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2140" y="1955" as="sourcePoint" />
+            <mxPoint x="1855" y="1955" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="64" value="34. Return updated Borrowing record" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1285" y="2000" as="sourcePoint" />
+            <mxPoint x="715" y="2000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="65" value="35. HTTP 200 OK" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="715" y="2040" as="sourcePoint" />
+            <mxPoint x="430" y="2040" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="66" value="36. Display Borrowed status" style="edgeStyle=none;html=1;rounded=0;strokeWidth=2;strokeColor=#047857;endArrow=open;endFill=1;startArrow=none;fontSize=14;fontColor=#047857;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="2075" as="sourcePoint" />
+            <mxPoint x="2425" y="2075" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="67" value="&lt;b&gt;Alternate outcome during request creation&lt;/b&gt;&lt;br/&gt;If &lt;b&gt;available_copies &amp;lt;= 0&lt;/b&gt; or the due date is invalid, create_borrowing() raises ValidationError and the API returns &lt;b&gt;HTTP 400&lt;/b&gt;. No Borrowing record is created and stock is not changed. Reservation creation is a separate endpoint; the borrowing endpoint does not create a reservation automatically." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#D97706;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#7C2D12;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="55" y="2180" width="1180" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="68" value="&lt;b&gt;Important stock behavior&lt;/b&gt;&lt;br/&gt;The code decreases &lt;b&gt;available_copies&lt;/b&gt; when the request is created as Pending. Admin approval only changes Pending → Borrowed; it does &lt;b&gt;not&lt;/b&gt; decrease stock again." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#334155;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="2180" width="760" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="69" value="&lt;b&gt;SRS gap&lt;/b&gt;&lt;br/&gt;SRS requires Approve / Reject. The supplied backend implements approval only; no Reject Borrowing view or URL was found. The SRS calls the approved state “Approved”, while the backend changes the state to “Borrowed”." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#D97706;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#7C2D12;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="2060" y="2180" width="500" height="115" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

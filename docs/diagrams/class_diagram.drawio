@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-29T16:28:18+00:00" agent="OpenAI" version="24.7.17" type="device">
+  <diagram id="page1" name="Class Diagram">
+    <mxGraphModel dx="1750" dy="1180" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="LIBRARY MANAGEMENT SYSTEM" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=28;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="400" y="25" width="950" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Class Diagram — based on the supplied Django models and services" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="400" y="72" width="950" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="&lt;div style=&quot;font-family:Arial;color:#253247;&quot;&gt;&lt;div style=&quot;background-color:#F2C078;padding:10px;text-align:center;border-bottom:1px solid #C27A4B;&quot;&gt;&lt;b style=&quot;font-size:18px;&quot;&gt;User&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;&quot;&gt;«Django built-in auth.User»&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;padding:5px 0;&quot;&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ id: BigAutoField (implicit)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ username: CharField&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ password: CharField (hashed)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ email: EmailField&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ first_name: CharField&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ last_name: CharField&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ is_staff: BooleanField&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ is_superuser: BooleanField&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ is_active: BooleanField&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ date_joined: DateTimeField&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ role: computed (admin / user)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C27A4B;strokeWidth=2;align=left;verticalAlign=top;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#253247;" vertex="1" parent="1">
+          <mxGeometry x="85" y="300" width="435" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="&lt;div style=&quot;font-family:Arial;color:#253247;&quot;&gt;&lt;div style=&quot;background-color:#F2C078;padding:10px;text-align:center;border-bottom:1px solid #C27A4B;&quot;&gt;&lt;b style=&quot;font-size:18px;&quot;&gt;Borrowing&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;&quot;&gt;«Django model»&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;padding:5px 0;&quot;&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ id: BigAutoField (implicit)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ user: FK → User (CASCADE)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ book: FK → Book (CASCADE)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ borrowing_date: DateField&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ due_date: DateField&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ return_date: DateField (null=True, blank=True)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ status: CharField(20), default=&quot;Borrowed&quot; (model default)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;&lt;i&gt;Actual service values: Pending, Borrowed, Returned, Cancelled&lt;/i&gt;&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;&lt;i&gt;create_borrowing() explicitly sets Pending; SRS uses Approved / Rejected instead of Borrowed / Returned&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #C27A4B;margin-top:3px;padding-top:3px;&quot;&gt;&lt;div style=&quot;padding:4px 11px;&quot;&gt;+ __str__(): str&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C27A4B;strokeWidth=2;align=left;verticalAlign=top;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#253247;" vertex="1" parent="1">
+          <mxGeometry x="645" y="125" width="480" height="465" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="&lt;div style=&quot;font-family:Arial;color:#253247;&quot;&gt;&lt;div style=&quot;background-color:#F2C078;padding:10px;text-align:center;border-bottom:1px solid #C27A4B;&quot;&gt;&lt;b style=&quot;font-size:18px;&quot;&gt;Book&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;&quot;&gt;«Django model»&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;padding:5px 0;&quot;&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ id: BigAutoField (implicit)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ title: CharField(200)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ author: CharField(100)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ category: CharField(100)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ description: TextField (blank=True)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ total_copies: PositiveIntegerField = 1&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ available_copies: PositiveIntegerField = 1&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #C27A4B;margin-top:3px;padding-top:3px;&quot;&gt;&lt;div style=&quot;padding:4px 11px;&quot;&gt;+ __str__(): str&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C27A4B;strokeWidth=2;align=left;verticalAlign=top;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#253247;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="345" width="425" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="&lt;div style=&quot;font-family:Arial;color:#253247;&quot;&gt;&lt;div style=&quot;background-color:#F2C078;padding:10px;text-align:center;border-bottom:1px solid #C27A4B;&quot;&gt;&lt;b style=&quot;font-size:18px;&quot;&gt;Reservation&lt;/b&gt;&lt;br/&gt;&lt;span style=&quot;font-size:12px;&quot;&gt;«Django model»&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;padding:5px 0;&quot;&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ id: BigAutoField (implicit)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ user: FK → User (CASCADE)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ book: FK → Book (CASCADE)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ reservation_date: DateField (auto_now_add)&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;+ status: CharField(20), default=&quot;Pending&quot;&lt;/div&gt;&lt;div style=&quot;padding:4px 11px;line-height:1.35;&quot;&gt;&lt;i&gt;Actual choices: Pending, Approved&lt;br/&gt;SRS additionally specifies Rejected and Cancelled, which are not implemented&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #C27A4B;margin-top:3px;padding-top:3px;&quot;&gt;&lt;div style=&quot;padding:4px 11px;&quot;&gt;+ __str__(): str&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C27A4B;strokeWidth=2;align=left;verticalAlign=top;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#253247;" vertex="1" parent="1">
+          <mxGeometry x="645" y="710" width="480" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#64748B;strokeWidth=2;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="405" />
+              <mxPoint x="600" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#64748B;strokeWidth=2;" edge="1" parent="1" source="6" target="5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="400" />
+              <mxPoint x="1150" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#64748B;strokeWidth=2;" edge="1" parent="1" source="4" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="650" />
+              <mxPoint x="600" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#64748B;strokeWidth=2;" edge="1" parent="1" source="6" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="650" />
+              <mxPoint x="1150" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="12" value="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="515" y="390" width="50" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="0..*" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="585" y="390" width="50" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="385" width="50" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="0..*" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="385" width="50" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="515" y="830" width="50" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="0..*" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="585" y="855" width="50" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="830" width="50" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="0..*" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="855" width="50" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="&lt;b&gt;Relationship multiplicity&lt;/b&gt;&lt;br/&gt;• One User can have zero or many Borrowing records.&lt;br/&gt;• One User can have zero or many Reservation records.&lt;br/&gt;• One Book can have zero or many Borrowing records.&lt;br/&gt;• One Book can have zero or many Reservation records.&lt;br/&gt;Each Borrowing / Reservation refers to exactly one User and one Book." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#334155;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="85" y="820" width="435" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="&lt;b&gt;Implementation / SRS comparison&lt;/b&gt;&lt;br/&gt;• No AUTH_USER_MODEL override is configured; Django built-in User is used.&lt;br/&gt;• Admin is derived from &lt;b&gt;is_staff&lt;/b&gt; or &lt;b&gt;is_superuser&lt;/b&gt;; no separate Role model or role field exists in the database.&lt;br/&gt;• Book has no &lt;b&gt;cover_image&lt;/b&gt; field.&lt;br/&gt;• Borrowing model default is &lt;b&gt;Borrowed&lt;/b&gt;, while create_borrowing() explicitly creates &lt;b&gt;Pending&lt;/b&gt; records. Actual service statuses: Pending, Borrowed, Returned, Cancelled. SRS statuses: Pending, Approved, Rejected, Cancelled.&lt;br/&gt;• Reservation actual statuses: Pending, Approved. SRS also requires Rejected and Cancelled.&lt;br/&gt;• Cascade deletion is configured for User / Book foreign keys on Borrowing and Reservation." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#D97706;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#7C2D12;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="770" width="425" height="290" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

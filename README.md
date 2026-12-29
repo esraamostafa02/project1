@@ -1,47 +1,178 @@
-# OpenShelf
+# OpenShelf – Online Library Management System
 
-Django and Django REST Framework provide the API and serve the shared, user and admin pages from one origin.
+## Project Overview
 
-## Run locally
+OpenShelf is an online library management system designed to simplify library services for users and administrators.
 
-Use Python 3.12 or newer. From the repository root in PowerShell
+Users can browse books, search and filter the catalog, view book details, borrow available books, reserve unavailable books, and track their borrowing and reservation history.
+
+Administrators can manage books, borrowers, borrowing requests, reservations, returns, overdue records, and library reports.
+
+## Features
+
+### User Features
+- User Registration and Login.
+- Browse the Book Catalog.
+- Search and Filter Books.
+- View Book Details and Availability.
+- Borrow Available Books.
+- Reserve Unavailable Books.
+- View My Borrowed Books.
+- Cancel Pending Borrowing Requests.
+- View Reservation History.
+
+### Admin Features
+- Admin Dashboard.
+- Manage Books.
+- Manage Borrowers.
+- View and Manage Borrowing Requests.
+- Approve and Reject Borrowing Requests.
+- Manage Book Reservations.
+- Approve and Reject Reservations.
+- Record Book Returns.
+- Track Overdue Books.
+- View Dashboard Statistics and Reports.
+
+## Technologies Used
+
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+
+### Backend
+- Python
+- Django
+- Django REST Framework
+- REST APIs
+
+### Database
+- SQLite (local development)
+
+### Tools
+- Git and GitHub
+- GitHub Actions
+- GitHub Projects
+- Visual Studio Code
+
+## Project Structure
+
+```text
+OpenShelf/
+│
+├── .github/
+│   └── workflows/
+│
+├── backend/
+│   ├── manage.py
+│   ├── books/
+│   ├── borrowing/
+│   ├── reservations/
+│   ├── accounts/
+│   └── reports/
+│
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── assets/
+│
+├── templates/
+│
+├── docs/
+│   ├── diagrams/
+│   ├── scrum/
+│   └── ...
+│
+├── manage.py
+├── requirements.txt
+├── Procfile
+├── .gitignore
+└── README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
+- Python 3.12 or newer.
+- Git.
+- Visual Studio Code (recommended).
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/esraamostafa02/project1.git
+cd project1
+```
+
+### 2. Create a Virtual Environment
+
+On Windows PowerShell:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-Set-Location backend
+```
+
+### 3. Install Dependencies
+
+From the repository root:
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+```
+
+### 4. Apply Database Migrations
+
+```powershell
+cd backend
 ..\.venv\Scripts\python.exe manage.py migrate
+```
+
+### 5. Create an Administrator Account
+
+```powershell
 ..\.venv\Scripts\python.exe manage.py createsuperuser
+```
+
+Provide an email address when creating the superuser because the login form uses the account email.
+
+## How to Run the Project
+
+From the `backend` directory:
+
+```powershell
 ..\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Register a reader account or log in with the superuser account for the admin dashboard. The login form uses the account email, so supply an email when creating the superuser.
+Open the application at:
 
-The pages use session authentication and CSRF protection. Open them through Django so the browser receives the session and CSRF cookies. Book data is stored in the local SQLite database.
+http://127.0.0.1:8000/
 
-## Load the shared book catalog
+The Django server serves the frontend pages and backend APIs from the same origin.
 
-After migrating, run the following from `backend` if the books table is empty
+Users can register and log in using their accounts. Administrators can log in using the superuser account.
+
+## Load the Book Catalog
+
+After applying migrations, if the books table is empty, run:
 
 ```bash
 python manage.py load_library_books
 ```
 
-The command imports `books/fixtures/library_books.json`, containing 50 book records and their original copy counts. It stops if any books already exist, preserving the existing catalog. The fixture contains no user accounts or borrowing and reservation records.
+This command imports the sample book records from the project's library fixture. It stops if books already exist, preserving the existing catalog.
 
-If you use the portable Python provided in the local workspace, replace `python` with its executable path.
+## Connected Features
 
-## Connected features
+- Shared pages support registration, login, role-based redirection, and logout.
+- Users can browse and search books, view details, submit borrowing requests, reserve unavailable books, and view their borrowing and reservation histories.
+- Pending borrowing requests can be cancelled.
+- Administrators can manage books, view borrowers, review borrowing requests and reservations, record returns, and view overdue records and dashboard totals.
 
-- Shared pages register, log in and redirect by role, and log out.
-- Readers browse and search books, view details, request borrowing or reserve unavailable books, and view their borrowing and reservation histories. Pending borrowing requests can be cancelled.
-- Admins manage books, view borrowers and their details, review and approve borrowing requests and reservations, record returns, and view overdue records and dashboard totals.
+## Testing
 
-The existing reservation API supports pending and approved statuses. Other reservation status changes are unavailable in this integration.
+The project includes automated tests and a continuous integration workflow using GitHub Actions.
 
-## Tests
-
-From `backend` with the virtual environment activated, run
+To run backend tests from the `backend` directory:
 
 ```powershell
 python manage.py test
@@ -50,8 +181,37 @@ python manage.py makemigrations --check --dry-run
 
 The integration tests cover page access, session and CSRF handling, role restrictions, borrowing approval and return, and reservation approval.
 
-## CI/CD and deployment
+## CI/CD and Deployment
 
-GitHub Actions runs tests on pushes and pull requests, then checks production settings, migrations and static files against PostgreSQL. Heroku deployment is opt-in and runs only for the tested `main` commit.
+GitHub Actions runs tests on pushes and pull requests and performs additional production configuration checks.
 
-See [the Heroku student deployment guide](docs/heroku-students.md) for setup, GitHub secrets and the first deployment.
+The repository includes deployment configuration for Heroku. Deployment is opt-in and runs only for a tested commit on the `main` branch.
+
+For deployment instructions, GitHub secrets, and setup details, see:
+
+[Heroku Student Deployment Guide](docs/heroku-students.md)
+
+## Documentation
+
+Project documentation is available in the `docs/` directory, including:
+
+- Software Requirements Specification (SRS).
+- Technical Documentation.
+- UML Diagrams.
+- Scrum Meeting Documentation.
+- Project Management Documentation.
+- Product Backlog.
+
+## Team Members
+
+| Member | Name | Role |
+|---|---|---|
+| Member 1 | Mayar Ahmed | Admin Frontend Developer |
+| Member 2 | Esraa Mostafa | User Frontend Developer |
+| Member 3 | Mahmoud Emad | Database Developer |
+| Member 4 | Youssef Mohamed | Core Backend Developer |
+| Member 5 | Abdallah Ebrahem | Authentication & User Backend Developer |
+
+## Repository
+
+[OpenShelf – GitHub Repository](https://github.com/esraamostafa02/project1)
