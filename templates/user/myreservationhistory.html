@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,8 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Reservation History | OpenShelf</title>
 
-    <link rel="stylesheet" href="../../static/css/user/myreservationhistory.css">
+    <link rel="stylesheet" href="/static/css/user/myreservationhistory.css">
 </head>
+
 <body>
 
     <!-- Navigation Bar -->
@@ -42,7 +43,7 @@
                 <p>View all your book reservation requests.</p>
             </div>
 
-            <span id="reservationCount">0 Reservations</span>
+            <span id="reservationCount">Loading...</span>
         </div>
 
         <!-- Reservation History Grid -->
@@ -61,7 +62,9 @@
         <p>© 2026 OpenShelf. All Rights Reserved.</p>
     </footer>
 
-    <script src="../../static/js/user/myreservationhistory.js"></script>
+    <script src="/static/js/shared/api.js"></script>
+    <script src="/static/js/user/library.js?v=3"></script>
 
 </body>
 </html>
+```

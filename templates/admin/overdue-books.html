@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Shelf | Overdue Books</title>
+
+    <link rel="stylesheet" href="/static/css/admin/dashboard.css">
+    <link rel="stylesheet" href="/static/css/admin/overdue-books.css">
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">OS</div>
+            <div>
+                <h2>Open Shelf</h2>
+                <span>Library Management</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    </svg>
+                </span>
+                Dashboard
+            </a>
+
+            <a href="book-management.html" class="nav-link">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 0 5 22.5z"/>
+                        <path d="M5 4.5v18"/>
+                        <path d="M9 7h7M9 11h7"/>
+                    </svg>
+                </span>
+                Books Management
+            </a>
+
+            <a href="borrowers-management.html" class="nav-link">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="9" cy="8" r="3.5"/>
+                        <path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+                        <path d="M16 5a3.5 3.5 0 0 1 0 6.8"/>
+                        <path d="M18 14a5.5 5.5 0 0 1 3.5 5"/>
+                    </svg>
+                </span>
+                Borrowers Management
+            </a>
+
+            <a href="borrowing&amp;returning.html" class="nav-link">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 7h13l-3.5-3.5"/>
+                        <path d="M20 7l-3.5 3.5"/>
+                        <path d="M17 17H4l3.5-3.5"/>
+                        <path d="M4 17l3.5 3.5"/>
+                    </svg>
+                </span>
+                Borrowing &amp; Returning
+            </a>
+
+            <a href="reservation-management.html" class="nav-link">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="17" rx="2"/>
+                        <path d="M16 2v4M8 2v4M3 9h18"/>
+                        <path d="M8 13h3M8 17h6"/>
+                    </svg>
+                </span>
+                Reservations
+            </a>
+
+            <a href="overdue-books.html" class="nav-link active">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3 22 20H2L12 3Z"/>
+                        <path d="M12 9v5"/>
+                        <path d="M12 17v.1"/>
+                    </svg>
+                </span>
+                Overdue Books
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-mini">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Admin</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 17l5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                    <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+                </svg>
+                <span>Log out</span>
+            </button>
+
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle"
+                        type="button" aria-label="Open menu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+
+                <div>
+                    <h1>Overdue Books</h1>
+                    <p>Monitor overdue borrowing records and track delayed returns.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display" id="currentDate"></div>
+
+                <!-- NOTIFICATIONS -->
+                <div class="dropdown-wrapper">
+
+                    <button class="icon-btn" id="notificationBtn"
+                            type="button" aria-label="Notifications"
+                            aria-expanded="false">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                            <path d="M10 21h4"/>
+                        </svg>
+
+                        <span class="notification-dot" id="notificationDot"></span>
+                        <span id="notificationCount" hidden>0</span>
+
+                    </button>
+
+                    <div class="dropdown notification-dropdown" id="notificationDropdown">
+                        <h3>Notifications</h3>
+                        <div id="notificationList"></div>
+                    </div>
+
+                </div>
+
+                <!-- PROFILE -->
+                <div class="dropdown-wrapper">
+
+                    <button class="profile-btn" id="profileBtn"
+                            type="button" aria-expanded="false">
+
+                        <div class="avatar">A</div>
+                        <span>Admin</span>
+
+                        <svg class="dropdown-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m7 10 5 5 5-5"/>
+                        </svg>
+
+                    </button>
+
+                    <div class="dropdown profile-dropdown" id="profileDropdown">
+                        <strong>Admin</strong>
+                        <span>Administrator</span>
+                        <hr>
+
+                        <button id="profileLogout" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M10 17l5-5-5-5"/>
+                                <path d="M15 12H3"/>
+                                <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+                            </svg>
+                            Log out
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="overdue-welcome">
+                <div>
+                    <h2>Overdue Borrowing Records</h2>
+                    <p>
+                        Review books that have passed their due dates and
+                        monitor borrowers who have not returned them yet.
+                    </p>
+                </div>
+
+                <a href="borrowing&amp;returning.html" class="view-borrowing-link">
+                    View Borrowing Records
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid overdue-stats-grid">
+
+                <div class="stat-card overdue-stat-card">
+                    <div class="stat-info">
+                        <span>Total Overdue Records</span>
+                        <h2 id="totalOverdue">0</h2>
+                        <small>Currently overdue</small>
+                    </div>
+
+                    <div class="stat-icon overdue-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20V19H6.5A2.5 2.5 0 0 0 4 21.5Z"/>
+                            <path d="M4 5.5V21.5M8 7H16M8 11H14"/>
+                            <path d="M18 4V10M18 13V13.1"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="stat-card overdue-stat-card">
+                    <div class="stat-info">
+                        <span>1–7 Days Overdue</span>
+                        <h2 id="overdueWeek">0</h2>
+                        <small>Recently overdue</small>
+                    </div>
+
+                    <div class="stat-icon week-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7V12L15 14"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="stat-card overdue-stat-card">
+                    <div class="stat-info">
+                        <span>8–30 Days Overdue</span>
+                        <h2 id="overdueMonth">0</h2>
+                        <small>Delayed returns</small>
+                    </div>
+
+                    <div class="stat-icon month-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="17" rx="2"/>
+                            <path d="M16 2V6M8 2V6M3 9H21"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="stat-card overdue-stat-card">
+                    <div class="stat-info">
+                        <span>Over 30 Days</span>
+                        <h2 id="overdueLong">0</h2>
+                        <small>Long overdue</small>
+                    </div>
+
+                    <div class="stat-icon long-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3L22 20H2L12 3Z"/>
+                            <path d="M12 9V13M12 16V16.1"/>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- OVERDUE RECORDS -->
+            <section class="content-panel overdue-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Overdue Records</h2>
+                        <p>Search, filter and review overdue borrowing records.</p>
+                    </div>
+
+                    <span class="records-count" id="recordsCount">0 Records</span>
+                </div>
+
+                <!-- FILTERS -->
+                <div class="overdue-controls">
+
+                    <div class="overdue-search-wrapper">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="M16 16L21 21"/>
+                        </svg>
+
+                        <input type="search" id="overdueSearch"
+                               placeholder="Search by borrower, book or borrowing ID..."
+                               aria-label="Search overdue records">
+                    </div>
+
+                    <select id="durationFilter" aria-label="Filter by overdue duration">
+                        <option value="all">All Durations</option>
+                        <option value="week">1–7 Days</option>
+                        <option value="month">8–30 Days</option>
+                        <option value="long">31+ Days</option>
+                    </select>
+
+                    <input type="date" id="dueDateFilter"
+                           aria-label="Filter by due date"
+                           title="Filter by due date">
+
+                    <button class="clear-filters-btn" id="clearFilters" type="button">
+                        Clear Filters
+                    </button>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-container overdue-table-wrapper">
+
+                    <table class="overdue-table">
+                        <thead>
+                            <tr>
+                                <th>Borrowing ID</th>
+                                <th>Borrower</th>
+                                <th>Book Title</th>
+                                <th>Borrowing Date</th>
+                                <th>Due Date</th>
+                                <th>Days Overdue</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="overdueTableBody">
+                            <tr>
+                                <td colspan="8" class="table-message">
+                                    Loading overdue records...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="overdue-footer">
+                    <span id="resultsSummary">Showing 0 records</span>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 Open Shelf Library. All rights reserved.</p>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- DETAILS MODAL -->
+<div class="modal-overlay" id="detailsModal" aria-hidden="true">
+
+    <div class="modal overdue-details-modal" role="dialog" aria-modal="true">
+
+        <button class="modal-close" id="closeDetailsModal"
+                type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24">
+                <path d="m18 6-12 12M6 6l12 12"/>
+            </svg>
+        </button>
+
+        <div class="details-modal-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20V19H6.5A2.5 2.5 0 0 0 4 21.5Z"/>
+                <path d="M4 5.5V21.5M8 7H16M8 11H14"/>
+            </svg>
+        </div>
+
+        <h2>Borrowing Record Details</h2>
+
+        <p class="details-modal-subtitle">
+            Complete information about this overdue record.
+        </p>
+
+        <div class="details-grid" id="detailsContent"></div>
+
+        <div class="details-modal-actions">
+            <button type="button" id="closeDetailsBtn" class="details-close-btn">
+                Close
+            </button>
+
+            <a href="borrowing&amp;returning.html" class="details-borrowing-btn">
+                Go to Borrowing Records
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal" aria-hidden="true">
+
+    <div class="modal logout-modal" role="dialog" aria-modal="true">
+
+        <div class="logout-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 3 22 20H2L12 3Z"/>
+                <path d="M12 9v5M12 17v.1"/>
+            </svg>
+        </div>
+
+        <h2>Are you sure?</h2>
+        <p>Are you sure you want to log out?</p>
+
+        <div class="modal-footer logout-actions">
+            <button type="button" id="cancelLogout" class="secondary-button">
+                Cancel
+            </button>
+
+            <button type="button" id="confirmLogout" class="danger-button">
+                Confirm
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+
+
+<script src="/static/js/shared/api.js"></script>
+<script src="/static/js/admin/library.js?v=3"></script>
+</body>
+</html>

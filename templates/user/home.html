@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OpenShelf | Online Public Library</title>
 
-    <link rel="stylesheet" href="../../static/css/user/home.css">
+    <link rel="stylesheet" href="/static/css/user/home.css">
 </head>
 
 <body>
@@ -97,43 +97,7 @@
         </div>
 
         <div class="books-container">
-
-            <div class="book-card">
-                <img
-                    src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=500&q=80"
-                    alt="Book cover"
-                >
-                <div class="book-info">
-                    <h3>The Art of Reading</h3>
-                    <p>Explore new ideas and perspectives.</p>
-                    <span class="book-category">Literature</span>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <img
-                    src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=500&q=80"
-                    alt="Book cover"
-                >
-                <div class="book-info">
-                    <h3>Knowledge & Life</h3>
-                    <p>A journey through knowledge.</p>
-                    <span class="book-category">Education</span>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <img
-                    src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=500&q=80"
-                    alt="Book cover"
-                >
-                <div class="book-info">
-                    <h3>Beyond The Pages</h3>
-                    <p>Discover stories and inspiration.</p>
-                    <span class="book-category">Fiction</span>
-                </div>
-            </div>
-
+            Loading books...
         </div>
 
         <a href="bookcatalog.html" class="primary-btn browse-btn">
@@ -169,8 +133,10 @@
             <p>© <span id="currentYear"></span> OpenShelf. All rights reserved.</p>
         </div>
     </footer>
-    <script src="../../static/js/user/demo-books.js"></script>
-    <script src="../../static/js/user/home.js"></script>
+
+    <script src="/static/js/shared/api.js"></script>
+    <script src="/static/js/user/library.js?v=3"></script>
 
 </body>
 </html>
+```

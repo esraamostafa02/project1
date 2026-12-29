@@ -1,0 +1,602 @@
+[
+  {
+    "model": "books.book",
+    "pk": 3,
+    "fields": {
+      "title": "واحة الغروب",
+      "author": "بهاء طاهر",
+      "category": "رواية عربية",
+      "description": "رواية تاريخية تدور أحداثها في واحة سيوة.",
+      "total_copies": 5,
+      "available_copies": 4
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 4,
+    "fields": {
+      "title": "الفيل الأزرق",
+      "author": "أحمد مراد",
+      "category": "رواية عربية",
+      "description": "رواية تشويق وغموض تدور حول طبيب نفسي يواجه أسرارًا غامضة.",
+      "total_copies": 5,
+      "available_copies": 4
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 5,
+    "fields": {
+      "title": "أرض زيكولا",
+      "author": "عمرو عبد الحميد",
+      "category": "رواية عربية",
+      "description": "رواية خيالية تدور حول عالم مختلف لا يتعامل سكانه بالمال بل بوحدات الذكاء.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 6,
+    "fields": {
+      "title": "عمارة يعقوبيان",
+      "author": "علاء الأسواني",
+      "category": "رواية عربية",
+      "description": "رواية اجتماعية تستعرض حياة مجموعة من الشخصيات داخل عمارة في وسط القاهرة.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 7,
+    "fields": {
+      "title": "رجال في الشمس",
+      "author": "غسان كنفاني",
+      "category": "رواية عربية",
+      "description": "رواية تتناول معاناة ثلاثة فلسطينيين يبحثون عن حياة أفضل.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 8,
+    "fields": {
+      "title": "ذاكرة الجسد",
+      "author": "أحلام مستغانمي",
+      "category": "رواية عربية",
+      "description": "رواية رومانسية تتناول الحب والذاكرة والوطن من خلال قصة فنان جزائري.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 9,
+    "fields": {
+      "title": "موسم الهجرة إلى الشمال",
+      "author": "الطيب صالح",
+      "category": "رواية عربية",
+      "description": "رواية أدبية تناقش الهوية والاغتراب والصراع الثقافي بين الشرق والغرب.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 10,
+    "fields": {
+      "title": "يوتوبيا",
+      "author": "أحمد خالد توفيق",
+      "category": "رواية عربية",
+      "description": "رواية خيال اجتماعي تصور مجتمعًا منقسمًا بين طبقات شديدة الثراء والفقر.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 11,
+    "fields": {
+      "title": "اللص والكلاب",
+      "author": "نجيب محفوظ",
+      "category": "رواية عربية",
+      "description": "رواية نفسية واجتماعية عن رجل يخرج من السجن ويسعى للانتقام ممن خانوه.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 12,
+    "fields": {
+      "title": "قنديل أم هاشم",
+      "author": "يحيى حقي",
+      "category": "قصة عربية",
+      "description": "قصة أدبية تناقش الصراع بين العلم والموروث الشعبي من خلال شاب مصري يدرس الطب.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 13,
+    "fields": {
+      "title": "دعاء الكروان",
+      "author": "طه حسين",
+      "category": "رواية عربية",
+      "description": "رواية أدبية تتناول قصة فتاة ريفية تبحث عن العدالة بعد مأساة عائلية.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 14,
+    "fields": {
+      "title": "دعاء الكروان",
+      "author": "طه حسين",
+      "category": "رواية عربية",
+      "description": "رواية أدبية تتناول قصة فتاة ريفية تبحث عن العدالة بعد مأساة عائلية.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 15,
+    "fields": {
+      "title": "الأيام",
+      "author": "طه حسين",
+      "category": "سيرة ذاتية",
+      "description": "سيرة ذاتية تحكي رحلة الكاتب منذ طفولته حتى دراسته في الأزهر والجامعة.",
+      "total_copies": 5,
+      "available_copies": 4
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 16,
+    "fields": {
+      "title": "عودة الروح",
+      "author": "توفيق الحكيم",
+      "category": "رواية عربية",
+      "description": "رواية اجتماعية تصور حياة أسرة مصرية خلال فترة ثورة 1919.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 17,
+    "fields": {
+      "title": "عصفور من الشرق",
+      "author": "توفيق الحكيم",
+      "category": "رواية عربية",
+      "description": "رواية تناقش الاختلاف الثقافي بين الشرق والغرب من خلال رحلة شاب مصري إلى باريس.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 18,
+    "fields": {
+      "title": "الأرض",
+      "author": "عبد الرحمن الشرقاوي",
+      "category": "رواية عربية",
+      "description": "رواية تصور معاناة الفلاحين المصريين وتمسكهم بأرضهم.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 19,
+    "fields": {
+      "title": "الحرام",
+      "author": "يوسف إدريس",
+      "category": "رواية عربية",
+      "description": "رواية اجتماعية تصور حياة العمال والفلاحين في الريف المصري.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 20,
+    "fields": {
+      "title": "البوسطجي",
+      "author": "يحيى حقي",
+      "category": "رواية عربية",
+      "description": "رواية تدور حول موظف بريد ينتقل إلى قرية صغيرة ويكتشف أسرار سكانها.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 21,
+    "fields": {
+      "title": "ذاكرة النسيان",
+      "author": "محمود درويش",
+      "category": "أدب عربي",
+      "description": "عمل أدبي يوثق تجربة الحصار والحياة تحت القصف.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 22,
+    "fields": {
+      "title": "عائد إلى حيفا",
+      "author": "غسان كنفاني",
+      "category": "رواية عربية",
+      "description": "رواية تناقش قضية الهوية والوطن والعودة من خلال أسرة فلسطينية.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 23,
+    "fields": {
+      "title": "ساق البامبو",
+      "author": "سعود السنعوسي",
+      "category": "رواية عربية",
+      "description": "رواية تناقش الهوية والانتماء من خلال شاب يبحث عن مكانه بين ثقافتين.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 24,
+    "fields": {
+      "title": "من التاريخ السري لنعمان عبد الحافظ",
+      "author": "محمد مستجاب",
+      "category": "رواية عربية",
+      "description": "عمل أدبي يمزج السخرية بالواقع الاجتماعي المصري.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 25,
+    "fields": {
+      "title": "قصر الشوق",
+      "author": "نجيب محفوظ",
+      "category": "رواية عربية",
+      "description": "الجزء الثاني من ثلاثية القاهرة ويتناول حياة أسرة مصرية وتغيرات المجتمع.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 26,
+    "fields": {
+      "title": "السكرية",
+      "author": "نجيب محفوظ",
+      "category": "رواية عربية",
+      "description": "الجزء الثالث من ثلاثية القاهرة ويرصد تحولات الأجيال والمجتمع.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 27,
+    "fields": {
+      "title": "ميرامار",
+      "author": "نجيب محفوظ",
+      "category": "رواية عربية",
+      "description": "رواية تدور أحداثها داخل فندق بالإسكندرية وتعرض وجهات نظر شخصيات مختلفة.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 28,
+    "fields": {
+      "title": "بداية ونهاية",
+      "author": "نجيب محفوظ",
+      "category": "رواية عربية",
+      "description": "رواية اجتماعية تتناول حياة أسرة تواجه الفقر بعد وفاة الأب.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 29,
+    "fields": {
+      "title": "خان الخليلي",
+      "author": "نجيب محفوظ",
+      "category": "رواية عربية",
+      "description": "رواية اجتماعية تدور في حي خان الخليلي بالقاهرة خلال الحرب العالمية الثانية.",
+      "total_copies": 10,
+      "available_copies": 10
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 30,
+    "fields": {
+      "title": "ثرثرة فوق النيل",
+      "author": "نجيب محفوظ",
+      "category": "رواية عربية",
+      "description": "رواية تناقش أحوال المجتمع المصري من خلال مجموعة من الشخصيات.",
+      "total_copies": 30,
+      "available_copies": 30
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 31,
+    "fields": {
+      "title": "أولاد حارتنا",
+      "author": "نجيب محفوظ",
+      "category": "رواية عربية",
+      "description": "رواية رمزية تتناول صراع الإنسان مع السلطة والظلم.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 32,
+    "fields": {
+      "title": "أم سعد",
+      "author": "غسان كنفاني",
+      "category": "رواية عربية",
+      "description": "رواية تصور حياة أم فلسطينية ونضالها من أجل أسرتها ووطنها.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 33,
+    "fields": {
+      "title": "عرس الزين",
+      "author": "الطيب صالح",
+      "category": "رواية عربية",
+      "description": "رواية سودانية تصور الحياة الاجتماعية والعادات في قرية سودانية.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 34,
+    "fields": {
+      "title": "فوضى الحواس",
+      "author": "أحلام مستغانمي",
+      "category": "رواية عربية",
+      "description": "رواية تتناول الحب والذاكرة والعلاقات الإنسانية.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 35,
+    "fields": {
+      "title": "الأسود يليق بك",
+      "author": "أحلام مستغانمي",
+      "category": "رواية عربية",
+      "description": "رواية رومانسية تتناول قصة مغنية جزائرية ورجل أعمال لبناني.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 36,
+    "fields": {
+      "title": "تراب الماس",
+      "author": "أحمد مراد",
+      "category": "رواية عربية",
+      "description": "رواية تشويق وجريمة تبدأ بعد اكتشاف سر غامض في حياة أسرة.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 37,
+    "fields": {
+      "title": "1919",
+      "author": "أحمد مراد",
+      "category": "رواية تاريخية",
+      "description": "رواية تدور أحداثها في مصر خلال ثورة 1919.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 38,
+    "fields": {
+      "title": "هيبتا",
+      "author": "محمد صادق",
+      "category": "رواية عربية",
+      "description": "رواية تستعرض مراحل مختلفة من الحب والعلاقات الإنسانية.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 39,
+    "fields": {
+      "title": "بضع ساعات في يوم ما",
+      "author": "محمد صادق",
+      "category": "رواية عربية",
+      "description": "رواية تجمع عدة قصص إنسانية وعاطفية في إطار زمني واحد.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 40,
+    "fields": {
+      "title": "في ممر الفئران",
+      "author": "أحمد خالد توفيق",
+      "category": "رواية خيال علمي",
+      "description": "رواية خيال علمي تناقش عالمًا يعيش فيه الناس في ظلام دائم.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 41,
+    "fields": {
+      "title": "قواعد جارتين",
+      "author": "عمرو عبد الحميد",
+      "category": "رواية خيالية",
+      "description": "رواية خيالية تدور في عالم له قوانين اجتماعية مختلفة.",
+      "total_copies": 5,
+      "available_copies": 4
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 42,
+    "fields": {
+      "title": "الأجنحة المتكسرة",
+      "author": "جبران خليل جبران",
+      "category": "رواية عربية",
+      "description": "رواية أدبية تتناول الحب والحرية والقيود الاجتماعية.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 43,
+    "fields": {
+      "title": "النبي",
+      "author": "جبران خليل جبران",
+      "category": "أدب عربي",
+      "description": "كتاب أدبي وفلسفي يتناول موضوعات الحب والعمل والحرية والحياة.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 44,
+    "fields": {
+      "title": "كليلة ودمنة",
+      "author": "عبد الله بن المقفع",
+      "category": "قصص تراثية",
+      "description": "مجموعة حكايات رمزية على ألسنة الحيوانات تحمل حكمًا ودروسًا أخلاقية.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 45,
+    "fields": {
+      "title": "حي بن يقظان",
+      "author": "ابن طفيل",
+      "category": "قصة فلسفية",
+      "description": "قصة فلسفية عن إنسان ينشأ في جزيرة منعزلة ويحاول اكتشاف العالم.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 46,
+    "fields": {
+      "title": "رسالة الغفران",
+      "author": "أبو العلاء المعري",
+      "category": "أدب عربي",
+      "description": "عمل أدبي تراثي يمزج الخيال والفلسفة والنقد الأدبي.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 47,
+    "fields": {
+      "title": "أرخص ليالي",
+      "author": "يوسف إدريس",
+      "category": "قصص قصيرة",
+      "description": "مجموعة قصصية تصور الحياة اليومية والواقع الاجتماعي المصري.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 48,
+    "fields": {
+      "title": "نظرة",
+      "author": "يوسف إدريس",
+      "category": "قصص قصيرة",
+      "description": "قصة قصيرة تصور مشاعر الطفولة والاختلافات الاجتماعية.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 49,
+    "fields": {
+      "title": "يوميات نائب في الأرياف",
+      "author": "توفيق الحكيم",
+      "category": "رواية اجتماعية",
+      "description": "عمل أدبي ساخر يصور الحياة في الريف المصري من خلال يوميات وكيل نيابة.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 50,
+    "fields": {
+      "title": "الخبز الحافي",
+      "author": "محمد شكري",
+      "category": "سيرة ذاتية",
+      "description": "سيرة ذاتية أدبية تصور طفولة الكاتب وتجربته في المجتمع المغربي.",
+      "total_copies": 5,
+      "available_copies": 4
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 51,
+    "fields": {
+      "title": "طوق الحمام",
+      "author": "رجاء عالم",
+      "category": "رواية عربية",
+      "description": "رواية تدور في أحياء مكة القديمة وتتناول قضايا اجتماعية وإنسانية.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 52,
+    "fields": {
+      "title": "ساق الغراب",
+      "author": "يحيى أمقاسم",
+      "category": "رواية عربية",
+      "description": "رواية تصور الحياة الاجتماعية والثقافية في جنوب المملكة العربية السعودية.",
+      "total_copies": 5,
+      "available_copies": 5
+    }
+  }
+]

@@ -1,4 +1,4 @@
-
+```css
 * {
   margin: 0;
   padding: 0;
@@ -190,6 +190,8 @@ h1 {
   color: #2e6b3f;
 }
 
+/* Create Account */
+
 .register-link {
   position: relative;
   z-index: 1;
@@ -287,3 +289,4 @@ h1 {
     margin: 0;
   }
 }
+```
