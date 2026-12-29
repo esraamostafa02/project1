@@ -1,0 +1,142 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenShelf | Online Public Library</title>
+
+    <link rel="stylesheet" href="/static/css/user/home.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="#" class="logo">Open<span>Shelf.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#featured">Featured Books</a>
+            <a href="myborrowedbooks.html">My Borrowed Books</a>
+            <a href="myreservationhistory.html">Reservation History</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="small-title">WELCOME TO OPENSHELF</p>
+
+            <h1>Discover Your Next <span>Favorite Book</span></h1>
+
+            <p class="hero-description">
+                Explore a world of knowledge and imagination.
+                Find books you love and enjoy reading with our online public library.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#featured" class="primary-btn">Explore Books</a>
+                <a href="#about" class="secondary-btn">Learn More</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85"
+                alt="A beautiful library"
+            >
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="section-heading">
+            <p class="small-title">ABOUT US</p>
+            <h2>Your Library, <span>Anywhere</span></h2>
+        </div>
+
+        <p class="about-description">
+            OpenShelf makes discovering and borrowing books easier.
+            Browse our collection, find your favorite titles, and enjoy
+            a simple reading experience from anywhere.
+        </p>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Wide Collection</h3>
+                <p>Explore books from different categories and subjects.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔎</div>
+                <h3>Easy Discovery</h3>
+                <p>Find the books you are looking for with ease.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3>Simple Borrowing</h3>
+                <p>Enjoy an easy way to borrow and manage your books.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Books -->
+    <section class="featured section" id="featured">
+        <div class="section-heading">
+            <p class="small-title">OUR COLLECTION</p>
+            <h2>Featured <span>Books</span></h2>
+            <p>Discover some of the books waiting for you.</p>
+        </div>
+
+        <div class="books-container">
+            Loading books...
+        </div>
+
+        <a href="bookcatalog.html" class="primary-btn browse-btn">
+            Browse All Books
+        </a>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="cta">
+        <h2>Ready to Start Your Reading Journey?</h2>
+        <p>Discover books, explore ideas, and make reading part of your day.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <a href="#" class="logo footer-logo">Open<span>Shelf.</span></a>
+                <p>Your online space for knowledge and discovery.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#featured">Featured Books</a>
+                <a href="myborrowedbooks.html">My Borrowed Books</a>
+                <a href="myreservationhistory.html">Reservation History</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="currentYear"></span> OpenShelf. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/shared/api.js"></script>
+    <script src="/static/js/user/library.js?v=3"></script>
+
+</body>
+</html>
+```

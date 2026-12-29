@@ -1,14 +1,12 @@
-
-
-# OpenShelf
+# OpenShelf – Online Library Management System
 
 ## Project Overview
 
-OpenShelf is an online library management system designed to make library services easier for users and administrators.
+OpenShelf is an online library management system designed to simplify library services for users and administrators.
 
 Users can browse books, search and filter the catalog, view book details, borrow available books, reserve unavailable books, and track their borrowing and reservation history.
 
-Administrators can manage books, borrowers, borrowing and returning operations, reservations, overdue books, fines, and library reports.
+Administrators can manage books, borrowers, borrowing requests, reservations, returns, overdue records, and library reports.
 
 ## Features
 
@@ -16,23 +14,24 @@ Administrators can manage books, borrowers, borrowing and returning operations, 
 - User Registration and Login.
 - Browse the Book Catalog.
 - Search and Filter Books.
-- View Book Details.
+- View Book Details and Availability.
 - Borrow Available Books.
 - Reserve Unavailable Books.
 - View My Borrowed Books.
-- Cancel Borrowing Requests.
+- Cancel Pending Borrowing Requests.
 - View Reservation History.
 
 ### Admin Features
 - Admin Dashboard.
 - Manage Books.
 - Manage Borrowers.
-- Manage Borrowing and Returning Operations.
+- View and Manage Borrowing Requests.
+- Approve and Reject Borrowing Requests.
 - Manage Book Reservations.
+- Approve and Reject Reservations.
+- Record Book Returns.
 - Track Overdue Books.
-- Manage Fines.
-- View Reports and Statistics.
-- Export Reports.
+- View Dashboard Statistics and Reports.
 
 ## Technologies Used
 
@@ -44,7 +43,11 @@ Administrators can manage books, borrowers, borrowing and returning operations, 
 ### Backend
 - Python
 - Django
+- Django REST Framework
 - REST APIs
+
+### Database
+- SQLite (local development)
 
 ### Tools
 - Git and GitHub
@@ -62,75 +65,131 @@ OpenShelf/
 │
 ├── backend/
 │   ├── manage.py
-│   └── requirements.txt
+│   ├── books/
+│   ├── borrowing/
+│   ├── reservations/
+│   ├── accounts/
+│   └── reports/
 │
 ├── static/
 │   ├── css/
-│   └── js/
+│   ├── js/
+│   └── assets/
 │
 ├── templates/
 │
 ├── docs/
+│   ├── diagrams/
+│   ├── scrum/
+│   └── ...
 │
+├── manage.py
+├── requirements.txt
+├── Procfile
 ├── .gitignore
 └── README.md
 ```
 
 ## Installation and Setup
 
-1. Clone the repository:
+### Prerequisites
+- Python 3.12 or newer.
+- Git.
+- Visual Studio Code (recommended).
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/esraamostafa02/project1.git
+cd project1
 ```
 
-2. Navigate to the backend directory:
+### 2. Create a Virtual Environment
 
-```bash
-cd project1/backend
+On Windows PowerShell:
+
+```powershell
+python -m venv .venv
 ```
 
-3. Install the required dependencies:
+### 3. Install Dependencies
 
-```bash
-pip install -r requirements.txt
+From the repository root:
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
 ```
 
-4. Apply database migrations:
+### 4. Apply Database Migrations
 
-```bash
-python manage.py migrate
+```powershell
+cd backend
+..\.venv\Scripts\python.exe manage.py migrate
 ```
+
+### 5. Create an Administrator Account
+
+```powershell
+..\.venv\Scripts\python.exe manage.py createsuperuser
+```
+
+Provide an email address when creating the superuser because the login form uses the account email.
 
 ## How to Run the Project
 
-### Run the Backend
+From the `backend` directory:
 
-From the `backend` directory, execute:
+```powershell
+..\.venv\Scripts\python.exe manage.py runserver
+```
+
+Open the application at:
+
+http://127.0.0.1:8000/
+
+The Django server serves the frontend pages and backend APIs from the same origin.
+
+Users can register and log in using their accounts. Administrators can log in using the superuser account.
+
+## Load the Book Catalog
+
+After applying migrations, if the books table is empty, run:
 
 ```bash
-python manage.py runserver
+python manage.py load_library_books
 ```
 
-The backend will be available at:
+This command imports the sample book records from the project's library fixture. It stops if books already exist, preserving the existing catalog.
 
-```text
-http://127.0.0.1:8000/
-```
+## Connected Features
 
-### Run the Frontend
-
-Open the project in Visual Studio Code and use the Live Server extension to run the frontend pages locally.
+- Shared pages support registration, login, role-based redirection, and logout.
+- Users can browse and search books, view details, submit borrowing requests, reserve unavailable books, and view their borrowing and reservation histories.
+- Pending borrowing requests can be cancelled.
+- Administrators can manage books, view borrowers, review borrowing requests and reservations, record returns, and view overdue records and dashboard totals.
 
 ## Testing
 
-The project includes a testing and continuous integration workflow using GitHub Actions.
+The project includes automated tests and a continuous integration workflow using GitHub Actions.
 
-The workflow is used to check the Django backend during development.
+To run backend tests from the `backend` directory:
 
-## Deployment
+```powershell
+python manage.py test
+python manage.py makemigrations --check --dry-run
+```
 
-OpenShelf is currently running in a local development environment and has not yet been deployed to a production server.
+The integration tests cover page access, session and CSRF handling, role restrictions, borrowing approval and return, and reservation approval.
+
+## CI/CD and Deployment
+
+GitHub Actions runs tests on pushes and pull requests and performs additional production configuration checks.
+
+The repository includes deployment configuration for Heroku. Deployment is opt-in and runs only for a tested commit on the `main` branch.
+
+For deployment instructions, GitHub secrets, and setup details, see:
+
+[Heroku Student Deployment Guide](docs/heroku-students.md)
 
 ## Documentation
 
@@ -139,6 +198,7 @@ Project documentation is available in the `docs/` directory, including:
 - Software Requirements Specification (SRS).
 - Technical Documentation.
 - UML Diagrams.
+- Scrum Meeting Documentation.
 - Project Management Documentation.
 - Product Backlog.
 
@@ -155,4 +215,3 @@ Project documentation is available in the `docs/` directory, including:
 ## Repository
 
 [OpenShelf – GitHub Repository](https://github.com/esraamostafa02/project1)
-
