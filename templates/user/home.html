@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,6 +23,8 @@
             <a href="#home" class="active">Home</a>
             <a href="#about">About</a>
             <a href="#featured">Featured Books</a>
+            <a href="myborrowedbooks.html">My Borrowed Books</a>
+            <a href="myreservationhistory.html">Reservation History</a>
         </nav>
     </header>
 
@@ -95,48 +97,12 @@
         </div>
 
         <div class="books-container">
-
-            <div class="book-card">
-                <img
-                    src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=500&q=80"
-                    alt="Book cover"
-                >
-                <div class="book-info">
-                    <h3>The Art of Reading</h3>
-                    <p>Explore new ideas and perspectives.</p>
-                    <span class="book-category">Literature</span>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <img
-                    src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=500&q=80"
-                    alt="Book cover"
-                >
-                <div class="book-info">
-                    <h3>Knowledge & Life</h3>
-                    <p>A journey through knowledge.</p>
-                    <span class="book-category">Education</span>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <img
-                    src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=500&q=80"
-                    alt="Book cover"
-                >
-                <div class="book-info">
-                    <h3>Beyond The Pages</h3>
-                    <p>Discover stories and inspiration.</p>
-                    <span class="book-category">Fiction</span>
-                </div>
-            </div>
-
+            Loading books...
         </div>
 
-      <a href="bookcatalog.html" class="primary-btn browse-btn">
-    Browse All Books
-</a>
+        <a href="bookcatalog.html" class="primary-btn browse-btn">
+            Browse All Books
+        </a>
     </section>
 
     <!-- Call To Action -->
@@ -158,6 +124,8 @@
                 <a href="#home">Home</a>
                 <a href="#about">About</a>
                 <a href="#featured">Featured Books</a>
+                <a href="myborrowedbooks.html">My Borrowed Books</a>
+                <a href="myreservationhistory.html">Reservation History</a>
             </div>
         </div>
 
@@ -166,8 +134,9 @@
         </div>
     </footer>
 
+    <script src="/static/js/shared/api.js"></script>
+    <script src="/static/js/user/library.js?v=3"></script>
 
-<script src="/static/js/shared/api.js"></script>
-<script src="/static/js/user/library.js?v=3"></script>
 </body>
 </html>
+```

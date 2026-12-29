@@ -1,24 +1,60 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenShelf</title>
-  <style>
-    body { margin: 0; font: 18px system-ui, sans-serif; background: #f5f3ed; color: #20362e; }
-    main { max-width: 720px; margin: 12vh auto; padding: 32px; }
-    h1 { font-size: clamp(3rem, 9vw, 6rem); margin: 0; }
-    a { display: inline-block; padding: 12px 22px; margin: 8px 8px 0 0; border-radius: 8px; background: #234a3d; color: white; text-decoration: none; }
-  </style>
+  <title>Open Shelf | Where Every Page Opens a New World</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../static/css/shared/base.css">
+  <link rel="stylesheet" href="../../static/css/shared/landing.css">
 </head>
-<body>
+
+<body class="landing">
+
+  <header class="site-header">
+    <a class="brand" href="landing.html">Open Shelf</a>
+  </header>
+
   <main>
-    <p>Library management</p>
-    <h1>OpenShelf</h1>
-    <p>Explore the library collection and manage your borrowing.</p>
-    <a href="login.html">Login</a>
-    <a href="register.html">Create account</a>
+    <section class="hero">
+      <div class="hero-content">
+
+        <div class="hero-rule"></div>
+
+        <h1>Where Every Page Opens a <em>New World</em></h1>
+
+        <p>Discover stories, knowledge, and inspiration in one place.</p>
+
+        <a href="login.html" class="primary-btn">
+          Get Started
+          <svg width="10" height="16" viewBox="0 0 10 16"
+               fill="none" stroke="currentColor"
+               stroke-width="1.8" aria-hidden="true">
+            <path d="M2 2l6 6-6 6"/>
+          </svg>
+        </a>
+
+      </div>
+
+      <svg class="hero-wave" viewBox="0 0 640 150"
+           preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 150V60C120 20 260 30 380 80C470 118 560 140 640 150Z"/>
+      </svg>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <p>Open Shelf. All rights reserved.</p>
+  </footer>
+
+  <script src="../../static/js/shared/landing.js"></script>
 
 </body>
 </html>
+```
